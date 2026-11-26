@@ -19,8 +19,6 @@ use DRPPSM\Interfaces\Registrable;
 use DRPPSM\TaxDisplayArchive;
 use DRPPSM\TaxDisplayList;
 
-use function DRPPSM\get_partial;
-
 /**
  * Tax base shortcode.
  *
@@ -42,7 +40,6 @@ abstract class TaxShortcode extends ShortCode implements Registrable {
 	public function show( array $atts ): string {
 
 		$atts = $this->fix_atts( $atts );
-		// $qv_tax  = get_query_var( 'taxonomy' );
 		$qv_term = get_query_var( $this->sc );
 
 		$defaults = array(
@@ -58,16 +55,11 @@ abstract class TaxShortcode extends ShortCode implements Registrable {
 		);
 
 		ob_start();
-		// @codeCoverageIgnoreStart
-		if ( empty( $qv_term ) ) {
+		if ( empty( $args['term'] ) ) {
 			new TaxDisplayList( $args );
-		} elseif ( have_posts() ) {
-			new TaxDisplayArchive( $args );
-			wp_reset_postdata();
 		} else {
-			get_partial( 'no-posts' );
+			new TaxDisplayArchive( $args );
 		}
-		// @codeCoverageIgnoreEnd
 		$result = ob_get_clean();
 		return $result;
 	}

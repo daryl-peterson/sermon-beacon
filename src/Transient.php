@@ -74,7 +74,7 @@ class Transient {
 	}
 
 	/**
-	 * Delete all transients with a wildcard.
+	 * Delete a transient by key.
 	 *
 	 * @param string $key
 	 * @return bool
@@ -82,36 +82,5 @@ class Transient {
 	 */
 	public static function delete( string $key ): bool {
 		return delete_transient( $key );
-	}
-
-	/**
-	 * Delete all transients.
-	 *
-	 * @return bool
-	 * @since 1.0.0
-	 */
-	public static function delete_all(): bool {
-		global $wpdb;
-
-		$return = false;
-
-		$patterns = array(
-			'_transient_timeout_drppsm%',
-			'_transient_drppsm%',
-		);
-
-		foreach ( $patterns as $pattern ) {
-			$sql    = $wpdb->prepare(
-				"DELETE FROM $wpdb->options WHERE option_name LIKE %s",
-				$pattern
-			);
-			$result = $wpdb->query( $sql );
-			if ( false !== $result ) {
-				$return = true;
-			}
-		}
-
-		wp_cache_flush();
-		return $return;
 	}
 }

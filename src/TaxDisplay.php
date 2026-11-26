@@ -34,6 +34,8 @@ abstract class TaxDisplay {
 	 */
 	protected ?string $taxonomy = null;
 
+	protected bool $use_theme_wrapper = true;
+
 	/**
 	 * Pagination arguments.
 	 *
@@ -141,6 +143,7 @@ abstract class TaxDisplay {
 		$this->paginate = array(
 			'current' => $paged,
 			'total'   => $max_num_pages,
+			'format'  => '?page=%#%',
 		);
 
 		if ( isset( $post->ID ) ) {
@@ -159,7 +162,7 @@ abstract class TaxDisplay {
 	protected function show_template( string $template, array $args ) {
 		$output = '';
 
-		$output .= TemplateFiles::start();
+		$output .= $this->use_theme_wrapper ? TemplateFiles::start() : '';
 
 		if ( isset( $this->data ) && is_array( $this->data ) && count( $this->data ) > 0 ) {
 
@@ -181,7 +184,7 @@ abstract class TaxDisplay {
 			// @codeCoverageIgnoreEnd
 		}
 
-		$output .= TemplateFiles::end();
+		$output .= $this->use_theme_wrapper ? TemplateFiles::end() : '';
 
 		echo $output;
 	}

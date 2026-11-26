@@ -116,34 +116,29 @@ class QueryVarsTest extends BaseTest {
 	 */
 	public function test_post_limits() {
 
+		global $wp_the_query;
+
 		$this->set_admin( false );
-
-		$args = $this->get_sermon_query_args();
-		unset( $args['posts_per_page'] );
-		$query = new WP_Query( $args );
-
-		$query->is_main_query       = true;
-		$query->is_singular         = false;
-		$query->query['query_type'] = 'drppsm_post';
+		$previous_query = $wp_the_query;
+		$query          = new WP_Query( $this->get_sermon_query_args() );
 		$this->set_main_query( $query );
 
-		// Test query.
-		$result = $this->obj->post_limits( 'LIMIT 10', $query );
-		$this->assertIsString( $result );
-		$this->assertEquals( 'LIMIT 1', $result );
+		try {
+			$query->set( 'query_type', 'drppsm_tax' );
+			$this->assertSame( 'LIMIT 1', $this->obj->post_limits( 'LIMIT 10', $query ) );
 
-		// Test not query_type key.
-		unset( $query->query['query_type'] );
-		$result = $this->obj->post_limits( 'LIMIT 10', $query );
-		$this->assertIsString( $result );
-		$this->assertEquals( 'LIMIT 10', $result );
+			// Real sermon and term archives keep WordPress's pagination limits.
+			foreach ( array( 'drppsm_post', 'drppsm_term', '' ) as $query_type ) {
+				$query->set( 'query_type', $query_type );
+				$this->assertSame( 'LIMIT 10', $this->obj->post_limits( 'LIMIT 10', $query ) );
+			}
 
-		// Test not is_post_type_archive.
-		$query->is_post_type_archive = false;
-
-		$result = $this->obj->post_limits( 'LIMIT 10', $query );
-		$this->assertIsString( $result );
-		$this->assertEquals( 'LIMIT 10', $result );
+			$query->set( 'query_type', 'drppsm_tax' );
+			$query->is_post_type_archive = false;
+			$this->assertSame( 'LIMIT 10', $this->obj->post_limits( 'LIMIT 10', $query ) );
+		} finally {
+			$wp_the_query = $previous_query;
+		}
 	}
 
 	/**

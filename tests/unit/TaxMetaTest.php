@@ -203,8 +203,14 @@ class TaxMetaTest extends BaseTest {
 			return;
 		}
 		$this->assertInstanceOf( \WP_Post::class, $post );
-		$result = $this->obj->post_edit( $post->ID, $post );
-		$this->assertTrue( $result );
+		$unrelated_key = 'drppsm_test_post_edit_unrelated_cache_entry';
+		wp_cache_set( $unrelated_key, 'keep', 'drppsm_tests' );
+		try {
+			$this->assertTrue( $this->obj->post_edit( $post->ID, $post ) );
+			$this->assertSame( 'keep', wp_cache_get( $unrelated_key, 'drppsm_tests' ) );
+		} finally {
+			wp_cache_delete( $unrelated_key, 'drppsm_tests' );
+		}
 	}
 
 	/**

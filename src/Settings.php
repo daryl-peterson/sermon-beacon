@@ -464,7 +464,7 @@ class Settings {
 				self::SERMON_COUNT          => 10,
 				self::SERMON_SINGULAR       => 'Sermon',
 				self::SERMON_PLURAL         => 'Sermons',
-				self::SERMON_LAYOUT         => 'col',
+				self::SERMON_LAYOUT         => Template::SERMON_LAYOUT_COL,
 			),
 
 		);
@@ -518,7 +518,7 @@ class Settings {
 
 		$option_key = self::get_option_key( $key );
 
-		if ( ! isset( self::$option_default[ $option_key ] ) ) {
+		if ( null === $option_key || ! isset( self::$option_default[ $option_key ] ) ) {
 			return $default_value;
 		}
 

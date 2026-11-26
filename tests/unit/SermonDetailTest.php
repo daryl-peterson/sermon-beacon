@@ -93,18 +93,25 @@ class SermonDetailTest extends BaseTest {
 		$this->assertIsBool( $result );
 		$this->assertFalse( $result );
 
-		// Test valid post type.
-		$sermon = $this->get_sermon_single();
-		if ( ! is_array( $sermon ) ) {
-			$this->markTestSkipped( 'No sermon found.' );
-		}
+		$sermon_id = wp_insert_post(
+			array(
+				'post_type'   => DRPPSM_PT_SERMON,
+				'post_status' => 'draft',
+				'post_title'  => 'Sermon detail save test',
+			),
+			true
+		);
+		$this->assertIsInt( $sermon_id );
 
 		global $post;
-		$sermon = array_shift( $sermon );
-		$post   = $sermon;
-		$this->obj->show();
-
-		$this->obj->save( $sermon->ID, array(), $cmb );
-		$this->assertIsBool( $result );
+		$original_post = $post;
+		try {
+			$post = get_post( $sermon_id );
+			$this->obj->show();
+			$this->assertTrue( $this->obj->save( $sermon_id, array(), $cmb ) );
+		} finally {
+			$post = $original_post;
+			wp_delete_post( $sermon_id, true );
+		}
 	}
 }

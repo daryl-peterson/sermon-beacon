@@ -26,11 +26,16 @@ if ( key_exists( 'disable_pagination', $args ) && 1 === $args['disable_paginatio
 }
 
 $paginate_vars = array(
-	'format'   => '?page=%#%',
 	'current'  => $args['current'],
 	'total'    => $args['total'],
 	'end_size' => 3,
 );
+if ( isset( $args['base'] ) ) {
+	$paginate_vars['base'] = $args['base'];
+}
+if ( isset( $args['format'] ) ) {
+	$paginate_vars['format'] = $args['format'];
+}
 
 $paginate_links = paginate_links( $paginate_vars );
 
@@ -42,20 +47,5 @@ if ( ! isset( $paginate_links ) ) {
 ?>
 
 <div id="drppsm-pagination">
-	<?php
-
-	render_html( $paginate_links );
-
-	// key variable.
-	$paged_var = absint( get_query_var( 'page' ) );
-	if ( ! $paged_var ) {
-		$paged_var = 1;
-	}
-
-	if ( 1 === $paged_var && $args['total'] !== $paged_var ) {
-		// render_html( ' <a class="next page-numbers" href="' . esc_html( get_permalink( $args['post_id'] ) ) . 'page/' . esc_html( $paged_var + 1 ) . '">Next &raquo;</a>' ); .
-		$blah = '';
-	}
-
-	?>
+	<?php render_html( $paginate_links ); ?>
 </div>

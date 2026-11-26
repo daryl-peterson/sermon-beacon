@@ -110,21 +110,9 @@ class TemplateBlocks implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	public function manage_block_templates( $query_result, $query, $template_type ) {
-		global $post;
-
 		if ( 'wp_template' !== $template_type ) {
 			return $query_result;
 		}
-
-		if (
-			( empty( $post ) && ! is_admin() ) ||
-			( ! empty( $post ) && $this->pt !== $post->post_type )
-		) {
-			return $query_result;
-		}
-
-		$theme        = wp_get_theme();
-		$block_source = 'plugin';
 
 		$template_name = null;
 
@@ -147,6 +135,8 @@ class TemplateBlocks implements Executable, Registrable {
 			return $query_result;
 		}
 
+		$theme              = wp_get_theme();
+		$block_source       = 'plugin';
 		$template_file_path = $theme->get_template_directory() . '/templates/' . $template_name . '.html';
 		Logger::debug( array( 'TEMPLATE FILE PATH' => $template_file_path ) );
 		if ( file_exists( $template_file_path ) ) {

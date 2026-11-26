@@ -1,6 +1,16 @@
-#!/usr/bin/bash
-command="phpunit"
-unit=$(which "$command")
+#!/usr/bin/env bash
+set -euo pipefail
 
-parentdir="$(dirname "$PWD")"
-php -d pcov.directory="$parentdir" -d pcov.enabled=1 -d pcov.exclude="*/tests/*" -d pcov.check_for_updates=0 $unit --configuration phpunit.xml.dist
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+runner="${PHPUNIT_BIN:-$(command -v phpunit || true)}"
+
+if [[ -z "$runner" ]]; then
+    printf 'PHPUnit 11 was not found. Put phpunit on PATH or set PHPUNIT_BIN to the PHPUnit PHAR.\n' >&2
+    exit 1
+fi
+
+if [[ -x "$runner" ]]; then
+    exec "$runner" --configuration "$root/phpunit.xml.dist" "$@"
+fi
+
+exec php "$runner" --configuration "$root/phpunit.xml.dist" "$@"

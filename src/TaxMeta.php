@@ -94,7 +94,6 @@ class TaxMeta implements Executable, Registrable {
 			add_filter( "get_{$taxonomy}_meta_extd", array( self::class, 'get_taxonomy_meta' ), 10, 2 );
 			add_action( "created_{$taxonomy}", array( $this, 'created_taxonomy' ), 10, 3 );
 			add_action( "edited_{$taxonomy}", array( $this, 'edited_taxonomy' ), 10, 3 );
-			add_action( "delete_{$taxonomy}", array( $this, 'delete_taxonomy' ), 10, 4 );
 		}
 		$pt = DRPPSM_PT_SERMON;
 		add_action( "edit_post_{$pt}", array( $this, 'post_edit' ), 10, 2 );
@@ -156,27 +155,6 @@ class TaxMeta implements Executable, Registrable {
 		array $args
 	) {
 		$this->set_term_meta( $term_id, $args );
-		Transient::delete_all();
-	}
-
-	/**
-	 * Taxonomy has been deleted.
-	 *
-	 * @param int     $term_id Term ID.
-	 * @param int     $tax_id Taxonomy ID.
-	 * @param WP_Term $deleted_term Term object.
-	 * @param array   $object_ids Object IDs.
-	 * @return void
-	 * @since 1.0.0
-	 */
-	public function delete_taxonomy(
-		int $term_id,
-		int $tax_id,
-		WP_Term $deleted_term,
-		array $object_ids
-	) {
-
-		Transient::delete_all();
 	}
 
 	/**
@@ -304,7 +282,6 @@ class TaxMeta implements Executable, Registrable {
 			$this->set_date_meta( $tax_name, $term_item->term_id, $tax_name . '_date' );
 			$success = true;
 		}
-		Transient::delete_all();
 		return $success;
 	}
 }

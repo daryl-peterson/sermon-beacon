@@ -400,23 +400,14 @@ function get_term_dropdown( string $taxonomy, string $default_value ): string {
 	// Reset var.
 	$html = "\n" . PHP_EOL;
 
-	$terms     = null;
-	$trans_key = "{$taxonomy}_dropdown";
-	$data      = Transient::get( $trans_key );
-
-	if ( $data ) {
-		Logger::debug( "Using transient : $trans_key" );
-		$terms = $data;
-	}
-
-	if ( ! $terms ) {
-		$terms = get_terms(
-			array(
-				'taxonomy'   => $taxonomy,
-				'hide_empty' => true, // todo: add option to disable/enable this globally.
-			)
-		);
-		Transient::set( $trans_key, $terms, Transient::TTL_12_HOURS );
+	$terms = get_terms(
+		array(
+			'taxonomy'   => $taxonomy,
+			'hide_empty' => true, // todo: add option to disable/enable this globally.
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		return $html;
 	}
 
 	if ( DRPPSM_TAX_BOOK === $taxonomy && ! Settings::get( Settings::BIBLE_BOOK_SORT, false ) ) {

@@ -54,11 +54,7 @@ foreach ( $list as $item ) :
 	$series    = $item->series;
 
 
-	// Skip if no image.
 	$src = get_sermon_image_url( $size, true, true, $post_item );
-	if ( ! $src ) {
-		continue;
-	}
 
 	$date         = $meta->date();
 	$passage      = $meta->get_bible_passage();

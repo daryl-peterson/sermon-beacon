@@ -78,26 +78,18 @@ class TransientTest extends BaseTest {
 	}
 
 	/**
-	 * Test delete method.
-	 *
-	 * @return void
-	 * @since 1.0.0
+	 * Deleting one transient preserves unrelated object cache entries.
 	 */
 	public function test_delete() {
-		Transient::set( 'drppsm_test', 'test', 300 );
-		$result = Transient::delete( 'drppsm_test' );
-		$this->assertNotNull( $result );
-		$this->assertIsBool( $result );
-	}
-
-	/**
-	 * Test delete all method.
-	 *
-	 * @return void
-	 * @since 1.0.0
-	 */
-	public function test_delete_all() {
-		$result = Transient::delete_all();
-		$this->assertIsBool( $result );
+		$unrelated_key = 'drppsm_test_unrelated_cache_entry';
+		wp_cache_set( $unrelated_key, 'keep', 'drppsm_tests' );
+		try {
+			Transient::set( $this->key, 'remove', 300 );
+			$this->assertTrue( Transient::delete( $this->key ) );
+			$this->assertFalse( Transient::get( $this->key ) );
+			$this->assertSame( 'keep', wp_cache_get( $unrelated_key, 'drppsm_tests' ) );
+		} finally {
+			wp_cache_delete( $unrelated_key, 'drppsm_tests' );
+		}
 	}
 }

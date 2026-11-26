@@ -128,6 +128,7 @@ class TaxDisplayList extends TaxDisplay {
 
 		// phpcs:disable
 		$this->args     = array(
+			'taxonomy'   => $this->taxonomy,
 			'hide_empty' => true,
 			'meta_key'   => $this->taxonomy . '_date',
 			'orderby'    => 'meta_value_num',
@@ -151,29 +152,15 @@ class TaxDisplayList extends TaxDisplay {
 			return;
 		}
 
-		$page      = get_page_number();
-		$tax       = $this->taxonomy;
-		$trans_key = "{$tax}_imagelist_{$page}";
-		$data      = Transient::get( $trans_key );
-		if ( $data ) {
-			Logger::debug( "Transient found : $trans_key" );
-			$this->data = $data;
-			return;
-		} else {
-			Logger::debug( "Transient not found : $trans_key" );
-		}
-
-		$args               = $this->args;
-		$args['hide_empty'] = true;
-		$args['number']     = $this->per_page;
-		$args['offset']     = $this->offset;
-		Logger::debug( $args );
+		$args           = $this->args;
+		$args['number'] = $this->per_page;
+		$args['offset'] = $this->offset;
 
 		// @todo Add sorting by bible book
 
 		$list = get_terms( $args );
 
-		if ( ! $list ) {
+		if ( ! $list || is_wp_error( $list ) ) {
 			// @codeCoverageIgnoreStart
 			return;
 			// @codeCoverageIgnoreEnd
@@ -206,7 +193,6 @@ class TaxDisplayList extends TaxDisplay {
 			// @codeCoverageIgnoreEnd
 		}
 		$this->data = $data;
-		Transient::set( $trans_key, $data, Transient::TTL_12_HOURS );
 	}
 
 	/**

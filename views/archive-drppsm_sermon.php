@@ -30,12 +30,7 @@ get_partial( Template::WRAPPER_START );
 echo sermon_sorting();
 // phpcs:enable
 
-if ( have_posts() ) {
-	new SermonImageList();
-	wp_reset_postdata();
-} else {
-	get_partial( 'no-posts' );
-}
+new SermonImageList();
 
 get_partial( Template::WRAPPER_END );
 

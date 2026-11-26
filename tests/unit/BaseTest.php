@@ -42,9 +42,6 @@ class BaseTest extends TestCase {
 	 */
 	public function __construct( string $name ) {
 		parent::__construct( $name );
-		if ( ! defined( 'PHPUNIT_TESTING' ) ) {
-			define( 'PHPUNIT_TESTING', true );
-		}
 
 		$this->app = App::init();
 	}

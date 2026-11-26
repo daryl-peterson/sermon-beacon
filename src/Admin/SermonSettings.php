@@ -18,7 +18,7 @@ use DRPPSM\Interfaces\Registrable;
 use DRPPSM\Traits\ExecutableTrait;
 use DRPPSM\Admin\AdminSettings;
 use DRPPSM\Filter;
-use DRPPSM\Logger;
+use DRPPSM\Rewrite;
 use DRPPSM\Settings;
 use DRPPSM\Transient;
 
@@ -130,36 +130,14 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 */
 	public function check( string $object_id, null|array $updated, CMB2 $cmb ) {
 
-		$flush_check = array(
+		$rewrite_fields = array(
 			Settings::SERMON_SINGULAR,
 			Settings::SERMON_PLURAL,
 			Settings::COMMON_BASE_SLUG,
-
 		);
-		$trans_check = array(
-			Settings::SERMON_COUNT,
-			Settings::ARCHIVE_ORDER_BY,
-			Settings::ARCHIVE_ORDER,
-		);
-
-		$delete = false;
-		foreach ( $trans_check as $value ) {
-			if ( in_array( $value, $updated, true ) ) {
-				Logger::debug( 'Deleting all transients' );
-				Transient::delete_all();
-				$delete = true;
-				break;
-			}
-		}
-
-		foreach ( $flush_check as $value ) {
-			if ( in_array( $value, $updated, true ) ) {
-				flush_rewrite_rules( true );
-				if ( ! $delete ) {
-					Transient::delete_all();
-				}
-				break;
-			}
+		if ( array_intersect( $rewrite_fields, $updated ?? array() ) ) {
+			flush_rewrite_rules( true );
+			Transient::delete( Rewrite::TRANS_NAME );
 		}
 	}
 

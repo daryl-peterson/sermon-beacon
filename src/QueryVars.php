@@ -44,7 +44,9 @@ class QueryVars implements Executable, Registrable {
 		}
 
 		add_filter( 'request', array( $this, 'overwrite_request_vars' ) );
-		add_action( 'post_limits', array( $this, 'post_limits' ), 10, 2 );
+		add_action( 'pre_get_posts', array( $this, 'configure_archive' ), 90 );
+		add_filter( 'post_limits', array( $this, 'post_limits' ), 10, 2 );
+		add_filter( 'get_pagenum_link', array( $this, 'clean_archive_page_link' ) );
 		add_filter( 'query_vars', array( $this, 'add_query_vars' ), 10, 1 );
 		return true;
 	}
@@ -62,41 +64,54 @@ class QueryVars implements Executable, Registrable {
 		$vars     = array_merge( $vars, $friendly );
 		$vars[]   = 'play';
 		$vars[]   = 'player';
+		$vars[]   = SermonUtils::ARCHIVE_PAGE_VAR;
 		return $vars;
 	}
 
 	/**
-	 * Set post limits if query_type is set.
-	 *
-	 * #### Conditions
-	 * - If Main query.
-	 * - Not in admin.
-	 * - Post type sermon archive.
-	 *
-	 * @param string   $limit Current limit string.
-	 * @param WP_Query $query WP_Query object.
-	 * @return string
-	 * @since 1.0.0
-	 * @see https://developer.wordpress.org/reference/hooks/post_limits/
+	 * Apply the sermon listing settings to public archives and term pages.
 	 */
-	public function post_limits( string $limit, WP_Query $query ) {
-		if ( ! $query->is_main_query() || is_admin() ) {
-			return $limit;
+	public function configure_archive( WP_Query $query ): void {
+		if ( is_admin() || ! $query->is_main_query() || ! SermonUtils::is_archive_query( $query ) ) {
+			return;
 		}
 
-		if ( ! $query->is_post_type_archive( DRPPSM_PT_SERMON ) ) {
-			return $limit;
+		foreach ( SermonUtils::archive_query_args() as $key => $value ) {
+			$query->set( $key, $value );
 		}
 
-		if ( ! key_exists( 'query_type', $query->query ) ) {
-			return $limit;
+		// Older plugin links used ?page=2 for archives.
+		$page = (int) $query->get( 'page' );
+		if ( $page > 1 && ! $query->get( 'paged' ) ) {
+			$query->set( 'paged', $page );
+			$query->is_paged = true;
 		}
+	}
 
-		$qt = $query->query['query_type'];
-		if ( in_array( $qt, array( 'drppsm_term', 'drppsm_tax', 'drppsm_post' ) ) ) {
-			$limit = 'LIMIT 1';
+	/**
+	 * Keep the legacy archive page parameter out of generated pagination links.
+	 */
+	public function clean_archive_page_link( string $link ): string {
+		global $wp_query;
+
+		if ( $wp_query instanceof WP_Query && SermonUtils::is_archive_query( $wp_query ) ) {
+			return remove_query_arg( 'page', $link );
 		}
+		return $link;
+	}
 
+	/**
+	 * Term directories only need one placeholder post to resolve their route.
+	 */
+	public function post_limits( string $limit, WP_Query $query ): string {
+		if (
+			! is_admin() &&
+			$query->is_main_query() &&
+			$query->is_post_type_archive( DRPPSM_PT_SERMON ) &&
+			'drppsm_tax' === $query->get( 'query_type' )
+		) {
+			return 'LIMIT 1';
+		}
 		return $limit;
 	}
 
@@ -207,9 +222,6 @@ class QueryVars implements Executable, Registrable {
 			'post_type'  => DRPPSM_PT_SERMON,
 			'taxonomy'   => $tax_name,
 			$tax_name    => $term,
-			'meta_key'   => SermonMeta::DATE,
-			'orderby'    => 'meta_value_num',
-			'order'      => 'DESC',
 			'query_type' => 'drppsm_term',
 		);
 

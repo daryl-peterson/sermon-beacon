@@ -1,6 +1,6 @@
 <?php
 /**
- * Loads bible books taxomony data.
+ * Loads Bible book taxonomy data.
  *
  * @package     Proclaim Sermon Manager
  * @author      Daryl Peterson <@gmail.com>
@@ -22,7 +22,7 @@ use DRPPSM\Traits\ExecutableTrait;
 
 
 /**
- * Loads bible books taxomony data.
+ * Loads Bible book taxonomy data.
  *
  * @package     Proclaim Sermon Manager
  * @author      Daryl Peterson <@gmail.com>
@@ -67,130 +67,46 @@ class BibleLoader implements Executable, Registrable {
 	}
 
 	/**
-	 * Check if Bible books have been loaded.
-	 * - Call function to load them.
-	 *
-	 * @return bool
-	 * @since 1.0.0
+	 * Attempt pending setup and clear the flag once every book exists.
 	 */
 	public function run(): bool {
-		$result = false;
-
 		try {
-
-			$load = Settings::get( Settings::BIBLE_BOOK_LOAD, false );
-
-			if ( ! $load ) {
+			if ( ! Settings::get( Settings::BIBLE_BOOK_LOAD, false ) || ! $this->load() ) {
 				return false;
-			} else {
-
-				$result = $this->load();
-				Settings::set( Settings::BIBLE_BOOK_LOAD, false );
-			}
-			// @codeCoverageIgnoreStart
-		} catch ( \Throwable $th ) {
-			Logger::error(
-				array(
-					'ERROR' => $th->getMessage(),
-					'TRACE' => $th->getTrace(),
-				)
-			);
-			$result = false;
-			// @codeCoverageIgnoreEnd
-		}
-
-		return $result;
-	}
-
-	/**
-	 * Load Bible books.
-	 *
-	 * @return bool True if the books were loaded, false otherwise.
-	 * @since 1.0.0
-	 */
-	private function load(): bool {
-		$books = Bible::BOOKS;
-
-		try {
-			$result = false;
-			foreach ( $books as $book ) {
-				$book = $this->fix_book( $book );
-				$slug = sanitize_title( $book );
-				$term = term_exists( $slug, $this->tax_bible );
-
-				if ( ! is_null( $term ) ) {
-					// @codeCoverageIgnoreStart
-					$result = true;
-					continue;
-					// @codeCoverageIgnoreEnd
-				}
-
-				$result = $this->insert_term( $book, $this->tax_bible, $slug );
 			}
 
-			return $result;
-			// @codeCoverageIgnoreStart
-		} catch ( \Throwable $th ) {
+			Settings::set( Settings::BIBLE_BOOK_LOAD, false );
+			return true;
+		} catch ( \Throwable $error ) {
 			Logger::error(
 				array(
-					'MESSAGE' => $th->getMessage(),
-					'TRACE'   => $th->getTrace(),
+					'ERROR' => $error->getMessage(),
+					'TRACE' => $error->getTrace(),
 				)
 			);
 			return false;
-			// @codeCoverageIgnoreEnd
 		}
 	}
 
 	/**
-	 * Fix book name if unit testing.
-	 *
-	 * @param string $book Bible book.
-	 * @return string
-	 * @since 1.0.0
+	 * Add missing books and keep going if WordPress cannot insert one.
 	 */
-	private function fix_book( string $book ): string {
+	private function load(): bool {
+		$complete = true;
 
-		if ( defined( DRPPSM_TESTING ) ) {
-			$book .= ' Test';
-		}
-		return $book;
-	}
+		foreach ( Bible::BOOKS as $book ) {
+			if ( term_exists( $book, $this->tax_bible ) ) {
+				continue;
+			}
 
-	/**
-	 * Insert term and delete it if unit testing.
-	 *
-	 * @param string $book Bible book.
-	 * @param string $tax Taxonomy.
-	 * @param string $slug Slug.
-	 * @return boolean
-	 * @since 1.0.0
-	 */
-	private function insert_term( string $book, string $tax, string $slug ): bool {
-		$result     = wp_insert_term(
-			$book,
-			$tax,
-			array(
-				'slug' => $slug,
-			)
-		);
-		$result_org = $result;
-		$term_id    = null;
+			wp_insert_term( $book, $this->tax_bible, array( 'slug' => sanitize_title( $book ) ) );
 
-		if ( is_array( $result ) && isset( $result['term_id'] ) ) {
-			$term_id = $result['term_id'];
-			$result  = true;
-		} else {
-			// @codeCoverageIgnoreStart
-			$result = false;
-			// @codeCoverageIgnoreEnd
+			// Another request may have inserted the term, even if this insert returned an error.
+			if ( ! term_exists( $book, $this->tax_bible ) ) {
+				$complete = false;
+			}
 		}
 
-		$delete = null;
-		if ( defined( DRPPSM_TESTING ) && isset( $term_id ) ) {
-			$delete = wp_delete_term( $term_id, $tax );
-		}
-
-		return $result;
+		return $complete;
 	}
 }
