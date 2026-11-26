@@ -22,10 +22,9 @@ if ( ! $result ) {
 	return;
 }
 
-$list     = $args['list'];
-$cols     = $args['columns'];
-$cols_str = 'col' . $cols;
-$size     = $args['size'];
+$list = $args['list'];
+$cols = max( 1, min( 4, (int) $args['columns'] ?: 3 ) );
+$size = $args['size'];
 
 $no_image_text = __( 'Coming Soon', 'drppsm' );
 
@@ -33,8 +32,8 @@ $no_image_text = __( 'Coming Soon', 'drppsm' );
 ?>
 
 <div id="drppsm-sc-wrapper">
-	<div id="drppsm-image-list">
-		<ul>
+	<div id="drppsm-image-list" class="drppsm-card-list">
+		<ul class="drppsm-card-grid drppsm-card-grid--<?php echo esc_attr( $cols ); ?>">
 
 <?php
 
@@ -74,8 +73,11 @@ foreach ( $list as $item ) :
 		Logger::debug( "Image found: $src" );
 	}
 	if ( ! $src ) {
-		$tax_name = $object->taxonomy;
-		$src      = DRPPSM_URL . "assets/images/coming-soon-{$taxonomy}.jpg";
+		$placeholder = "assets/images/coming-soon-{$object->taxonomy}.jpg";
+		if ( ! is_file( DRPPSM_PATH . $placeholder ) ) {
+			$placeholder = 'assets/images/coming-soon-drppsm_sermon.jpg';
+		}
+		$src = DRPPSM_URL . $placeholder;
 	}
 	$cols_str = 'col' . $cols . " $object->taxonomy";
 	?>

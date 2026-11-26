@@ -25,21 +25,17 @@ if ( ! $result ) {
 	return;
 }
 
-$list     = $args['list'];
-$cols     = $args['columns'];
-$cols_str = 'col' . $cols;
-$size     = $args['size'];
+$list = $args['list'];
+$cols = max( 1, min( 4, (int) $args['columns'] ?: 3 ) );
+$size = $args['size'];
 
 ?>
 
 <div id="drppsm-sc-wrapper">
-	<div id="drppsm-image-list">
-		<ul>
+	<div id="drppsm-image-list" class="drppsm-card-list">
+		<ul class="drppsm-card-grid drppsm-card-grid--<?php echo esc_attr( $cols ); ?>">
 
 <?php
-
-$fmt = get_option( 'date_format' );
-$cnt = 0;
 
 /**
  * Sermon Object.
@@ -48,46 +44,28 @@ $cnt = 0;
  */
 foreach ( $list as $item ) :
 
-	$src      = null;
-	$cols_str = 'col' . $cols;
-
 	$post_item = $item->post;
 	$meta      = $item->meta;
 	$preacher  = $item->preacher;
-	$series    = $item->series;
-
 
 	$src = get_sermon_image_url( $size, true, true, $post_item );
+	if ( ! $src ) {
+		$src = DRPPSM_URL . 'assets/images/coming-soon-drppsm_sermon.jpg';
+	}
 
 	$date    = $meta->date();
 	$passage = $meta->get_bible_passage();
 
-	$link_text    = __( 'View ', 'drppsm' );
-	$archive_link = $item->link;
-
-	if ( $series->has_term() ) {
-		$terms       = $series->terms();
-		$series_term = $terms[0];
-
-		$archive_link = get_term_link( $series_term );
-		if ( ! is_wp_error( $archive_link ) ) {
-			$archive_link .= '?play=' . $post_item->ID;
-		} else {
-			$archive_link = '';
-			$link_text    = '';
-		}
-	}
+	$sermon_link = $item->link;
 
 	?>
 
-			<li class="<?php echo esc_attr( $cols_str ); ?>">
+			<li class="col<?php echo esc_attr( $cols ); ?> drppsm_sermon">
 				<div class="list-wrap">
 					<div class="list-image">
-					<?php if ( $src ) : ?>
-					<a href="<?php echo esc_attr( $archive_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
-						<img src="<?php echo esc_attr( $src ); ?>" class="drppsm_series">
-					</a>
-					<?php endif; ?>
+						<a href="<?php echo esc_url( $sermon_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
+							<img src="<?php echo esc_url( $src ); ?>" class="drppsm_sermon" alt="">
+						</a>
 					</div>
 					<div class="list-info">
 						<div class="title"><?php echo esc_html( $post_item->post_title ); ?>&nbsp;</div>
@@ -95,8 +73,8 @@ foreach ( $list as $item ) :
 						<div class="preacher"><?php echo esc_html( $preacher->name() ); ?>&nbsp;</div>
 						<div class="passage"><?php echo esc_html( $passage ); ?>&nbsp;</div>
 						<div class="archive-link">
-							<a href="<?php echo esc_attr( $archive_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
-								<?php echo esc_html( $link_text ); ?>
+							<a href="<?php echo esc_url( $sermon_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
+								<?php esc_html_e( 'View Sermon', 'drppsm' ); ?>
 								&nbsp;
 							</a>
 

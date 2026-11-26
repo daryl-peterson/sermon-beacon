@@ -85,6 +85,7 @@ class TemplateBlocks implements Executable, Registrable {
 		}
 
 		add_filter( 'get_block_templates', array( $this, 'manage_block_templates' ), 10, 3 );
+		add_shortcode( 'drppsm_sermon_single', array( $this, 'render_single_sermon' ) );
 
 		$template_types = array(
 			'archive'  => 'add_custom_archive_template',
@@ -98,6 +99,19 @@ class TemplateBlocks implements Executable, Registrable {
 		}
 
 		return true;
+	}
+
+	/**
+	 * Render the current sermon for the block template.
+	 */
+	public function render_single_sermon(): string {
+		if ( ! is_singular( $this->pt ) || doing_filter( 'the_content' ) ) {
+			return '';
+		}
+
+		ob_start();
+		sermon_single( array( 'sermon' => get_queried_object() ) );
+		return ob_get_clean();
 	}
 
 	/**

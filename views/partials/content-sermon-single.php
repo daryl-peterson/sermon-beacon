@@ -1,83 +1,114 @@
 <?php
 /**
- * Sermon Single
+ * Sermon single content.
  *
- * @package     DRPPSM/Views/Partials
- * @author      Daryl Peterson <@gmail.com>
- * @copyright   Copyright (c) 2024, Daryl Peterson
- * @license     https://www.gnu.org/licenses/gpl-3.0.txt
- * @since       1.0.0
+ * @package DRPPSM
  */
 
 namespace DRPPSM;
 
-global $post;
+defined( 'ABSPATH' ) || exit;
 
-$post_class = esc_attr( implode( ' ', get_post_class( 'drppsm-single-article', $post ) ) );
+$sermon = $args['sermon'] ?? get_post();
+if ( ! $sermon instanceof \WP_Post || DRPPSM_PT_SERMON !== $sermon->post_type ) {
+	return;
+}
 
-$args['image_size'] = 'full';
-$tax_series         = DRPPSM_TAX_SERIES;
-$tax_preacher       = DRPPSM_TAX_PREACHER;
-$tax_stype          = DRPPSM_TAX_SERVICE_TYPE;
+if ( post_password_required( $sermon ) ) {
+	render_html( get_the_password_form( $sermon ) );
+	return;
+}
+
+$meta        = new SermonMeta( $sermon );
+$archive_url = get_post_type_archive_link( DRPPSM_PT_SERMON );
+$video_url   = esc_url( $meta->video_link ?? '' );
+$audio_url   = esc_url( $meta->get_audio() ?? '' );
+$poster      = get_sermon_image_url( $args['image_size'] ?? ImageSize::SERMON_WIDE, true, true, $sermon );
+
+$video = '';
+if ( $video_url ) {
+	$video = MediaPlayer::render_video( $video_url, false, $poster );
+} elseif ( $meta->video ) {
+	$video = wp_kses(
+		$meta->video,
+		array(
+			'iframe' => array_fill_keys(
+				array( 'src', 'title', 'width', 'height', 'class', 'allow', 'allowfullscreen', 'loading', 'referrerpolicy' ),
+				true
+			),
+		),
+		array( 'http', 'https' )
+	);
+}
+
+$details = array(
+	array( __( 'Date', 'drppsm' ), $meta->date ? $meta->date() : get_the_date( '', $sermon ) ),
+	array( __( 'Passage', 'drppsm' ), $meta->get_bible_passage() ),
+);
+
+foreach ( array( DRPPSM_TAX_PREACHER, DRPPSM_TAX_SERIES, DRPPSM_TAX_SERVICE_TYPE ) as $taxonomy ) {
+	$terms = get_the_term_list( $sermon->ID, $taxonomy, '', ', ' );
+	if ( $terms && ! is_wp_error( $terms ) ) {
+		$details[] = array(
+			get_taxonomy_field( $taxonomy, 'label' ),
+			DRPPSM_TAX_SERVICE_TYPE === $taxonomy ? wp_strip_all_tags( $terms ) : $terms,
+		);
+	}
+}
+
+if ( Settings::get( Settings::POST_VIEW_COUNT, true ) && get_the_ID() === $sermon->ID ) {
+	set_post_view_count();
+	$details[] = array( __( 'Views', 'drppsm' ), number_format_i18n( get_post_view_count( $sermon->ID ) ) );
+}
 
 ?>
+<article id="sermon-single-id-<?php echo esc_attr( $sermon->ID ); ?>" <?php post_class( 'drppsm-single drppsm-single-article', $sermon ); ?>>
+	<?php if ( $archive_url ) : ?>
+		<p><a href="<?php echo esc_url( $archive_url ); ?>"><?php esc_html_e( 'Back to sermons', 'drppsm' ); ?></a></p>
+	<?php endif; ?>
 
-<article id="sermon-single-id-<?php the_ID(); ?>" class="<?php echo esc_html( $post_class ); ?>">
-	<div class="drppsm-single-inner">
-		<?php
-		get_partial( 'sermon-single-image', $args );
-		?>
-		<div class="drppsm-single-main">
+	<header class="drppsm-single-header">
+		<h1 class="drppsm-single-title"><?php echo esc_html( get_the_title( $sermon ) ); ?></h1>
+	</header>
 
-			<?php
-			// Get date meta.
-			$args_date = array(
-				'item_label' => __( 'Date', 'drppsm' ),
-				'item_value' => get_the_date(),
-			);
-			get_partial( 'sermon-single-meta', $args_date );
+	<?php if ( $video || $video_url || $audio_url || $poster ) : ?>
+		<div class="drppsm-single-media">
+			<?php if ( $video ) : ?>
+				<?php render_html( $video ); ?>
+			<?php elseif ( $poster ) : ?>
+				<?php get_partial( 'sermon-single-image', array( 'image_url' => $poster ) ); ?>
+			<?php endif; ?>
 
-			// Get series meta.
-			if ( has_term( '', $tax_series, $post->ID ) ) {
-				$args_series = array(
-					'item_label' => get_taxonomy_field( $tax_series, 'label' ),
-					'item_value' => get_the_term_list( $post->ID, $tax_series ),
-				);
+			<?php if ( $video_url ) : ?>
+				<p><a href="<?php echo esc_url( $video_url ); ?>"><?php esc_html_e( 'Open video recording', 'drppsm' ); ?></a></p>
+			<?php endif; ?>
 
-				get_partial( 'sermon-single-meta', $args_series );
-			}
-
-			// Get preacher meta.
-			if ( has_term( '', $tax_preacher, $post->ID ) ) {
-				$args_preacher = array(
-					'item_label' => get_taxonomy_field( $tax_preacher, 'label' ),
-					'item_value' => get_the_term_list( $post->ID, $tax_preacher ),
-				);
-
-				get_partial( 'sermon-single-meta', $args_preacher );
-			}
-
-			// Get service type meta.
-			if ( has_term( '', $tax_stype, $post->ID ) ) {
-				$args_stype = array(
-					'item_label' => get_taxonomy_field( $tax_stype, 'label' ),
-					'item_value' => get_the_term_list( $post->ID, $tax_stype ),
-				);
-
-				get_partial( 'sermon-single-meta', $args_stype );
-			}
-
-			set_post_view_count();
-
-			$args_views = array(
-				'item_label' => __( 'Views', 'drppsm' ),
-				'item_value' => get_post_view_count(),
-			);
-			get_partial( 'sermon-single-meta', $args_views );
-
-			?>
-
+			<?php if ( $audio_url ) : ?>
+				<div class="drppsm-single-audio"><?php render_html( MediaPlayer::render_audio( $audio_url ) ?? '' ); ?></div>
+			<?php endif; ?>
 		</div>
-	</div>
-</article>
+	<?php endif; ?>
 
+	<div class="drppsm-single-meta">
+		<?php
+		foreach ( $details as list( $label, $value ) ) {
+			if ( '' !== $value ) {
+				get_partial( 'sermon-single-meta', array( 'item_label' => $label, 'item_value' => $value ) );
+			}
+		}
+		?>
+	</div>
+
+	<?php if ( $meta->description || $sermon->post_content ) : ?>
+		<div class="drppsm-single-description">
+			<?php
+			if ( $meta->description ) {
+				echo wp_kses_post( wpautop( $meta->description ) );
+			}
+			if ( $sermon->post_content ) {
+				render_html( apply_filters( 'the_content', get_the_content( null, false, $sermon ) ) );
+			}
+			?>
+		</div>
+	<?php endif; ?>
+</article>

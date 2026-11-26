@@ -13,20 +13,13 @@ namespace DRPPSM;
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! isset( $args['image_size'] ) ) {
-	$args['image_size'] = ImageSize::SERMON_WIDE;
+$image = $args['image_url'] ?? get_sermon_image_url( $args['image_size'] ?? ImageSize::SERMON_WIDE );
+if ( ! $image ) {
+	return;
 }
-
-$image = get_sermon_image_url( $args['image_size'] );
 
 ?>
 
 <div class="drppsm-single-image">
-	<?php if ( $image ) { ?>
-
-	<a href="<?php the_permalink( $post->id ); ?>">
-	<img class="drppsm-single-image-img" alt="<?php the_title(); ?>" src="<?php echo esc_html( $image ); ?>">
-	</a>
-
-	<?php } ?>
+	<img class="drppsm-single-image-img" alt="" src="<?php echo esc_url( $image ); ?>" />
 </div>

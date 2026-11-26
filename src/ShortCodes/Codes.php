@@ -42,6 +42,7 @@ class Codes implements Executable, Registrable {
 		SermonArchive::exec();
 		Series::exec();
 		SeriesLatest::exec();
+		ServiceTypes::exec();
 		Sorting::exec();
 		Topics::exec();
 		return true;

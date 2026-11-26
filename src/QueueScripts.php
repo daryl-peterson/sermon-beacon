@@ -139,7 +139,7 @@ class QueueScripts implements Registrable, Executable {
 		wp_register_script(
 			'drppsm-frontend',
 			DRPPSM_URL . 'assets/js/frontend.js',
-			array(),
+			array( 'jquery' ),
 			DRPPSM_VER,
 			$in_footer
 		);
@@ -163,7 +163,7 @@ class QueueScripts implements Registrable, Executable {
 			'drppsm-style',
 			DRPPSM_URL . 'assets/css/drppsm-style.css',
 			array(),
-			DRPPSM_VER
+			DRPPSM_VER . '.' . filemtime( DRPPSM_PATH . 'assets/css/drppsm-style.css' )
 		);
 
 		wp_register_style(

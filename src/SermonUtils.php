@@ -180,6 +180,7 @@ class SermonUtils {
 	public static function series_latest(): ?WP_Term {
 		$tax  = DRPPSM_TAX_SERIES;
 		$args = array(
+			'taxonomy'   => $tax,
 			'hide_empty' => true,
 			'meta_key'   => $tax . '_date',
 			'orderby'    => 'meta_value_num',

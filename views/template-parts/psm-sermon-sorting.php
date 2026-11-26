@@ -55,6 +55,7 @@ $sermons   = get_post_field( DRPPSM_PT_SERMON, 'label' );
 $books     = get_taxonomy_field( DRPPSM_TAX_BOOK, 'label' );
 $series    = get_taxonomy_field( DRPPSM_TAX_SERIES, 'label' );
 $topics    = get_taxonomy_field( DRPPSM_TAX_TOPIC, 'label' );
+$services  = get_taxonomy_field( DRPPSM_TAX_SERVICE_TYPE, 'label' );
 $preachers = get_taxonomy_field( DRPPSM_TAX_PREACHER, 'label' );
 
 ?>
@@ -73,6 +74,7 @@ $preachers = get_taxonomy_field( DRPPSM_TAX_PREACHER, 'label' );
 		<option value="drppsm_sermon"><?php echo esc_html( $sermons ); ?></option>
 		<option value="drppsm_series"><?php echo esc_html( $series ); ?></option>
 		<option value="drppsm_topics"><?php echo esc_html( $topics ); ?></option>
+		<option value="drppsm_stype"><?php echo esc_html( $services ); ?></option>
 	</select>
 </div>
 

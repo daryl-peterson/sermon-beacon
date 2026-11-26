@@ -51,12 +51,15 @@
 							case 'drppsm_sermon':
 								path = drppsm_info.drppsm_sermon;
 								break;
+							case 'drppsm_stype':
+								path = drppsm_info.drppsm_stype;
+								break;
 							case 'drppsm_topics':
 								path = drppsm_info.drppsm_topics;
 								break;
 						}
 						if (slug !== '') {
-							window.location.href = path
+							window.location.href = path;
 						}
 
 					}
@@ -68,9 +71,9 @@
 						let path = drppsm_info.drppsm_series;
 						let slug = $( this ).val();
 						if (slug !== '') {
-							window.location.href = path + "/" + slug + "/";
+							window.location.href = path + encodeURIComponent( slug ) + "/";
 						} else {
-							window.location.href = path + "/"
+							window.location.href = path;
 						}
 
 					}
@@ -82,9 +85,9 @@
 						let path = drppsm_info.drppsm_preacher;
 						let slug = $( this ).val();
 						if (slug !== '') {
-							window.location.href = path + "/" + slug + "/";
+							window.location.href = path + encodeURIComponent( slug ) + "/";
 						} else {
-							window.location.href = path + "/"
+							window.location.href = path;
 						}
 					}
 				);
@@ -95,9 +98,9 @@
 						let path = drppsm_info.drppsm_bible;
 						let slug = $( this ).val();
 						if (slug !== '') {
-							window.location.href = path + "/" + slug + "/";
+							window.location.href = path + encodeURIComponent( slug ) + "/";
 						} else {
-							window.location.href = path + "/"
+							window.location.href = path;
 						}
 					}
 				);
@@ -108,9 +111,9 @@
 						let path = drppsm_info.drppsm_topics;
 						let slug = $( this ).val();
 						if (slug !== '') {
-							window.location.href = path + "/" + slug + "/";
+							window.location.href = path + encodeURIComponent( slug ) + "/";
 						} else {
-							window.location.href = path + "/"
+							window.location.href = path;
 						}
 					}
 				);
@@ -121,9 +124,9 @@
 						let path = drppsm_info.drppsm_stype;
 						let slug = $( this ).val();
 						if (slug !== '') {
-							window.location.href = path + "/" + slug + "/";
+							window.location.href = path + encodeURIComponent( slug ) + "/";
 						} else {
-							window.location.href = path + "/"
+							window.location.href = path;
 						}
 					}
 				);

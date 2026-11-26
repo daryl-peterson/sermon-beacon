@@ -51,32 +51,20 @@ foreach ( $list as $item ) :
 	$post_item = $item->post;
 	$meta      = $item->meta;
 	$preacher  = $item->preacher;
-	$series    = $item->series;
 
 
 	$src = get_sermon_image_url( $size, true, true, $post_item );
 
 	$date         = $meta->date();
 	$passage      = $meta->get_bible_passage();
-	$link_text    = __( 'View ', 'drppsm' );
-	$archive_link = $item->link;
-
-	if ( $series->has_term() ) {
-		$terms       = $series->terms();
-		$series_term = $terms[0];
-
-		$link_tmp = get_term_link( $series_term );
-		if ( ! is_wp_error( $link_tmp ) ) {
-			$archive_link = $link_tmp . '?play=' . $post_item->ID;
-		}
-	}
+	$sermon_link = $item->link;
 
 	?>
 
 			<li class="row">
 				<div class="sermon-image">
 					<?php if ( $src ) : ?>
-					<a href="<?php echo esc_attr( $archive_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
+					<a href="<?php echo esc_url( $sermon_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
 						<img src="<?php echo esc_attr( $src ); ?>" class="drppsm_series">
 					</a>
 					<?php endif; ?>
@@ -87,8 +75,8 @@ foreach ( $list as $item ) :
 					<div class="preacher"><?php echo esc_html( $preacher->name() ); ?>&nbsp;</div>
 					<div class="passage"><?php echo esc_html( $passage ); ?>&nbsp;</div>
 					<div class="archive-link">
-						<a href="<?php echo esc_attr( $archive_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
-							<?php echo esc_html( $link_text ); ?>
+						<a href="<?php echo esc_url( $sermon_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
+							<?php esc_html_e( 'View Sermon', 'drppsm' ); ?>
 							&nbsp;
 						</a>
 					</div>

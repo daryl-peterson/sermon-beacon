@@ -33,6 +33,6 @@ foreach ( $requirements as $req ) {
 <div class="drppsm-single-meta-item">
 	<div class="drppsm-single-meta-prefix"><?php echo esc_html( $args['item_label'] ); ?></div>
 	<div class="drppsm-single-meta-text">
-		<?php echo esc_html( $args['item_value'] ); ?>
+		<?php echo wp_kses_post( (string) $args['item_value'] ); ?>
 	</div>
 </div>

@@ -8,7 +8,6 @@
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt
  * @since       1.0.0
  *
- * @todo Add layout options.
  */
 
 namespace DRPPSM\ShortCodes;
@@ -18,9 +17,11 @@ defined( 'ABSPATH' ) || exit;
 // @codeCoverageIgnoreEnd
 
 use DRPPSM\Interfaces\Executable;
-use DRPPSM\Logger;
+use DRPPSM\TaxDisplayArchive;
 use DRPPSM\SermonUtils;
 use DRPPSM\Traits\ExecutableTrait;
+
+use function DRPPSM\get_partial;
 
 /**
  * Shortcodes for latest series.
@@ -54,25 +55,19 @@ class SeriesLatest extends ShortCode implements Executable {
 	 * @since 1.0.0
 	 */
 	public function show( array $atts ): string {
-		$atts   = $this->fix_atts( $atts );
 		$series = SermonUtils::series_latest();
-		if ( ! $series ) {
-			return '';
+
+		ob_start();
+		if ( $series ) {
+			new TaxDisplayArchive(
+				array(
+					'display' => $this->tax,
+					'term'    => $series->slug,
+				)
+			);
+		} else {
+			get_partial( 'no-posts' );
 		}
-
-		$taxonomy = $series->taxonomy;
-		$data     = apply_filters( "get_{$taxonomy}_meta_extd", $series );
-
-		Logger::debug( $data );
-
-		$output = '';
-		return $output;
-	}
-
-	protected function get_default_args(): array {
-		return array(
-			'layout' => 'list',
-			'size'   => 'psm-sermon-medium',
-		);
+		return ob_get_clean();
 	}
 }

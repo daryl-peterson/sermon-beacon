@@ -77,7 +77,8 @@ class SortingTest extends BaseTest {
 	 * @since 1.0.0
 	 */
 	public function test_show_sermon_sorting() {
-		$result = $this->obj->show_sermon_sorting();
-		$this->assertIsString( $result );
+		$result = $this->obj->show_sermon_sorting( array( 'hide_topics' => 'yes', 'hide_filters' => 'no' ) );
+		$this->assertStringContainsString( 'id="drppsm_browse"', $result );
+		$this->assertStringNotContainsString( 'id="drppsm_topics"', $result );
 	}
 }

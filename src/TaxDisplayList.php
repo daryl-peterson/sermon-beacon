@@ -54,6 +54,7 @@ class TaxDisplayList extends TaxDisplay {
 			'size'    => $args['size'],
 		);
 
+		$this->use_theme_wrapper = ! is_singular();
 		$this->show_template( Template::TAX_IMAGE_LIST, $params );
 	}
 

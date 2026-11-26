@@ -142,8 +142,11 @@ class TemplateBlocksTest extends BaseTest {
 
 		// Test for sermon single.
 		$this->get_sermon_single();
-		$result = $this->obj->manage_block_templates( array( 'single-drppsm_sermon' ), $args, 'wp_template' );
-		$this->assertIsArray( $result );
+		$result   = $this->obj->manage_block_templates( array(), $args, 'wp_template' );
+		$template = end( $result );
+		$this->assertInstanceOf( \WP_Block_Template::class, $template );
+		$this->assertStringContainsString( 'drppsm-single-title', $template->content );
+		$this->assertStringContainsString( 'Back to sermons', $template->content );
 
 		// Test for is_tax.
 		$this->get_term( DRPPSM_TAX_SERIES );

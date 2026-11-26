@@ -127,8 +127,7 @@ class SermonSorting implements Executable {
 			// Save orig args for filters.
 			$orig_args = $args;
 
-			$default = $obj->get_defaults();
-			$args    = $default + $args;
+			$args = array_replace( $obj->get_defaults(), $args );
 
 			// Populate the action field for the form.
 			// $obj->set_action( $args );
@@ -148,7 +147,7 @@ class SermonSorting implements Executable {
 			 */
 			$args = apply_filters( 'drppsmf_sorting_args', $args, $orig_args, $filters, $visibility_mapping );
 
-			$hide_filters = $args['hide_filters'];
+			$hide_filters = is_tax_filtering_disabled( $args );
 
 			/**
 			 * Allows to skip rendering of filtering completely.
