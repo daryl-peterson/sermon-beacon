@@ -160,7 +160,7 @@ class TaxListTable implements Executable, Registrable {
 		$cmb_term = new_cmb2_box(
 			array(
 				'id'           => $prefix . 'edit',
-				'title'        => esc_html__( 'Category Metabox', 'proclaim-sermon-manager' ),
+				'title'        => esc_html__( 'Category Metabox', 'sermon-beacon' ),
 				'object_types' => array( 'term' ),
 				'taxonomies'   => array( $taxonomy ),
 			)
@@ -168,7 +168,7 @@ class TaxListTable implements Executable, Registrable {
 
 		$cmb_term->add_field(
 			array(
-				'name'         => esc_html__( 'Image', 'proclaim-sermon-manager' ),
+				'name'         => esc_html__( 'Image', 'sermon-beacon' ),
 				'id'           => $prefix . 'image',
 				'type'         => 'file',
 				'preview_size' => array( 150, 150 ),
@@ -278,7 +278,7 @@ class TaxListTable implements Executable, Registrable {
 		return sprintf(
 			'<a href="%s" title="%s"><div class="drppsm-tax-thumb">%s</div></a>',
 			esc_url( $edit_link ),
-			esc_attr__( 'Edit', 'proclaim-sermon-manager' ),
+			esc_attr__( 'Edit', 'sermon-beacon' ),
 			$img
 		);
 	}

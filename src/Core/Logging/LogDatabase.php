@@ -112,8 +112,8 @@ class LogDatabase extends LogWritterAbs implements LogWritterInt {
 
 		add_submenu_page(
 			'edit.php?post_type=' . DRPPSM_PT_SERMON,
-			__( 'Proclaim Debug', 'proclaim-sermon-manager' ),
-			__( 'Debug', 'proclaim-sermon-manager' ),
+			__( 'Proclaim Debug', 'sermon-beacon' ),
+			__( 'Debug', 'sermon-beacon' ),
 			Caps::MANAGE_CATAGORIES,
 			self::SLUG,
 			array( $this, 'show' ),
@@ -198,10 +198,10 @@ class LogDatabase extends LogWritterAbs implements LogWritterInt {
 		?>
 		<div class="wrap">
 			<div id="drppsm">
-				<h3><?php esc_html_e( 'Debugging', 'proclaim-sermon-manager' ); ?></h3>
+				<h3><?php esc_html_e( 'Debugging', 'sermon-beacon' ); ?></h3>
 				<div class="tablenav top">
 					<div class="alignleft">
-						<a class="button" href="<?php echo esc_url( $purge ); ?>"><?php esc_html_e( 'Purge', 'proclaim-sermon-manager' ); ?></a>
+						<a class="button" href="<?php echo esc_url( $purge ); ?>"><?php esc_html_e( 'Purge', 'sermon-beacon' ); ?></a>
 					</div>
 					<?php echo wp_kses_post( $this->links ); ?>
 				</div>
@@ -272,12 +272,12 @@ class LogDatabase extends LogWritterAbs implements LogWritterInt {
 		foreach ( $results as $value ) {
 			?>
 			<article class="row">
-				<div class="col-12"><span class="label"><?php esc_html_e( 'Date', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->dt ); ?></div>
-				<div class="col-12"><span class="label"><?php esc_html_e( 'Level', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->level ); ?></div>
-				<div class="col-12"><span class="label"><?php esc_html_e( 'Class', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->class ); ?></div>
-				<div class="col-12"><span class="label"><?php esc_html_e( 'Function', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->function ); ?></div>
-				<div class="col-12"><span class="label"><?php esc_html_e( 'Line', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->line ); ?></div>
-				<div class="col-12"><span class="label"><?php esc_html_e( 'Context', 'proclaim-sermon-manager' ); ?></span></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Date', 'sermon-beacon' ); ?></span> <?php echo esc_html( $value->dt ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Level', 'sermon-beacon' ); ?></span> <?php echo esc_html( $value->level ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Class', 'sermon-beacon' ); ?></span> <?php echo esc_html( $value->class ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Function', 'sermon-beacon' ); ?></span> <?php echo esc_html( $value->function ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Line', 'sermon-beacon' ); ?></span> <?php echo esc_html( $value->line ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Context', 'sermon-beacon' ); ?></span></div>
 				<div class="col-12"><div class="code clearfix"><?php echo esc_html( trim( $value->context ) ); ?></div></div>
 			</article>
 			<?php

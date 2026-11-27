@@ -6,10 +6,10 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    '2b1771712136d63f0ed4fa70e62557eb' => $baseDir . '/src/Core/Functions/core.php',
-    '0ecdf14f9753bb884fe2a3c55c79a401' => $baseDir . '/src/Core/Functions/defines.php',
-    '1bf42cb946e1f36ab7e284ac9bd55dd2' => $baseDir . '/src/Core/Functions/database.php',
-    '8e0760fd21128b00441ec5c4abbdfb75' => $baseDir . '/src/Core/Functions/templates.php',
-    '508f928bcc69d4d7257b594ca5e3ed26' => $baseDir . '/src/Core/Functions/include.php',
-    'd75c4dd93ef9af06b15ee96390970d1c' => $baseDir . '/src/Core/Functions/misc.php',
+    'f9fde5e581ebbc5956cac03dff9a6309' => $baseDir . '/src/Core/Functions/core.php',
+    '07322b736db6a81794271870e37701dc' => $baseDir . '/src/Core/Functions/defines.php',
+    '892b637136519844933562bdf8e33318' => $baseDir . '/src/Core/Functions/database.php',
+    '71ad02792413f1bc381d5c87c76c1e38' => $baseDir . '/src/Core/Functions/templates.php',
+    'ae6b7cfbc15fc7e57407543e34f1aae6' => $baseDir . '/src/Core/Functions/include.php',
+    '678c9aaad55e27b2493859c7ed1384d5' => $baseDir . '/src/Core/Functions/misc.php',
 );

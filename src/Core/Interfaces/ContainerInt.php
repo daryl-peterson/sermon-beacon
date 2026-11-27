@@ -3,7 +3,7 @@
  * Container interface.
  * - Describes the interface of a container that exposes methods to read its entries.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt
@@ -18,7 +18,7 @@ namespace DRPPSM\Interfaces;
  * Container interface.
  * - Describes the interface of a container that exposes methods to read its entries.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt

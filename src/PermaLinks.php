@@ -2,7 +2,7 @@
 /**
  * Permalink singleton.
  *
- * @package     Proclaim-Sermon-Manager
+ * @package     DRPPSM
  * @subpackage  DRPPSM\Permalinks
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
@@ -17,7 +17,7 @@ use DRPPSM\Traits\SingletonTrait;
 /**
  * Permalink singleton.
  *
- * @package     Proclaim-Sermon-Manager
+ * @package     DRPPSM
  * @subpackage  DRPPSM\Permalinks
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson

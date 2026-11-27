@@ -115,7 +115,7 @@ class SermonListTable implements Executable, Registrable {
 		}
 
 		$this->columns['cb']     = '<input type="checkbox" />';
-		$this->columns['title']  = __( 'Sermon Title', 'proclaim-sermon-manager' );
+		$this->columns['title']  = __( 'Sermon Title', 'sermon-beacon' );
 		$this->sortable['title'] = 'title';
 
 		foreach ( $tax as $taxonomy ) {
@@ -125,13 +125,13 @@ class SermonListTable implements Executable, Registrable {
 
 		}
 
-		$this->columns['drppsm_views'] = __( 'Views', 'proclaim-sermon-manager' );
-		$this->columns['comments']     = __( 'Comments', 'proclaim-sermon-manager' );
-		$this->columns['preached']     = __( 'Preached', 'proclaim-sermon-manager' );
-		$this->columns['date']         = __( 'Published', 'proclaim-sermon-manager' );
+		$this->columns['drppsm_views'] = __( 'Views', 'sermon-beacon' );
+		$this->columns['comments']     = __( 'Comments', 'sermon-beacon' );
+		$this->columns['preached']     = __( 'Preached', 'sermon-beacon' );
+		$this->columns['date']         = __( 'Published', 'sermon-beacon' );
 
 		$this->sortable['preached']     = SermonMeta::DATE;
-		$this->sortable['drppsm_views'] = __( 'Views', 'proclaim-sermon-manager' );
+		$this->sortable['drppsm_views'] = __( 'Views', 'sermon-beacon' );
 
 		$data = array(
 			'columns'  => $this->columns,
@@ -157,8 +157,8 @@ class SermonListTable implements Executable, Registrable {
 		$url = get_admin_url() . 'edit.php?post_type=' . $this->pt;
 
 		?>
-		<input id="drppsm-custom-filters" name="drppsm-custom-filters" type="button" class="button toggle" value="<?php esc_attr_e( 'More', 'proclaim-sermon-manager' ); ?>" data-item="#drppsm-filter">
-		<input id="drppsm-filter-reset" name="drppsm-filter-reset" type="button" class="button" value="<?php esc_attr_e( 'Reset', 'proclaim-sermon-manager' ); ?>" data-url="<?php echo esc_url( $url ); ?>">
+		<input id="drppsm-custom-filters" name="drppsm-custom-filters" type="button" class="button toggle" value="<?php esc_attr_e( 'More', 'sermon-beacon' ); ?>" data-item="#drppsm-filter">
+		<input id="drppsm-filter-reset" name="drppsm-filter-reset" type="button" class="button" value="<?php esc_attr_e( 'Reset', 'sermon-beacon' ); ?>" data-url="<?php echo esc_url( $url ); ?>">
 		<div id="drppsm-filter" class="drppsm-wrap drppsm-dnone">
 			<div id="drppsm-content" class="drppsm-content">
 				<?php render_html( $this->sermon_filters() ); ?>
@@ -191,7 +191,7 @@ class SermonListTable implements Executable, Registrable {
 
 					if ( time() - $unix_preached < DAY_IN_SECONDS ) {
 						// translators: %s: The time. Such as "12 hours".
-						$date = sprintf( __( '%s ago', 'proclaim-sermon-manager' ), human_time_diff( $unix_preached ) );
+						$date = sprintf( __( '%s ago', 'sermon-beacon' ), human_time_diff( $unix_preached ) );
 					} else {
 						$date = gmdate( 'Y/m/d H:i', $unix_preached );
 					}
@@ -205,7 +205,7 @@ class SermonListTable implements Executable, Registrable {
 			}
 
 			if ( $data instanceof \WP_Error ) {
-				$data = __( 'Error', 'proclaim-sermon-manager' );
+				$data = __( 'Error', 'sermon-beacon' );
 			}
 		} catch ( \Throwable $th ) {
 			Logger::error(
@@ -214,7 +214,7 @@ class SermonListTable implements Executable, Registrable {
 					'TRACE'   => (array) $th->getTrace(),
 				)
 			);
-			$data = __( 'Error', 'proclaim-sermon-manager' );
+			$data = __( 'Error', 'sermon-beacon' );
 		}
 
 		echo $data; // phpcs:ignore
@@ -420,7 +420,7 @@ class SermonListTable implements Executable, Registrable {
 		$field = get_taxonomy_field( $tax, 'singular_name' );
 
 		/* translators: %s: Filter by service type. */
-		$label   = wp_sprintf( __( 'Filter by %s', 'proclaim-sermon-manager' ), $field );
+		$label   = wp_sprintf( __( 'Filter by %s', 'sermon-beacon' ), $field );
 		$options = '<option value="">' . esc_html( $label ) . '</option>';
 
 		foreach ( $terms as $term ) {

@@ -2,7 +2,7 @@
 /**
  * Manage Sermons with ease.
  *
- * @package     DRPSM\Proclaim Sermon Manager
+ * @package     DRPPSM
  * @category
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
@@ -12,14 +12,14 @@
  * ----------------------------------------------------------------------------
  *
  * @wordpress-plugin
- * Plugin Name:         Proclaim Sermon Manager
- * Plugin URI:          https://github.com/daryl-peterson/proclaim-sermon-manager
+ * Plugin Name:         Sermon Beacon
+ * Plugin URI:          https://github.com/daryl-peterson/sermon-beacon
  * Description:         Publish sermon recordings and notes, and organize them by series, preacher, Bible book, topic, or service type.
  * Version:             1.0.0
  * Author:              Daryl Peterson
  * License:             GPL-2.0-or-later
  * License URI:         https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:         proclaim-sermon-manager
+ * Text Domain:         sermon-beacon
  * Domain Path:         /languages
  * Requires PHP:        8.3
  * Requires at least:   6.4
@@ -51,17 +51,20 @@ define( 'DRPPSM_PATH', dirname( DRPPSM_FILE ) . $ds );
 define( 'DRPPSM_BASENAME', plugin_basename( __FILE__ ) );
 define( 'DRPPSM_URL', plugin_dir_url( __FILE__ ) );
 
-/*
-define(
-	'DRPPSM_TITLE',
-	__( 'Proclaim Sermon Manager', 'drppsm' )
+$drppsm_headers = get_file_data(
+	DRPPSM_FILE,
+	array(
+		'name'    => 'Plugin Name',
+		'version' => 'Version',
+		'domain'  => 'Text Domain',
+	)
 );
-*/
-define( 'DRPPSM_TITLE', 'Proclaim Sermon Manager' );
+
+define( 'DRPPSM_TITLE', $drppsm_headers['name'] );
 define( 'DRPPSM_MIN_WP', '6.4.0' );
-define( 'DRPPSM_VER', '1.0.0' );
+define( 'DRPPSM_VER', $drppsm_headers['version'] );
 define( 'DRPSM_KEY_PREFIX', 'drppsm' );
-define( 'DRPSM_DOMAIN', 'proclaim-sermon-manager' );
+define( 'DRPSM_DOMAIN', $drppsm_headers['domain'] );
 define( 'DRPPSM_PLUGIN', 'drppsm_plugin' );
 
 const FILE     = __FILE__;

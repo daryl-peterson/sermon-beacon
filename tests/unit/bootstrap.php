@@ -20,9 +20,9 @@ if ( ! is_file( $wp_load ) ) {
 define( 'PHPUNIT_TESTING', true );
 require_once $wp_load;
 
-$plugin_file = dirname( __DIR__, 2 ) . '/proclaim-sermon-manager.php';
-if ( ! defined( 'DRPPSM_FILE' ) || realpath( DRPPSM_FILE ) !== realpath( $plugin_file ) ) {
-	throw new RuntimeException( 'Activate this checkout of Proclaim Sermon Manager on the test WordPress installation.' );
+$checkout = realpath( dirname( __DIR__, 2 ) );
+if ( ! defined( 'DRPPSM_FILE' ) || dirname( realpath( DRPPSM_FILE ) ) !== $checkout ) {
+	throw new RuntimeException( 'Activate this plugin checkout on the test WordPress installation.' );
 }
 
 DRPPSM\include_admin_plugin();

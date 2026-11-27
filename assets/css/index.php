@@ -2,5 +2,5 @@
 /**
  * Silence is golden.
  *
- * @package Proclaim Sermon Manager
+ * @package DRPPSM
  */

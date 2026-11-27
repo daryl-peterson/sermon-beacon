@@ -2,7 +2,7 @@
 /**
  * Sermon detail test.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @subpackage  DRPPSM\Tests\SermonDetailTest
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
@@ -17,7 +17,7 @@ use DRPPSM\SermonDetail;
 /**
  * Sermon detail test.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @subpackage  DRPPSM\Tests\SermonDetailTest
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson

@@ -2,7 +2,7 @@
 /**
  * Post type registration abstract.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt
@@ -21,7 +21,7 @@ use DRPPSM\Helper;
 /**
  * Post type registration.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt
@@ -87,7 +87,7 @@ class PostTypeReg {
 
 		if ( ! $this->exist() || is_wp_error( $result ) ) {
 			// @codeCoverageIgnoreStart
-			$message = __( 'Failed to add post type : ', 'proclaim-sermon-manager' ) . $this->pt;
+			$message = __( 'Failed to add post type : ', 'sermon-beacon' ) . $this->pt;
 			if ( is_wp_error( $result ) ) {
 				$message = $result->get_error_message();
 			}
@@ -121,7 +121,7 @@ class PostTypeReg {
 
 		if ( $this->exist() || is_wp_error( $result ) ) {
 			// @codeCoverageIgnoreStart
-			$message = __( 'Failed to remove post type : ', 'proclaim-sermon-manager' ) . $this->pt;
+			$message = __( 'Failed to remove post type : ', 'sermon-beacon' ) . $this->pt;
 			if ( is_wp_error( $result ) ) {
 				$message = $result->get_error_message();
 			}

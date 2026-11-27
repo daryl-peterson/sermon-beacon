@@ -2,7 +2,7 @@
 /**
  * Logging.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt
@@ -24,7 +24,7 @@ use DRPPSM\Logging\LogWritterInt;
 /**
  * Logging.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt

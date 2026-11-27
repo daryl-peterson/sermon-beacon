@@ -2,7 +2,7 @@
 /**
  * Admin menu interface.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  *
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
@@ -16,7 +16,7 @@ namespace DRPPSM\Interfaces;
 /**
  * Admin menu interface.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  *
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson

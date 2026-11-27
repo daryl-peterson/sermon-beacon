@@ -107,7 +107,7 @@ class SermonDetail implements Executable, Registrable {
 		$cmb = \new_cmb2_box(
 			array(
 				'id'           => $this->cmb_id,
-				'title'        => __( 'Sermon Details', 'proclaim-sermon-manager' ),
+				'title'        => __( 'Sermon Details', 'sermon-beacon' ),
 				'object_types' => array( $this->pt_sermon ),
 				'context'      => 'normal',
 				'priority'     => 'high',
@@ -310,9 +310,9 @@ class SermonDetail implements Executable, Registrable {
 
 		$cmb->add_field(
 			array(
-				'name'         => esc_html__( 'Date Preached', 'proclaim-sermon-manager' ),
+				'name'         => esc_html__( 'Date Preached', 'sermon-beacon' ),
 				// translators: %1 Date preached.
-				// 'desc'         => '<br>' . wp_sprintf( esc_html__( 'format: %s', 'proclaim-sermon-manager' ), $format ), .
+				// 'desc'         => '<br>' . wp_sprintf( esc_html__( 'format: %s', 'sermon-beacon' ), $format ), .
 				'id'           => SermonMeta::DATE,
 				'type'         => 'text_datetime_timestamp',
 				'autocomplete' => 'off',
@@ -338,7 +338,7 @@ class SermonDetail implements Executable, Registrable {
 					// translators: %1$s The singular label. Default Service Type.
 					// translators: %2$s The plural label. Default Service Types.
 					// translators: %3$s <a href="edit-tags.php?taxonomy=drppsm_stype&post_type=drppsm" target="_blank">here</a>.
-					esc_html__( 'Select the %1$s. Modify the %2$s %3$s.', 'proclaim-sermon-manager' ),
+					esc_html__( 'Select the %1$s. Modify the %2$s %3$s.', 'sermon-beacon' ),
 					strtolower( TaxUtils::get_taxonomy_field( $this->tax_service_type, 'singular_name' ) ),
 					strtolower( TaxUtils::get_taxonomy_field( $this->tax_service_type, 'label' ) ),
 					'<a href="' . admin_url( 'edit-tags.php?taxonomy=drppsm_stype&post_type=drppsm' ) . '" target="_blank">here</a>'
@@ -364,15 +364,15 @@ class SermonDetail implements Executable, Registrable {
 		$desc = wp_sprintf(
 			// translators: %1$s Bible book.
 			// translators: %2$s The plural label. Bible books.
-			esc_html__( 'Enter the Bible passage with the full book names, e.g. %1$s Or multiple books like %2$s', 'proclaim-sermon-manager' ),
-			'<code>' . __( 'John 3:16-18', 'proclaim-sermon-manager' ) . '</code><br>',
+			esc_html__( 'Enter the Bible passage with the full book names, e.g. %1$s Or multiple books like %2$s', 'sermon-beacon' ),
+			'<code>' . __( 'John 3:16-18', 'sermon-beacon' ) . '</code><br>',
 			'<code>' .
-				__( 'John 3:16-18, Luke 2:1-3', 'proclaim-sermon-manager' ) .
+				__( 'John 3:16-18, Luke 2:1-3', 'sermon-beacon' ) .
 			'</code>'
 		);
 		$cmb->add_field(
 			array(
-				'name' => __( 'Main Bible Passage', 'proclaim-sermon-manager' ),
+				'name' => __( 'Main Bible Passage', 'sermon-beacon' ),
 				'desc' => $desc,
 				'id'   => $meta,
 				'type' => 'text',
@@ -396,10 +396,10 @@ class SermonDetail implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'      => $meta,
-				'name'    => __( 'Description', 'proclaim-sermon-manager' ),
+				'name'    => __( 'Description', 'sermon-beacon' ),
 				'desc'    => __(
 					'Type a brief description about this sermon, an outline, or a full manuscript',
-					'proclaim-sermon-manager'
+					'sermon-beacon'
 				),
 				'type'    => 'wysiwyg',
 				'options' => array(

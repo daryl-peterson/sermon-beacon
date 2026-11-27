@@ -19,8 +19,8 @@ if ( $trans ) {
 	return $trans;
 }
 
-$single = __( 'Book', 'proclaim-sermon-manager' );
-$plural = __( 'Books', 'proclaim-sermon-manager' );
+$single = __( 'Book', 'sermon-beacon' );
+$plural = __( 'Books', 'sermon-beacon' );
 $slug   = PermaLinks::add( DRPPSM_TAX_BOOK, $plural );
 
 $result = array(
@@ -34,19 +34,19 @@ $result = array(
 		'parent_item_colon' => null,
 
 		/* translators: %s: search */
-		'search_items'      => wp_sprintf( __( 'Search %s', 'proclaim-sermon-manager' ), $plural ),
+		'search_items'      => wp_sprintf( __( 'Search %s', 'sermon-beacon' ), $plural ),
 		/* translators: %s: all */
-		'all_items'         => wp_sprintf( __( 'All %s', 'proclaim-sermon-manager' ), $plural ),
+		'all_items'         => wp_sprintf( __( 'All %s', 'sermon-beacon' ), $plural ),
 		/* translators: %s: edit */
-		'edit_item'         => wp_sprintf( __( 'Edit %s', 'proclaim-sermon-manager' ), $single ),
+		'edit_item'         => wp_sprintf( __( 'Edit %s', 'sermon-beacon' ), $single ),
 		/* translators: %s: update */
-		'update_item'       => wp_sprintf( __( 'Update %s', 'proclaim-sermon-manager' ), $single ),
+		'update_item'       => wp_sprintf( __( 'Update %s', 'sermon-beacon' ), $single ),
 		/* translators: %s: add new */
-		'add_new_item'      => wp_sprintf( __( 'Add New %s', 'proclaim-sermon-manager' ), $single ),
+		'add_new_item'      => wp_sprintf( __( 'Add New %s', 'sermon-beacon' ), $single ),
 		/* translators: %s: new name */
-		'new_item_name'     => wp_sprintf( __( 'New %s name', 'proclaim-sermon-manager' ), $single ),
+		'new_item_name'     => wp_sprintf( __( 'New %s name', 'sermon-beacon' ), $single ),
 		/* translators: %s: not found */
-		'not_found'         => wp_sprintf( __( 'No %s found', 'proclaim-sermon-manager' ), $plural ),
+		'not_found'         => wp_sprintf( __( 'No %s found', 'sermon-beacon' ), $plural ),
 	),
 	'show_ui'           => true,
 	'query_var'         => true,

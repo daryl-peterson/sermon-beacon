@@ -222,17 +222,17 @@ class SermonSorting implements Executable {
 			array(
 				'className' => 'drppsm-sort-series',
 				'taxonomy'  => $this->tax_series,
-				'title'     => __( 'Series', 'proclaim-sermon-manager' ),
+				'title'     => __( 'Series', 'sermon-beacon' ),
 			),
 			array(
 				'className' => 'drppsm-sort-topics',
 				'taxonomy'  => $this->tax_topics,
-				'title'     => __( 'Topic', 'proclaim-sermon-manager' ),
+				'title'     => __( 'Topic', 'sermon-beacon' ),
 			),
 			array(
 				'className' => 'drppsm-sort-book',
 				'taxonomy'  => $this->tax_bible,
-				'title'     => __( 'Book', 'proclaim-sermon-manager' ),
+				'title'     => __( 'Book', 'sermon-beacon' ),
 			),
 			array(
 				'className' => 'drppsm-sort-stype',

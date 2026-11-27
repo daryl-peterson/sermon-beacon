@@ -44,7 +44,7 @@ $tax_stype    = DRPPSM_TAX_SERVICE_TYPE;
 
 			// Get date meta.
 			$args_date = array(
-				'item_label' => __( 'Date', 'proclaim-sermon-manager' ),
+				'item_label' => __( 'Date', 'sermon-beacon' ),
 				'item_value' => get_the_date(),
 			);
 			get_partial( 'sermon-archive-meta', $args_date );

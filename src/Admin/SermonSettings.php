@@ -89,8 +89,8 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	public function register_metaboxes( callable $display_cb ): void {
-		$menu_title = __( 'Settings', 'proclaim-sermon-manager' );
-		$title      = 'Proclaim ' . __( 'Sermon Manager Settings', 'proclaim-sermon-manager' );
+		$menu_title = __( 'Settings', 'sermon-beacon' );
+		$title      = 'Proclaim ' . __( 'Sermon Manager Settings', 'sermon-beacon' );
 
 		/**
 		 * Registers main options page menu item and form.
@@ -150,15 +150,15 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 */
 	private function common_base_slug( CMB2 $cmb ): void {
 
-		$desc  = __( 'If this option is checked, the taxonomies would also be under the slug set above.', 'proclaim-sermon-manager' );
+		$desc  = __( 'If this option is checked, the taxonomies would also be under the slug set above.', 'sermon-beacon' );
 		$desc .= $this->dot();
-		$s1    = '<code>' . __( '/sermons/series/jesus', 'proclaim-sermon-manager' ) . '</code>';
-		$s2    = '<code>' . __( '/sermons/preacher/mark', 'proclaim-sermon-manager' ) . '</code>';
+		$s1    = '<code>' . __( '/sermons/series/jesus', 'sermon-beacon' ) . '</code>';
+		$s2    = '<code>' . __( '/sermons/preacher/mark', 'sermon-beacon' ) . '</code>';
 
 		$desc .= wp_sprintf(
 			// translators: %1$s Example series path, effectively <code>/sermons/series/jesus</code>.
 			// translators: %2$s Example preacher path, effectively <code>/sermons/preacher/mark</code>.
-			__( 'For example, by default, series named “Jesus” would be under %1$s, preacher “Mark” would be under %2$s, and so on.', 'proclaim-sermon-manager' ),
+			__( 'For example, by default, series named “Jesus” would be under %1$s, preacher “Mark” would be under %2$s, and so on.', 'sermon-beacon' ),
 			$s1,
 			$s2
 		);
@@ -166,7 +166,7 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'        => Settings::COMMON_BASE_SLUG,
-				'name'      => __( 'Common Base Slug', 'proclaim-sermon-manager' ),
+				'name'      => __( 'Common Base Slug', 'sermon-beacon' ),
 				'type'      => 'checkbox',
 				'after_row' => $this->description( $desc ),
 			)
@@ -181,11 +181,11 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function date_format( CMB2 $cmb ): void {
-		$desc = __( 'Used only in admin area, when creating a new Sermon', 'proclaim-sermon-manager' );
+		$desc = __( 'Used only in admin area, when creating a new Sermon', 'sermon-beacon' );
 		$cmb->add_field(
 			array(
 				'id'         => Settings::DATE_FORMAT,
-				'name'       => __( 'Date Format', 'proclaim-sermon-manager' ),
+				'name'       => __( 'Date Format', 'sermon-beacon' ),
 				'type'       => 'select',
 				'options'    => array(
 					'F j, Y, g:i A' => 'Febuary 15, 1971, 5:00 AM',
@@ -197,7 +197,7 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 				),
 				'after_row'  => $this->description( $desc ),
 				'before_row' => function () {
-					$this->add_section( __( 'Sermon Settings', 'proclaim-sermon-manager' ) );
+					$this->add_section( __( 'Sermon Settings', 'sermon-beacon' ) );
 				},
 
 			)
@@ -212,12 +212,12 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function archive_order_by( CMB2 $cmb ): void {
-		$desc  = __( 'Changes the way sermons are ordered by default.', 'proclaim-sermon-manager' ) . ' ';
-		$desc .= __( 'Affects the RSS feed and shown date as well. Default "Date Preached".', 'proclaim-sermon-manager' );
+		$desc  = __( 'Changes the way sermons are ordered by default.', 'sermon-beacon' ) . ' ';
+		$desc .= __( 'Affects the RSS feed and shown date as well. Default "Date Preached".', 'sermon-beacon' );
 		$cmb->add_field(
 			array(
 				'id'               => Settings::ARCHIVE_ORDER_BY,
-				'name'             => __( 'Order sermons by', 'proclaim-sermon-manager' ),
+				'name'             => __( 'Order sermons by', 'sermon-beacon' ),
 				'type'             => 'select',
 				'show_option_none' => true,
 				'options'          => array(
@@ -229,7 +229,7 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 				),
 				'after_row'        => $this->description( $desc ),
 				'before_row'       => function () {
-					$this->add_section( __( 'Archive Settings', 'proclaim-sermon-manager' ) );
+					$this->add_section( __( 'Archive Settings', 'sermon-beacon' ) );
 				},
 			)
 		);
@@ -243,11 +243,11 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function archive_order( CMB2 $cmb ): void {
-		$desc = __( 'Related to the setting above. Default descending.', 'proclaim-sermon-manager' );
+		$desc = __( 'Related to the setting above. Default descending.', 'sermon-beacon' );
 		$cmb->add_field(
 			array(
 				'id'               => Settings::ARCHIVE_ORDER,
-				'name'             => __( 'Order direction', 'proclaim-sermon-manager' ),
+				'name'             => __( 'Order direction', 'sermon-beacon' ),
 				'type'             => 'select',
 				'show_option_none' => true,
 				'options'          => array(
@@ -267,11 +267,11 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function sermon_layout( CMB2 $cmb ): void {
-		$desc = __( 'How sermon archive pages will be displayed.', 'proclaim-sermon-manager' );
+		$desc = __( 'How sermon archive pages will be displayed.', 'sermon-beacon' );
 		$cmb->add_field(
 			array(
 				'id'        => Settings::SERMON_LAYOUT,
-				'name'      => __( 'Layout', 'proclaim-sermon-manager' ),
+				'name'      => __( 'Layout', 'sermon-beacon' ),
 				'type'      => 'select',
 				'options'   => Settings::SERMON_LAYOUT_OPTS,
 				'after_row' => $this->description( $desc ),
@@ -287,11 +287,11 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function sermon_count( CMB2 $cmb ): void {
-		$desc = __( 'Affects only the default number, other settings will override it', 'proclaim-sermon-manager' );
+		$desc = __( 'Affects only the default number, other settings will override it', 'sermon-beacon' );
 		$cmb->add_field(
 			array(
 				'id'         => Settings::SERMON_COUNT,
-				'name'       => __( 'Per Page', 'proclaim-sermon-manager' ),
+				'name'       => __( 'Per Page', 'sermon-beacon' ),
 				'type'       => 'text',
 				'attributes' => array(
 					'type'    => 'number',
@@ -310,15 +310,15 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function sermon_single( CMB2 $cmb ): void {
-		$s1 = '<code>' . __( '/sermon/mark', 'proclaim-sermon-manager' ) . '</code>';
-		$s2 = '<code>' . __( '/lecture/mark', 'proclaim-sermon-manager' ) . '</code>';
+		$s1 = '<code>' . __( '/sermon/mark', 'sermon-beacon' ) . '</code>';
+		$s2 = '<code>' . __( '/lecture/mark', 'sermon-beacon' ) . '</code>';
 
 		$desc = AdminMsg::label_single() . '<br>';
 
 		$desc .= wp_sprintf(
 			// translators: %1$s Default sermon slug/path. Effectively <code>/sermon/mark</code>.
 			// translators: %2$s Example lecture slug/path. Effectively <code>/lecture/mark</code>.
-			__( 'Changing "Sermon" to "Lecture" would result in %1$s becoming %2$s.', 'proclaim-sermon-manager' ),
+			__( 'Changing "Sermon" to "Lecture" would result in %1$s becoming %2$s.', 'sermon-beacon' ),
 			$s1,
 			$s2
 		);
@@ -327,11 +327,11 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'         => Settings::SERMON_SINGULAR,
-				'name'       => __( 'Singular Label', 'proclaim-sermon-manager' ),
+				'name'       => __( 'Singular Label', 'sermon-beacon' ),
 				'type'       => 'text',
 				'after_row'  => $this->description( $desc ),
 				'before_row' => function () {
-					$this->add_section( __( 'Sermon Labels', 'proclaim-sermon-manager' ) );
+					$this->add_section( __( 'Sermon Labels', 'sermon-beacon' ) );
 				},
 			)
 		);
@@ -345,14 +345,14 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function sermon_plural( CMB2 $cmb ): void {
-		$s1 = '<code>' . __( '/sermons/', 'proclaim-sermon-manager' ) . '</code>';
-		$s2 = '<code>' . __( '/lectures/', 'proclaim-sermon-manager' ) . '</code>';
+		$s1 = '<code>' . __( '/sermons/', 'sermon-beacon' ) . '</code>';
+		$s2 = '<code>' . __( '/lectures/', 'sermon-beacon' ) . '</code>';
 
 		$desc  = AdminMsg::label_plural() . '<br>';
 		$desc .= wp_sprintf(
 			// translators: %1$s Default series slug/path. Effectively <code>/sermons/</code>.
 			// translators: %2$s Example listings slug/path. Effectively <code>/lectures/</code>.
-			__( 'Changing "Sermons" to "Lectures" would result in %1$s becoming %2$s.', 'proclaim-sermon-manager' ),
+			__( 'Changing "Sermons" to "Lectures" would result in %1$s becoming %2$s.', 'sermon-beacon' ),
 			$s1,
 			$s2
 		);
@@ -361,7 +361,7 @@ class SermonSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'        => Settings::SERMON_PLURAL,
-				'name'      => __( 'Plural Label', 'proclaim-sermon-manager' ),
+				'name'      => __( 'Plural Label', 'sermon-beacon' ),
 				'type'      => 'text',
 				'after_row' => $this->description( $desc ),
 			)

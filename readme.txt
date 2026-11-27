@@ -1,5 +1,6 @@
-=== Proclaim Sermon Manager ===
+=== Sermon Beacon ===
 Contributors: daryl-peterson
+Donate link: https://www.buymeacoffee.com/daryl.peterson
 Tags: sermons, audio, video, church, sermon archive
 Requires at least: 6.4
 Tested up to: 7.1
@@ -32,13 +33,13 @@ If you publish an externally hosted audio or video file, visitors' browsers conn
 
 = Source code and libraries =
 
-* [Plugin source and build instructions](https://github.com/daryl-peterson/proclaim-sermon-manager)
+* [Plugin source and build instructions](https://github.com/daryl-peterson/sermon-beacon)
 * [CMB2 2.11.0 source](https://github.com/CMB2/CMB2/tree/v2.11.0)
 * [Plyr 3.7.8 source and MIT license](https://github.com/sampotts/plyr/tree/v3.7.8)
 
 == Installation ==
 
-1. Install and activate Proclaim Sermon Manager from the Plugins screen.
+1. Install and activate the plugin from the Plugins screen.
 2. Go to Sermons and add a sermon.
 3. Enter the date and Scripture reference, then attach a recording or PDF notes in Sermon Files.
 4. Assign terms such as a series or preacher and publish.

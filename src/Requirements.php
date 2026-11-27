@@ -2,7 +2,7 @@
 /**
  * Run checks to see if plugin can be activated / installed.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt
@@ -25,7 +25,7 @@ use DRPPSM\Traits\ExecutableTrait;
 /**
  * Run checks to see if plugin can be activated / installed.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt
@@ -98,7 +98,7 @@ class Requirements implements Executable, Registrable {
 		if ( empty( $version ) ) {
 			$version = DRPPSM_MIN_PHP;
 		}
-		$message = __( 'This Plugin requires PHP : ', 'proclaim-sermon-manager' ) . $version;
+		$message = __( 'This Plugin requires PHP : ', 'sermon-beacon' ) . $version;
 		if ( version_compare( PHP_VERSION, $version ) >= 0 ) {
 			return true;
 		}
@@ -122,7 +122,7 @@ class Requirements implements Executable, Registrable {
 			$version = DRPPSM_MIN_WP;
 		}
 
-		$message = __( 'This Plugin requires WP : ', 'proclaim-sermon-manager' ) . $version;
+		$message = __( 'This Plugin requires WP : ', 'sermon-beacon' ) . $version;
 		if ( version_compare( $wp_version, $version ) >= 0 ) {
 			return true;
 		}

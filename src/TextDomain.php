@@ -2,7 +2,7 @@
 /**
  * Language locales.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  *
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
@@ -22,7 +22,7 @@ use DRPPSM\Traits\ExecutableTrait;
 /**
  * Language locales.
  *
- * @package     Proclaim Sermon Manager
+ * @package     DRPPSM
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
  * @license     https://www.gnu.org/licenses/gpl-3.0.txt
@@ -84,11 +84,11 @@ class TextDomain implements TextDomainInt {
 			}
 		}
 
-		$locale = apply_filters( 'plugin_locale', determine_locale(), 'proclaim-sermon-manager' );
+		$locale = apply_filters( 'plugin_locale', determine_locale(), DRPSM_DOMAIN );
 		$path   = dirname( plugin_basename( FILE ) ) . '/languages/';
 
 		// phpcs:disable
-		$mofile = 'proclaim-sermon-manager' . '-' . $locale . '.mo';
+		$mofile = DRPSM_DOMAIN . '-' . $locale . '.mo';
 		// phpcs:enable
 
 		$result = load_plugin_textdomain( DRPSM_DOMAIN, false, $path );

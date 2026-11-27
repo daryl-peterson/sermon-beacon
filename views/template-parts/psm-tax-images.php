@@ -28,7 +28,7 @@ $list = $args['list'];
 $cols = max( 1, min( 4, (int) $args['columns'] ?: 3 ) );
 $size = $args['size'];
 
-$no_image_text = __( 'Coming Soon', 'proclaim-sermon-manager' );
+$no_image_text = __( 'Coming Soon', 'sermon-beacon' );
 
 
 ?>

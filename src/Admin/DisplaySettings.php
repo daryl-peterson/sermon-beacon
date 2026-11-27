@@ -62,7 +62,7 @@ class DisplaySettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	public function register_metaboxes( callable $display_cb ) {
-		$title = 'Proclaim ' . __( 'Sermon Manager Settings', 'proclaim-sermon-manager' );
+		$title = 'Proclaim ' . __( 'Sermon Manager Settings', 'sermon-beacon' );
 
 		/**
 		 * Registers main options page menu item and form.
@@ -101,11 +101,11 @@ class DisplaySettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function images_per_row( CMB2 $cmb ): void {
-		$desc = __( 'For series, preacher image lists images per row.', 'proclaim-sermon-manager' );
+		$desc = __( 'For series, preacher image lists images per row.', 'sermon-beacon' );
 		$cmb->add_field(
 			array(
 				'id'               => Settings::IMAGES_PER_ROW,
-				'name'             => __( 'Images per row', 'proclaim-sermon-manager' ),
+				'name'             => __( 'Images per row', 'sermon-beacon' ),
 				'type'             => 'select',
 				'show_option_none' => true,
 				'options'          => array(
@@ -116,7 +116,7 @@ class DisplaySettings extends BaseSettings implements Executable, Registrable {
 				),
 				'after_row'        => $this->description( $desc ),
 				'before_row'       => function () {
-					$this->add_section( __( 'Image Lists', 'proclaim-sermon-manager' ) );
+					$this->add_section( __( 'Image Lists', 'sermon-beacon' ) );
 				},
 			)
 		);
@@ -132,17 +132,17 @@ class DisplaySettings extends BaseSettings implements Executable, Registrable {
 	private function default_image( CMB2 $cmb ): void {
 		$desc = __(
 			'Sets the default sermon image that would show up if there is no sermon or series image set.',
-			'proclaim-sermon-manager'
+			'sermon-beacon'
 		);
 
 		$cmb->add_field(
 			array(
-				'name'       => __( 'Default Image', 'proclaim-sermon-manager' ),
+				'name'       => __( 'Default Image', 'sermon-beacon' ),
 				'id'         => Settings::DEFAULT_IMAGE,
 				'type'       => 'file',
 				'after_row'  => $this->description( $desc ),
 				'before_row' => function () {
-					$this->add_section( __( 'Display Settings', 'proclaim-sermon-manager' ) );
+					$this->add_section( __( 'Display Settings', 'sermon-beacon' ) );
 				},
 			)
 		);
@@ -156,11 +156,12 @@ class DisplaySettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function disable_css( CMB2 $cmb ): void {
-		$desc = __( 'Disable Proclaim Sermon Manager\'s CSS.', 'proclaim-sermon-manager' );
+		/* translators: %s: Plugin name. */
+		$desc = sprintf( __( 'Disable the styles added by %s.', 'sermon-beacon' ), DRPPSM_TITLE );
 		$cmb->add_field(
 			array(
 				'id'        => Settings::DISABLE_CSS,
-				'name'      => __( 'Sermon styles', 'proclaim-sermon-manager' ),
+				'name'      => __( 'Sermon styles', 'sermon-beacon' ),
 				'type'      => 'checkbox',
 				'after_row' => $this->description( $desc ),
 			)
@@ -179,10 +180,10 @@ class DisplaySettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'         => Settings::HIDE_FILTERS,
-				'name'       => __( 'Hide Filtering', 'proclaim-sermon-manager' ),
+				'name'       => __( 'Hide Filtering', 'sermon-beacon' ),
 				'type'       => 'checkbox',
 				'before_row' => function () {
-					$this->add_section( __( 'Sermon Filtering / Sorting', 'proclaim-sermon-manager' ) );
+					$this->add_section( __( 'Sermon Filtering / Sorting', 'sermon-beacon' ) );
 				},
 			)
 		);
@@ -200,7 +201,7 @@ class DisplaySettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'   => Settings::HIDE_BOOKS,
-				'name' => __( 'Hide Bible', 'proclaim-sermon-manager' ),
+				'name' => __( 'Hide Bible', 'sermon-beacon' ),
 				'type' => 'checkbox',
 			)
 		);

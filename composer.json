@@ -1,5 +1,5 @@
 {
-	"name": "daryl-peterson/drp-proclaim-sermon-manager",
+	"name": "daryl-peterson/sermon-beacon",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"authors": [
@@ -16,7 +16,7 @@
 		"sermons",
 		"sermon manager"
 	],
-	"homepage": "https://github.com/daryl-peterson/proclaim-sermon-manager",
+	"homepage": "https://github.com/daryl-peterson/sermon-beacon",
 	"autoload": {
 		"psr-4": {
 			"DRPPSM\\": "src/",

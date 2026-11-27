@@ -2,7 +2,25 @@
 set -euo pipefail
 
 root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-output="${1:-$PWD/proclaim-sermon-manager.zip}"
+# Keep the checkout entry point usable by sites that activated it before the rename.
+entry=proclaim-sermon-manager.php
+header() {
+    sed -n "s/^[[:space:]]*\\*[[:space:]]*$1:[[:space:]]*//p" "$root/$entry"
+}
+
+slug="$(header 'Text Domain')"
+name="$(header 'Plugin Name')"
+version="$(header Version)"
+if [[ ! "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ || -z "$name" || -z "$version" ]]; then
+    printf 'Set a plugin name, version, and valid Text Domain in %s.\n' "$entry" >&2
+    exit 1
+fi
+if [[ "$(head -n 1 "$root/readme.txt")" != "=== $name ===" || "$(sed -n 's/^Stable tag: *//p' "$root/readme.txt")" != "$version" ]]; then
+    printf 'Match the readme title and stable tag to the plugin name and version.\n' >&2
+    exit 1
+fi
+
+output="${1:-$PWD/$slug.zip}"
 output="$(realpath -m -- "$output")"
 if [[ "$output" != *.zip || ! -d "$(dirname -- "$output")" || -e "$output" ]]; then
     printf 'Choose a new .zip file in an existing directory.\n' >&2
@@ -15,7 +33,7 @@ fi
 
 staging="$(mktemp -d)"
 trap 'rm -rf -- "$staging"' EXIT
-plugin="$staging/proclaim-sermon-manager"
+plugin="$staging/$slug"
 mkdir -- "$plugin"
 
 tar -C "$root" \
@@ -24,15 +42,18 @@ tar -C "$root" \
     --exclude='lib/cmb2/cmb2/.phpcs.xml.dist' --exclude='lib/cmb2/cmb2/example-functions.php' \
     --exclude='lib/cmb2/cmb2/package-lock.json' --exclude='lib/cmb2/cmb2/CONTRIBUTING.md' \
     --exclude='lib/cmb2/cmb2/CODE_OF_CONDUCT.md' \
-    -cf - proclaim-sermon-manager.php index.php readme.txt LICENSE.txt composer.json composer.lock assets config languages lib src views \
+    -cf - "$entry" index.php readme.txt LICENSE composer.json composer.lock assets config languages lib src views \
     | tar -C "$plugin" -xf -
 
 cd -- "$plugin"
+if [[ "$entry" != "$slug.php" ]]; then
+    mv -- "$entry" "$slug.php"
+fi
 mv lib vendor
 composer config vendor-dir vendor
 composer dump-autoload --no-dev --classmap-authoritative --no-plugins --no-scripts
 
 cd -- "$staging"
-zip -q -r "$staging/release.zip" proclaim-sermon-manager
+zip -q -r "$staging/release.zip" "$slug"
 mv -- "$staging/release.zip" "$output"
 printf '%s\n' "$output"

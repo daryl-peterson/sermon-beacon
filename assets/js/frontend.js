@@ -1,7 +1,7 @@
 /**
  * Fontend jquery script.
  *
- * @package Proclaim Sermon Manager
+ * @package DRPPSM
  * @since 1.0.0
  */
 

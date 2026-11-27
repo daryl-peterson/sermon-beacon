@@ -1,0 +1,1036 @@
+# Copyright (C) 2026 Daryl Peterson
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sermon Beacon 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/proclaim-sermon-manager\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-27T06:27:37-06:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sermon-beacon\n"
+
+#. Plugin Name of the plugin
+#: proclaim-sermon-manager.php
+msgid "Sermon Beacon"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: proclaim-sermon-manager.php
+msgid "https://github.com/daryl-peterson/sermon-beacon"
+msgstr ""
+
+#. Description of the plugin
+#: proclaim-sermon-manager.php
+msgid "Publish sermon recordings and notes, and organize them by series, preacher, Bible book, topic, or service type."
+msgstr ""
+
+#. Author of the plugin
+#: proclaim-sermon-manager.php
+msgid "Daryl Peterson"
+msgstr ""
+
+#: config/post-type-sermon.php:49
+msgid "Add New"
+msgstr ""
+
+#. translators: %s: add new sermon
+#. translators: %s: add new
+#. translators: %s preacher
+#. translators: %s Add New Series
+#. translators: %s Add New Topic
+#: config/post-type-sermon.php:52
+#: config/taxonomy-bible-book.php:45
+#: config/taxonomy-preacher.php:45
+#: config/taxonomy-series.php:45
+#: config/taxonomy-topics.php:38
+#, php-format
+msgid "Add New %s"
+msgstr ""
+
+#. translators: %s: edit sermon
+#. translators: %s: edit
+#. translators: %s preacher
+#. translators: %s Edit Series
+#. translators: %s: service type
+#. translators: %s Edit Topic
+#: config/post-type-sermon.php:55
+#: config/taxonomy-bible-book.php:41
+#: config/taxonomy-preacher.php:41
+#: config/taxonomy-series.php:41
+#: config/taxonomy-service-type.php:40
+#: config/taxonomy-topics.php:34
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: new sermon
+#: config/post-type-sermon.php:58
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#. translators: %s: view sermon
+#: config/post-type-sermon.php:61
+#: config/post-type-sermon.php:64
+msgid "View %"
+msgstr ""
+
+#. translators: %s: search sermons
+#. translators: %s preacher
+#. translators: %s Search Topics
+#: config/post-type-sermon.php:67
+#: config/taxonomy-preacher.php:37
+#: config/taxonomy-topics.php:30
+#, php-format
+msgctxt "Search %s"
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s: sermon not found
+#: config/post-type-sermon.php:70
+#, php-format
+msgctxt "No %s found"
+msgid "No %s found"
+msgstr ""
+
+#. translators: %s: sermon not found in trash
+#: config/post-type-sermon.php:73
+#, php-format
+msgctxt "No %s found in trash"
+msgid "No %s found in trash"
+msgstr ""
+
+#. translators: %s: set featured image
+#: config/post-type-sermon.php:76
+#, php-format
+msgctxt "%s Image"
+msgid "Set %s Image"
+msgstr ""
+
+#. translators: %s: featured image
+#: config/post-type-sermon.php:79
+#, php-format
+msgid "%s Image"
+msgstr ""
+
+#. translators: %s: remove featured image
+#: config/post-type-sermon.php:82
+#, php-format
+msgid "Remove %s Image"
+msgstr ""
+
+#: config/post-type-sermon.php:84
+msgid "Use as Sermon Image"
+msgstr ""
+
+#: config/post-type-sermon.php:85
+msgid "Insert to sermon"
+msgstr ""
+
+#: config/post-type-sermon.php:86
+msgid "Uploaded to this sermon"
+msgstr ""
+
+#: config/post-type-sermon.php:87
+msgid "Filter Sermons"
+msgstr ""
+
+#: config/post-type-sermon.php:88
+msgid "Sermon Navigation"
+msgstr ""
+
+#: config/post-type-sermon.php:89
+msgid "Sermon List"
+msgstr ""
+
+#: config/taxonomy-bible-book.php:22
+#: src/SermonSorting.php:235
+msgid "Book"
+msgstr ""
+
+#: config/taxonomy-bible-book.php:23
+msgid "Books"
+msgstr ""
+
+#. translators: %s: search
+#. translators: %s Search Series
+#. translators: %s: service type
+#: config/taxonomy-bible-book.php:37
+#: config/taxonomy-series.php:37
+#: config/taxonomy-service-type.php:36
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s: all
+#. translators: %s preacher
+#. translators: %s All Series
+#. translators: %s: service type
+#. translators: %s All Topics
+#: config/taxonomy-bible-book.php:39
+#: config/taxonomy-preacher.php:39
+#: config/taxonomy-series.php:39
+#: config/taxonomy-service-type.php:38
+#: config/taxonomy-topics.php:32
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#. translators: %s: update
+#. translators: %s preacher
+#. translators: %s Update Series
+#. translators: %s: service type
+#. translators: %s Update Topic
+#: config/taxonomy-bible-book.php:43
+#: config/taxonomy-preacher.php:43
+#: config/taxonomy-series.php:43
+#: config/taxonomy-service-type.php:42
+#: config/taxonomy-topics.php:36
+#, php-format
+msgid "Update %s"
+msgstr ""
+
+#. translators: %s: new name
+#. translators: %s preacher
+#. translators: %s New Series name
+#. translators: %s: service type
+#. translators: %s New Topic Name
+#: config/taxonomy-bible-book.php:47
+#: config/taxonomy-preacher.php:47
+#: config/taxonomy-series.php:47
+#: config/taxonomy-service-type.php:46
+#: config/taxonomy-topics.php:40
+#, php-format
+msgid "New %s name"
+msgstr ""
+
+#. translators: %s: not found
+#. translators: %s preacher
+#. translators: %s No Series found
+#. translators: %s: service type
+#. translators: %s No Topic Found
+#: config/taxonomy-bible-book.php:49
+#: config/taxonomy-preacher.php:49
+#: config/taxonomy-series.php:49
+#: config/taxonomy-service-type.php:48
+#: config/taxonomy-topics.php:42
+#, php-format
+msgid "No %s found"
+msgstr ""
+
+#: config/taxonomy-series.php:29
+#: src/Admin/SPSeries.php:91
+#: src/SermonSorting.php:225
+msgid "Series"
+msgstr ""
+
+#. translators: %s: service type
+#: config/taxonomy-service-type.php:44
+#, php-format
+msgid "Add new %s"
+msgstr ""
+
+#: config/taxonomy-topics.php:16
+#: src/SermonSorting.php:230
+msgid "Topic"
+msgstr ""
+
+#: config/taxonomy-topics.php:17
+msgid "Topics"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:66
+msgid "All Sermons"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:81
+#: src/Admin/AdminMenu.php:82
+msgid "About"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:99
+msgid "Import / Export"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:100
+msgid "Import/Export"
+msgstr ""
+
+#. translators: %s: Plugin version number.
+#: src/Admin/AdminMenu.php:136
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:141
+msgid "Buy Me a Coffee"
+msgstr ""
+
+#: src/Admin/AdminMsg.php:35
+msgid "The label should be in the singular form."
+msgstr ""
+
+#: src/Admin/AdminMsg.php:45
+msgid "The label should be in the plural form."
+msgstr ""
+
+#: src/Admin/AdminMsg.php:55
+msgid "Audio & Video Player"
+msgstr ""
+
+#: src/Admin/AdminMsg.php:65
+msgid "File does not exist."
+msgstr ""
+
+#: src/Admin/AdminMsg.php:75
+msgid "Failed loading partial file."
+msgstr ""
+
+#: src/Admin/AdminMsg.php:85
+msgid "Note: This also changes the slugs."
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: src/Admin/AdminSettings.php:104
+#: src/Admin/GeneralSettings.php:103
+#, php-format
+msgid "%s Settings"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:71
+#: src/Admin/DisplaySettings.php:65
+#: src/Admin/SermonSettings.php:93
+#: src/Admin/SPSeries.php:78
+msgid "Sermon Manager Settings"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:103
+msgid "Select this to reload books"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:110
+msgid "Load Books"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:114
+msgid "Bible Settings"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:128
+msgid "Alphabetical rather than biblical order. Default unchecked."
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:135
+msgid "Sort Books Alphabetical"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:150
+msgid "Disable this option if you do not want to count sermon views for editors and admins."
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:157
+msgid "View Count"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:172
+msgid "Interval in hours for cron jobs."
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:179
+msgid "Cron Interval"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:182
+msgid "1 HOUR"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:183
+msgid "2 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:184
+msgid "3 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:185
+msgid "4 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:186
+msgid "5 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:187
+msgid "6 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:188
+msgid "7 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:189
+msgid "8 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:190
+msgid "9 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:191
+msgid "10 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:192
+msgid "11 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:193
+msgid "12 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:194
+msgid "13 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:195
+msgid "14 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:196
+msgid "15 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:197
+msgid "16 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:198
+msgid "17 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:199
+msgid "18 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:200
+msgid "19 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:201
+msgid "20 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:202
+msgid "21 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:203
+msgid "22 HOURS"
+msgstr ""
+
+#: src/Admin/AdvancedSettings.php:204
+msgid "23 HOURS"
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:104
+msgid "For series, preacher image lists images per row."
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:108
+msgid "Images per row"
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:119
+msgid "Image Lists"
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:133
+msgid "Sets the default sermon image that would show up if there is no sermon or series image set."
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:140
+msgid "Default Image"
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:145
+msgid "Display Settings"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: src/Admin/DisplaySettings.php:160
+#, php-format
+msgid "Disable the styles added by %s."
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:164
+msgid "Sermon styles"
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:183
+msgid "Hide Filtering"
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:186
+msgid "Sermon Filtering / Sorting"
+msgstr ""
+
+#: src/Admin/DisplaySettings.php:204
+msgid "Hide Bible"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:176
+msgid "Allows for changing the admin menu icon."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:184
+msgid "Bible"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:185
+msgid "Bible Alt"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:186
+#: src/Admin/GeneralSettings.php:187
+msgid "Church"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:188
+msgid "Cross"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:189
+msgid "Cross Alt"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:190
+msgid "Fish"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:191
+msgid "Fish Alt"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:192
+msgid "Megaphone"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:193
+msgid "Pulpit"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:194
+msgid "Pulpit Alt"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:195
+msgid "Sermon"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:196
+msgid "Sermon Alt"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:197
+msgid "Holy Spirit"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:217
+msgid "Allow Comments"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:231
+msgid "/service-type/morning"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:232
+msgid "/congregation/morning"
+msgstr ""
+
+#. translators: %2$s Example congregation slug/path. Effectively <code>/congreation/morning</code>.
+#: src/Admin/GeneralSettings.php:238
+#, php-format
+msgid "Changing \"Service Type\" to \"Congregation\" would result in %1$s becoming %2$s."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:247
+#: src/Admin/GeneralSettings.php:313
+#: src/Admin/GeneralSettings.php:380
+#: src/Admin/SermonSettings.php:330
+msgid "Singular Label"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:251
+msgid "Service Type Labels"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:265
+msgid "/service-types/"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:266
+msgid "/congregations/"
+msgstr ""
+
+#. translators: %2$s Example congregations slug/path. Effectively <code>/congreations/</code>.
+#: src/Admin/GeneralSettings.php:272
+#, php-format
+msgid "Changing \"Service Types\" to \"Congregations\" would result in %1$s becoming %2$s."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:281
+#: src/Admin/GeneralSettings.php:348
+#: src/Admin/GeneralSettings.php:414
+#: src/Admin/SermonSettings.php:364
+msgid "Plural Label"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:297
+msgid "/series/mark"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:298
+msgid "/listing/mark"
+msgstr ""
+
+#. translators: %2$s Example reverend slug/path. Effectively <code>/reverend/mark</code>.
+#: src/Admin/GeneralSettings.php:304
+#, php-format
+msgid "Changing \"Series\" to \"Listing\" would result in %1$s becoming %2$s."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:317
+msgid "Series Labels"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:332
+msgid "/series/"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:333
+msgid "/listings/"
+msgstr ""
+
+#. translators: %2$s Example listings slug/path. Effectively <code>/listings/</code>.
+#: src/Admin/GeneralSettings.php:339
+#, php-format
+msgid "Changing \"Series\" to \"Listings\" would result in %1$s becoming %2$s."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:364
+msgid "/preacher/mark"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:365
+msgid "/reverend/mark"
+msgstr ""
+
+#. translators: %2$s Example reverend slug/path. Effectively <code>/reverend/mark</code>.
+#. translators: %2$s Example reverends slug/path. Effectively <code>/reverends/</code>.
+#: src/Admin/GeneralSettings.php:371
+#: src/Admin/GeneralSettings.php:406
+#, php-format
+msgid "Changing \"Preacher\" to \"Reverend\" would result in %1$s becoming %2$s."
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:384
+msgid "Preacher Labels"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:399
+msgid "/preachers/"
+msgstr ""
+
+#: src/Admin/GeneralSettings.php:400
+msgid "/reverends/"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:92
+#: src/Admin/SPSeries.php:77
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:153
+msgid "If this option is checked, the taxonomies would also be under the slug set above."
+msgstr ""
+
+#: src/Admin/SermonSettings.php:155
+msgid "/sermons/series/jesus"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:156
+msgid "/sermons/preacher/mark"
+msgstr ""
+
+#. translators: %2$s Example preacher path, effectively <code>/sermons/preacher/mark</code>.
+#: src/Admin/SermonSettings.php:161
+#, php-format
+msgid "For example, by default, series named “Jesus” would be under %1$s, preacher “Mark” would be under %2$s, and so on."
+msgstr ""
+
+#: src/Admin/SermonSettings.php:169
+msgid "Common Base Slug"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:184
+msgid "Used only in admin area, when creating a new Sermon"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:188
+msgid "Date Format"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:200
+msgid "Sermon Settings"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:215
+msgid "Changes the way sermons are ordered by default."
+msgstr ""
+
+#: src/Admin/SermonSettings.php:216
+msgid "Affects the RSS feed and shown date as well. Default \"Date Preached\"."
+msgstr ""
+
+#: src/Admin/SermonSettings.php:220
+msgid "Order sermons by"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:232
+msgid "Archive Settings"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:246
+msgid "Related to the setting above. Default descending."
+msgstr ""
+
+#: src/Admin/SermonSettings.php:250
+msgid "Order direction"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:270
+msgid "How sermon archive pages will be displayed."
+msgstr ""
+
+#: src/Admin/SermonSettings.php:274
+msgid "Layout"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:290
+msgid "Affects only the default number, other settings will override it"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:294
+msgid "Per Page"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:313
+msgid "/sermon/mark"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:314
+msgid "/lecture/mark"
+msgstr ""
+
+#. translators: %2$s Example lecture slug/path. Effectively <code>/lecture/mark</code>.
+#: src/Admin/SermonSettings.php:321
+#, php-format
+msgid "Changing \"Sermon\" to \"Lecture\" would result in %1$s becoming %2$s."
+msgstr ""
+
+#: src/Admin/SermonSettings.php:334
+msgid "Sermon Labels"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:348
+msgid "/sermons/"
+msgstr ""
+
+#: src/Admin/SermonSettings.php:349
+msgid "/lectures/"
+msgstr ""
+
+#. translators: %2$s Example listings slug/path. Effectively <code>/lectures/</code>.
+#: src/Admin/SermonSettings.php:355
+#, php-format
+msgid "Changing \"Sermons\" to \"Lectures\" would result in %1$s becoming %2$s."
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:115
+msgid "Proclaim Debug"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:116
+msgid "Debug"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:201
+msgid "Debugging"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:204
+msgid "Purge"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:275
+#: views/partials/content-sermon-archive.php:38
+#: views/partials/content-sermon-single.php:36
+#: views/template-parts/psm-sermon-archive.php:47
+msgid "Date"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:276
+msgid "Level"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:277
+msgid "Class"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:278
+msgid "Function"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:279
+msgid "Line"
+msgstr ""
+
+#: src/Core/Logging/LogDatabase.php:280
+msgid "Context"
+msgstr ""
+
+#: src/Dashboard.php:56
+msgid "Proclaim Sermon Manger"
+msgstr ""
+
+#. translators: %s integer count of sermons.
+#: src/Dashboard.php:136
+#, php-format
+msgid "%s Sermon"
+msgid_plural "%s Sermons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/PostTypeReg.php:90
+msgid "Failed to add post type : "
+msgstr ""
+
+#: src/PostTypeReg.php:124
+msgid "Failed to remove post type : "
+msgstr ""
+
+#: src/Requirements.php:101
+msgid "This Plugin requires PHP : "
+msgstr ""
+
+#: src/Requirements.php:125
+msgid "This Plugin requires WP : "
+msgstr ""
+
+#: src/Scheduler.php:148
+msgid "Proclaim Job Runner"
+msgstr ""
+
+#: src/Scheduler.php:156
+msgid "Proclaim Meta Manager"
+msgstr ""
+
+#: src/SermonDetail.php:110
+msgid "Sermon Details"
+msgstr ""
+
+#: src/SermonDetail.php:313
+msgid "Date Preached"
+msgstr ""
+
+#. translators: %3$s <a href="edit-tags.php?taxonomy=drppsm_stype&post_type=drppsm" target="_blank">here</a>.
+#: src/SermonDetail.php:341
+#, php-format
+msgid "Select the %1$s. Modify the %2$s %3$s."
+msgstr ""
+
+#. translators: %2$s The plural label. Bible books.
+#: src/SermonDetail.php:367
+#, php-format
+msgid "Enter the Bible passage with the full book names, e.g. %1$s Or multiple books like %2$s"
+msgstr ""
+
+#: src/SermonDetail.php:368
+msgid "John 3:16-18"
+msgstr ""
+
+#: src/SermonDetail.php:370
+msgid "John 3:16-18, Luke 2:1-3"
+msgstr ""
+
+#: src/SermonDetail.php:375
+msgid "Main Bible Passage"
+msgstr ""
+
+#: src/SermonDetail.php:399
+msgid "Description"
+msgstr ""
+
+#: src/SermonDetail.php:400
+msgid "Type a brief description about this sermon, an outline, or a full manuscript"
+msgstr ""
+
+#: src/SermonFiles.php:61
+msgid "Sermon Files"
+msgstr ""
+
+#: src/SermonFiles.php:71
+msgid "Video Link"
+msgstr ""
+
+#: src/SermonFiles.php:72
+msgid "Paste your link for Vimeo, Youtube, Facebook, or direct video file here"
+msgstr ""
+
+#: src/SermonFiles.php:80
+msgid "Video Embed Code"
+msgstr ""
+
+#: src/SermonFiles.php:81
+msgid "Paste one HTTPS iframe from YouTube, Vimeo, or Facebook."
+msgstr ""
+
+#: src/SermonFiles.php:90
+msgid "Location of MP3"
+msgstr ""
+
+#: src/SermonFiles.php:91
+msgid "Upload an audio file or enter an URL."
+msgstr ""
+
+#: src/SermonFiles.php:101
+msgid "MP3 Duration"
+msgstr ""
+
+#. translators: %s see msgid "hh:mm:ss", effectively <code>hh:mm:ss</code>.
+#: src/SermonFiles.php:104
+#, php-format
+msgid "Length in %s format (fill out only for remote files, local files will get data calculated by default)"
+msgstr ""
+
+#: src/SermonFiles.php:105
+msgid "hh:mm:ss"
+msgstr ""
+
+#: src/SermonFiles.php:114
+msgid "Sermon Notes"
+msgstr ""
+
+#: src/SermonFiles.php:115
+msgid "Upload  pdf files."
+msgstr ""
+
+#: src/SermonFiles.php:119
+#: src/SermonFiles.php:135
+msgid "Add File"
+msgstr ""
+
+#: src/SermonFiles.php:130
+msgid "Bulletin"
+msgstr ""
+
+#: src/SermonFiles.php:131
+msgid "Upload pdf files."
+msgstr ""
+
+#: src/SermonListTable.php:118
+msgid "Sermon Title"
+msgstr ""
+
+#: src/SermonListTable.php:128
+#: src/SermonListTable.php:134
+#: views/partials/content-sermon-single.php:52
+msgid "Views"
+msgstr ""
+
+#: src/SermonListTable.php:129
+msgid "Comments"
+msgstr ""
+
+#: src/SermonListTable.php:130
+msgid "Preached"
+msgstr ""
+
+#: src/SermonListTable.php:131
+msgid "Published"
+msgstr ""
+
+#: src/SermonListTable.php:160
+msgid "More"
+msgstr ""
+
+#: src/SermonListTable.php:161
+msgid "Reset"
+msgstr ""
+
+#. translators: %s: The time. Such as "12 hours".
+#: src/SermonListTable.php:194
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: src/SermonListTable.php:208
+#: src/SermonListTable.php:217
+msgid "Error"
+msgstr ""
+
+#. translators: %s: Filter by service type.
+#: src/SermonListTable.php:423
+#, php-format
+msgid "Filter by %s"
+msgstr ""
+
+#: src/TaxListTable.php:163
+msgid "Category Metabox"
+msgstr ""
+
+#: src/TaxListTable.php:171
+msgid "Image"
+msgstr ""
+
+#: src/TaxListTable.php:281
+msgid "Edit"
+msgstr ""
+
+#: views/partials/content-sermon-single.php:37
+msgid "Passage"
+msgstr ""
+
+#: views/partials/content-sermon-single.php:58
+msgid "Back to sermons"
+msgstr ""
+
+#: views/partials/content-sermon-single.php:74
+msgid "Open video recording"
+msgstr ""
+
+#: views/template-parts/no-posts.php:17
+msgid "Sorry, but there aren't any posts matching your query."
+msgstr ""
+
+#: views/template-parts/psm-dashboard.php:30
+msgid "View "
+msgstr ""
+
+#: views/template-parts/psm-sermon-col.php:79
+#: views/template-parts/psm-sermon-row.php:81
+msgid "View Sermon"
+msgstr ""
+
+#: views/template-parts/psm-sermon-sorting.php:52
+msgid "Browse"
+msgstr ""
+
+#: views/template-parts/psm-tax-images.php:31
+msgid "Coming Soon"
+msgstr ""

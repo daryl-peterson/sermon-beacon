@@ -33,8 +33,8 @@ if ( $video_url ) {
 }
 
 $details = array(
-	array( __( 'Date', 'proclaim-sermon-manager' ), $meta->date ? $meta->date() : get_the_date( '', $sermon ) ),
-	array( __( 'Passage', 'proclaim-sermon-manager' ), $meta->get_bible_passage() ),
+	array( __( 'Date', 'sermon-beacon' ), $meta->date ? $meta->date() : get_the_date( '', $sermon ) ),
+	array( __( 'Passage', 'sermon-beacon' ), $meta->get_bible_passage() ),
 );
 
 foreach ( array( DRPPSM_TAX_PREACHER, DRPPSM_TAX_SERIES, DRPPSM_TAX_SERVICE_TYPE ) as $taxonomy ) {
@@ -49,13 +49,13 @@ foreach ( array( DRPPSM_TAX_PREACHER, DRPPSM_TAX_SERIES, DRPPSM_TAX_SERVICE_TYPE
 
 if ( Settings::get( Settings::POST_VIEW_COUNT, true ) && get_the_ID() === $sermon->ID ) {
 	set_post_view_count();
-	$details[] = array( __( 'Views', 'proclaim-sermon-manager' ), number_format_i18n( get_post_view_count( $sermon->ID ) ) );
+	$details[] = array( __( 'Views', 'sermon-beacon' ), number_format_i18n( get_post_view_count( $sermon->ID ) ) );
 }
 
 ?>
 <article id="sermon-single-id-<?php echo esc_attr( $sermon->ID ); ?>" <?php post_class( 'drppsm-single drppsm-single-article', $sermon ); ?>>
 	<?php if ( $archive_url ) : ?>
-		<p><a href="<?php echo esc_url( $archive_url ); ?>"><?php esc_html_e( 'Back to sermons', 'proclaim-sermon-manager' ); ?></a></p>
+		<p><a href="<?php echo esc_url( $archive_url ); ?>"><?php esc_html_e( 'Back to sermons', 'sermon-beacon' ); ?></a></p>
 	<?php endif; ?>
 
 	<header class="drppsm-single-header">
@@ -71,7 +71,7 @@ if ( Settings::get( Settings::POST_VIEW_COUNT, true ) && get_the_ID() === $sermo
 			<?php endif; ?>
 
 			<?php if ( $video_url ) : ?>
-				<p><a href="<?php echo esc_url( $video_url ); ?>"><?php esc_html_e( 'Open video recording', 'proclaim-sermon-manager' ); ?></a></p>
+				<p><a href="<?php echo esc_url( $video_url ); ?>"><?php esc_html_e( 'Open video recording', 'sermon-beacon' ); ?></a></p>
 			<?php endif; ?>
 
 			<?php if ( $audio_url ) : ?>

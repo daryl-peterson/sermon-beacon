@@ -33,19 +33,19 @@ $result = array(
 		'parent_item'       => null,
 		'parent_item_colon' => null,
 		/* translators: %s: service type */
-		'search_items'      => wp_sprintf( __( 'Search %s', 'proclaim-sermon-manager' ), $plural ),
+		'search_items'      => wp_sprintf( __( 'Search %s', 'sermon-beacon' ), $plural ),
 		/* translators: %s: service type */
-		'all_items'         => wp_sprintf( __( 'All %s', 'proclaim-sermon-manager' ), $plural ),
+		'all_items'         => wp_sprintf( __( 'All %s', 'sermon-beacon' ), $plural ),
 		/* translators: %s: service type */
-		'edit_item'         => wp_sprintf( __( 'Edit %s', 'proclaim-sermon-manager' ), $single ),
+		'edit_item'         => wp_sprintf( __( 'Edit %s', 'sermon-beacon' ), $single ),
 		/* translators: %s: service type */
-		'update_item'       => wp_sprintf( __( 'Update %s', 'proclaim-sermon-manager' ), $single ),
+		'update_item'       => wp_sprintf( __( 'Update %s', 'sermon-beacon' ), $single ),
 		/* translators: %s: service type */
-		'add_new_item'      => wp_sprintf( __( 'Add new %s', 'proclaim-sermon-manager' ), $single ),
+		'add_new_item'      => wp_sprintf( __( 'Add new %s', 'sermon-beacon' ), $single ),
 		/* translators: %s: service type */
-		'new_item_name'     => wp_sprintf( __( 'New %s name', 'proclaim-sermon-manager' ), $single ),
+		'new_item_name'     => wp_sprintf( __( 'New %s name', 'sermon-beacon' ), $single ),
 		/* translators: %s: service type */
-		'not_found'         => wp_sprintf( __( 'No %s found', 'proclaim-sermon-manager' ), $single ),
+		'not_found'         => wp_sprintf( __( 'No %s found', 'sermon-beacon' ), $single ),
 	),
 	'show_ui'           => true,
 	'query_var'         => true,

@@ -2,9 +2,8 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Proclaim Sermon Manager 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/drp-proclaim-"
-"sermon-manager\n"
+"Project-Id-Version: Sermon Beacon 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sermon-beacon\n"
 "POT-Creation-Date: 2025-01-08T04:16:35+00:00\n"
 "PO-Revision-Date: 2025-01-07 22:18-0600\n"
 "Last-Translator: \n"
@@ -15,20 +14,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.5\n"
-"X-Domain: proclaim-sermon-manager\n"
+"X-Domain: sermon-beacon\n"
 
 #. Plugin Name of the plugin
-#: drp-proclaim-sermon-manager.php drp-proclaim-sermon-manager.php:53
-msgid "Proclaim Sermon Manager"
-msgstr "Proclaim Sermon Manager"
+#: sermon-beacon.php sermon-beacon.php:53
+msgid "Sermon Beacon"
+msgstr "Sermon Beacon"
 
 #. Description of the plugin
-#: drp-proclaim-sermon-manager.php
-msgid "Proclaim Sermon Manager for wordpess"
-msgstr "Proclaim Sermon Manager for wordpess"
+#: sermon-beacon.php
+msgid "Publish sermon recordings and notes, and organize them by series, preacher, Bible book, topic, or service type."
+msgstr "Publish sermon recordings and notes, and organize them by series, preacher, Bible book, topic, or service type."
 
 #. Author of the plugin
-#: drp-proclaim-sermon-manager.php
+#: sermon-beacon.php
 msgid "Daryl Peterson"
 msgstr "Daryl Peterson"
 
@@ -297,8 +296,8 @@ msgid "All Sermons"
 msgstr "All Sermons"
 
 #: src/AdminSettings.php:96
-msgid "Proclaim Sermon Manager Settings"
-msgstr "Proclaim Sermon Manager Settings"
+msgid "%s Settings"
+msgstr "%s Settings"
 
 #: src/Core/Functions/defines.php:244
 msgid "File does not exist."
@@ -591,8 +590,8 @@ msgid "Order direction"
 msgstr "Order direction"
 
 #: src/SettingsDisplay.php:198
-msgid "Disable Proclaim Sermon Manager's CSS."
-msgstr "Disable Proclaim Sermon Manager's CSS."
+msgid "Disable the styles added by %s."
+msgstr "Disable the styles added by %s."
 
 #: src/SettingsDisplay.php:202
 msgid "Sermon styles"

@@ -79,7 +79,34 @@ class AdminMenuTest extends BaseTest {
 	 * @since 1.0.0
 	 */
 	public function test_about(): void {
-		$this->obj->load_about();
-		$this->assertTrue( true );
+		ob_start();
+		try {
+			$this->obj->load_about();
+		} finally {
+			$html = ob_get_clean();
+		}
+
+		$this->assertStringContainsString( 'src="' . esc_url( DRPPSM_URL . 'assets/images/author-daryl-peterson.png' ) . '"', $html );
+		$this->assertStringContainsString( 'Daryl Peterson', $html );
+		$this->assertStringContainsString( 'Version ' . DRPPSM_VER, $html );
+		$this->assertStringContainsString( 'href="https://www.buymeacoffee.com/daryl.peterson"', $html );
+	}
+
+	public function test_about_is_first_in_the_sermons_submenu(): void {
+		global $submenu;
+
+		$parent   = 'edit.php?post_type=' . DRPPSM_PT_SERMON;
+		$original = $submenu;
+		try {
+			$submenu[ $parent ] = array(
+				array( 'All Sermons', 'edit_posts', $parent ),
+			);
+			$this->obj->about();
+
+			$this->assertSame( 'psm-about', $submenu[ $parent ][0][2] );
+			$this->assertSame( $parent, $submenu[ $parent ][1][2] );
+		} finally {
+			$submenu = $original;
+		}
 	}
 }

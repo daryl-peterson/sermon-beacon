@@ -32,7 +32,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function label_single(): string {
-		return __( 'The label should be in the singular form.', 'proclaim-sermon-manager' );
+		return __( 'The label should be in the singular form.', 'sermon-beacon' );
 	}
 
 	/**
@@ -42,7 +42,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function label_plural(): string {
-		return __( 'The label should be in the plural form.', 'proclaim-sermon-manager' );
+		return __( 'The label should be in the plural form.', 'sermon-beacon' );
 	}
 
 	/**
@@ -52,7 +52,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function player_name(): string {
-		return __( 'Audio & Video Player', 'proclaim-sermon-manager' );
+		return __( 'Audio & Video Player', 'sermon-beacon' );
 	}
 
 	/**
@@ -62,7 +62,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function file_not_exist(): string {
-		return __( 'File does not exist.', 'proclaim-sermon-manager' );
+		return __( 'File does not exist.', 'sermon-beacon' );
 	}
 
 	/**
@@ -72,7 +72,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function failed_partial(): string {
-		return __( 'Failed loading partial file.', 'proclaim-sermon-manager' );
+		return __( 'Failed loading partial file.', 'sermon-beacon' );
 	}
 
 	/**
@@ -82,6 +82,6 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function slug_note(): string {
-		return __( 'Note: This also changes the slugs.', 'proclaim-sermon-manager' );
+		return __( 'Note: This also changes the slugs.', 'sermon-beacon' );
 	}
 }

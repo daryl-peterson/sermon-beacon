@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e43e770310a3234fa8388dc36d57e605",
+    "content-hash": "48b9f0bea85bedb1c07c50843cdd5167",
     "packages": [
         {
             "name": "cmb2/cmb2",

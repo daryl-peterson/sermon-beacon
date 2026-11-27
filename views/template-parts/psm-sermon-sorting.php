@@ -49,7 +49,7 @@ if ( 'none' === $args['visibility'] || is_tax_filtering_disabled( $args ) ) {
  * Onchange="if(this.options[this.selectedIndex].value !== ''){return this.form.submit()}else{window.location = window.location.href.split('?')[0];}" ?
  */
 
-$browse = __( 'Browse', 'proclaim-sermon-manager' );
+$browse = __( 'Browse', 'sermon-beacon' );
 
 $sermons   = get_post_field( DRPPSM_PT_SERMON, 'label' );
 $books     = get_taxonomy_field( DRPPSM_TAX_BOOK, 'label' );

@@ -99,7 +99,10 @@ class AdminSettings implements Executable, Registrable {
 
 		?>
 		<div id="drppsm" class="wrap">
-			<h1 class="wp-heading-inline"><?php esc_html_e( 'Proclaim Sermon Manager Settings', 'proclaim-sermon-manager' ); ?></h1>
+			<h1 class="wp-heading-inline"><?php
+							/* translators: %s: Plugin name. */
+							printf( esc_html__( '%s Settings', 'sermon-beacon' ), esc_html( DRPPSM_TITLE ) );
+							?></h1>
 			<div class="settings-main">
 				<div class="settings-content">
 					<div class="inside">

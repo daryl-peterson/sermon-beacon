@@ -171,7 +171,7 @@ class TemplateBlocks implements Executable, Registrable {
 		$new_block->theme          = $theme->stylesheet;
 		$new_block->slug           = $template_name;
 		$new_block->id             = 'drppsm//' . $template_name;
-		$new_block->title          = 'Proclaim Sermon Manager - ' . $template_name;
+		$new_block->title          = DRPPSM_TITLE . ' - ' . $template_name;
 		$new_block->description    = '';
 		$new_block->source         = $block_source;
 		$new_block->status         = 'publish';

@@ -27,7 +27,7 @@ if ( ! $result ) {
 $info      = $args['info'];
 $sermon    = $args['sermon'];
 $src       = null;
-$link_text = __( 'View ', 'proclaim-sermon-manager' );
+$link_text = __( 'View ', 'sermon-beacon' );
 
 /**
  * Sermon Object

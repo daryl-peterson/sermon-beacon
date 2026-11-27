@@ -26,7 +26,7 @@ $slug   = PermaLinks::add( DRPPSM_TAX_SERIES, $plural );
 
 $result = array(
 	'hierarchical'      => false,
-	'label'             => __( 'Series', 'proclaim-sermon-manager' ),
+	'label'             => __( 'Series', 'sermon-beacon' ),
 	'labels'            => array(
 		'name'              => $plural,
 		'singular_name'     => $single,
@@ -34,19 +34,19 @@ $result = array(
 		'parent_item'       => null,
 		'parent_item_colon' => null,
 		/* translators: %s Search Series */
-		'search_items'      => wp_sprintf( __( 'Search %s', 'proclaim-sermon-manager' ), $plural ),
+		'search_items'      => wp_sprintf( __( 'Search %s', 'sermon-beacon' ), $plural ),
 		/* translators: %s All Series */
-		'all_items'         => wp_sprintf( __( 'All %s', 'proclaim-sermon-manager' ), $plural ),
+		'all_items'         => wp_sprintf( __( 'All %s', 'sermon-beacon' ), $plural ),
 		/* translators: %s Edit Series */
-		'edit_item'         => wp_sprintf( __( 'Edit %s', 'proclaim-sermon-manager' ), $single ),
+		'edit_item'         => wp_sprintf( __( 'Edit %s', 'sermon-beacon' ), $single ),
 		/* translators: %s Update Series */
-		'update_item'       => wp_sprintf( __( 'Update %s', 'proclaim-sermon-manager' ), $single ),
+		'update_item'       => wp_sprintf( __( 'Update %s', 'sermon-beacon' ), $single ),
 		/* translators: %s Add New Series */
-		'add_new_item'      => wp_sprintf( __( 'Add New %s', 'proclaim-sermon-manager' ), $single ),
+		'add_new_item'      => wp_sprintf( __( 'Add New %s', 'sermon-beacon' ), $single ),
 		/* translators: %s New Series name */
-		'new_item_name'     => wp_sprintf( __( 'New %s name', 'proclaim-sermon-manager' ), $single ),
+		'new_item_name'     => wp_sprintf( __( 'New %s name', 'sermon-beacon' ), $single ),
 		/* translators: %s No Series found */
-		'not_found'         => wp_sprintf( __( 'No %s found', 'proclaim-sermon-manager' ), $single ),
+		'not_found'         => wp_sprintf( __( 'No %s found', 'sermon-beacon' ), $single ),
 	),
 	'show_ui'           => true,
 	'query_var'         => true,

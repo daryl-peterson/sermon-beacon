@@ -2,7 +2,7 @@
 /**
  * Sermon comments.
  *
- * @package     Proclaim-Sermon-Manager
+ * @package     DRPPSM
  * @subpackage  DRPPSM\SermonComments
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
@@ -23,7 +23,7 @@ use DRPPSM\Traits\ExecutableTrait;
 /**
  * Sermon comments.
  *
- * @package     Proclaim-Sermon-Manager
+ * @package     DRPPSM
  * @subpackage  DRPPSM\SermonComments
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson

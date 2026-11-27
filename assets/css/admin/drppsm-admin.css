@@ -170,4 +170,19 @@
 	white-space: nowrap;
 	text-overflow: ellipsis;
 	overflow: hidden;
-}/*# sourceMappingURL=drppsm-admin.css.map */
+}
+
+.drppsm-about-author {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 15px;
+	margin-top: 15px;
+}
+
+.drppsm-about-author-photo {
+	flex-shrink: 0;
+	border-radius: 50%;
+}
+
+/*# sourceMappingURL=drppsm-admin.css.map */
