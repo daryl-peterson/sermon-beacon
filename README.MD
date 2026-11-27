@@ -1,13 +1,31 @@
 # Proclaim Sermon Manager
-Wordpress plugin for managing sermons.
 
-### DEV Notes
+Proclaim Sermon Manager is a WordPress plugin for publishing sermon recordings and notes. Organize sermons by series, preacher, Bible book, topic, or service type, and display them in a sermon archive or on a page.
 
-#### Composer - Optimization Level 2/A: Authoritative class maps
----
-* [See Autoloader Optimizations](https://getcomposer.org/doc/articles/autoloader-optimization.md#optimization-level-2-a-authoritative-class-maps)
+## Installation
 
-* composer dump-autoload -a
+- WordPress 6.4 or later
+- PHP newer than 8.3.0 for the current Composer build
+
+In WordPress admin, go to **Plugins → Add New Plugin → Upload Plugin**, select the plugin ZIP, and activate **Proclaim Sermon Manager**. For a manual installation, place the `proclaim-sermon-manager` directory in `wp-content/plugins/` and activate it from the **Plugins** screen. The installable ZIP includes the runtime dependencies.
+
+## Publish a sermon
+
+1. In the **Sermons** menu, add a sermon and enter its title, date, and Scripture reference.
+2. In **Sermon Files**, upload an audio recording, enter a video URL, or attach a PDF with the sermon notes.
+3. Assign a series, preacher, or other categories as needed and publish the sermon.
+
+To display sermons on a page, add a Shortcode block with one of these shortcodes.
+
+| Shortcode                 | Displays                              |
+| ------------------------- | ------------------------------------- |
+| `[drppsm_sermon_archive]` | A sermon list                         |
+| `[drppsm_sorting]`        | Sermon sorting and filtering controls |
+| `[drppsm_series]`         | A grid of sermon series               |
+
+## Development
+
+From the plugin directory, install Composer dependencies with `composer install`. After adding or moving a PHP class, regenerate the authoritative class map with `composer dump-autoload -a`. [Composer autoloader documentation](https://getcomposer.org/doc/articles/autoloader-optimization.md#optimization-level-2-a-authoritative-class-maps)
 
 ### Running tests
 
@@ -24,3 +42,10 @@ Use PHP 8.3 or later and PHPUnit 11. Put `phpunit` on your PATH or point
 PSM_TEST_WP_PATH=/path/to/test-wordpress tests/phpunit
 PSM_TEST_WP_PATH=/path/to/test-wordpress tests/phpunit --filter BibleLoaderTest
 ```
+
+## Preparing a WordPress.org release
+
+1. Prepare a directory-format `readme.txt` with the plugin description, setup instructions, changelog, and disclosures for the external services used by the release. Match its stable tag to the version in the main plugin file. [WordPress readme guide](https://developer.wordpress.org/plugins/wordpress-org/how-your-readme-txt-works/)
+2. Build a ZIP with one plugin directory containing the runtime code, Composer autoloader, bundled CMB2 dependency, assets, and applicable license notices. Exclude tests, CI configuration, backups, and unused assets.
+3. Install that ZIP on a clean WordPress site, run Plugin Check, and verify sermon editing, playback, archives, and shortcodes with a classic theme and a block theme. [Plugin Check](https://wordpress.org/plugins/plugin-check/)
+4. Upload the tested ZIP to the WordPress.org Plugin Directory for review. [Submit a plugin](https://wordpress.org/plugins/developers/add/)

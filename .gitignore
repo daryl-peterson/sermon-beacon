@@ -9,3 +9,4 @@ tests/phpcs-report.txt
 tests/.phpcsignore
 tests/reports/*
 tests/cache/*
+vendor/*
