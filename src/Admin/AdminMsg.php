@@ -32,7 +32,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function label_single(): string {
-		return __( 'The label should be in the singular form.', 'drppsm' );
+		return __( 'The label should be in the singular form.', 'proclaim-sermon-manager' );
 	}
 
 	/**
@@ -42,7 +42,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function label_plural(): string {
-		return __( 'The label should be in the plural form.', 'drppsm' );
+		return __( 'The label should be in the plural form.', 'proclaim-sermon-manager' );
 	}
 
 	/**
@@ -52,7 +52,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function player_name(): string {
-		return __( 'Audio & Video Player', 'drppsm' );
+		return __( 'Audio & Video Player', 'proclaim-sermon-manager' );
 	}
 
 	/**
@@ -62,7 +62,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function file_not_exist(): string {
-		return __( 'File does not exist.', 'drppsm' );
+		return __( 'File does not exist.', 'proclaim-sermon-manager' );
 	}
 
 	/**
@@ -72,7 +72,7 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function failed_partial(): string {
-		return __( 'Failed loading partial file.', 'drppsm' );
+		return __( 'Failed loading partial file.', 'proclaim-sermon-manager' );
 	}
 
 	/**
@@ -82,6 +82,6 @@ class AdminMsg {
 	 * @since 1.0.0
 	 */
 	public static function slug_note(): string {
-		return __( 'Note: This also changes the slugs.', 'drppsm' );
+		return __( 'Note: This also changes the slugs.', 'proclaim-sermon-manager' );
 	}
 }

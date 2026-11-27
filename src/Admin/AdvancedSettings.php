@@ -68,7 +68,7 @@ class AdvancedSettings extends BaseSettings {
 	 * @since 1.0.0
 	 */
 	public function register_metaboxes( callable $display_cb ) {
-		$title = 'Proclaim ' . __( 'Sermon Manager Settings', 'drppsm' );
+		$title = 'Proclaim ' . __( 'Sermon Manager Settings', 'proclaim-sermon-manager' );
 
 		/**
 		 * Registers main options page menu item and form.
@@ -102,16 +102,16 @@ class AdvancedSettings extends BaseSettings {
 	private function bible_book_load( CMB2 $cmb ) {
 		$desc = __(
 			'Select this to reload books',
-			'drppsm'
+			'proclaim-sermon-manager'
 		);
 		$cmb->add_field(
 			array(
 				'id'         => Settings::BIBLE_BOOK_LOAD,
-				'name'       => __( 'Load Books', 'drppsm' ),
+				'name'       => __( 'Load Books', 'proclaim-sermon-manager' ),
 				'type'       => 'checkbox',
 				'after_row'  => $this->description( $desc ),
 				'before_row' => function () {
-					$this->add_section( __( 'Bible Settings', 'drppsm' ) );
+					$this->add_section( __( 'Bible Settings', 'proclaim-sermon-manager' ) );
 				},
 			)
 		);
@@ -127,12 +127,12 @@ class AdvancedSettings extends BaseSettings {
 	private function bible_book_sort( CMB2 $cmb ) {
 		$desc = __(
 			'Alphabetical rather than biblical order. Default unchecked.',
-			'drppsm'
+			'proclaim-sermon-manager'
 		);
 		$cmb->add_field(
 			array(
 				'id'        => Settings::BIBLE_BOOK_SORT,
-				'name'      => __( 'Sort Books Alphabetical', 'drppsm' ),
+				'name'      => __( 'Sort Books Alphabetical', 'proclaim-sermon-manager' ),
 				'type'      => 'checkbox',
 				'after_row' => $this->description( $desc ),
 			)
@@ -149,12 +149,12 @@ class AdvancedSettings extends BaseSettings {
 	private function post_view_count( CMB2 $cmb ) {
 		$desc = __(
 			'Disable this option if you do not want to count sermon views for editors and admins.',
-			'drppsm'
+			'proclaim-sermon-manager'
 		);
 		$cmb->add_field(
 			array(
 				'id'        => Settings::POST_VIEW_COUNT,
-				'name'      => __( 'View Count', 'drppsm' ),
+				'name'      => __( 'View Count', 'proclaim-sermon-manager' ),
 				'type'      => 'checkbox',
 				'after_row' => $this->description( $desc ),
 			)
@@ -171,37 +171,37 @@ class AdvancedSettings extends BaseSettings {
 	private function cron_interval( CMB2 $cmb ) {
 		$desc = __(
 			'Interval in hours for cron jobs.',
-			'drppsm'
+			'proclaim-sermon-manager'
 		);
 		$cmb->add_field(
 			array(
 				'id'        => Settings::CRON_INTERVAL,
-				'name'      => __( 'Cron Interval', 'drppsm' ),
+				'name'      => __( 'Cron Interval', 'proclaim-sermon-manager' ),
 				'type'      => 'select',
 				'options'   => array(
-					'1'  => __( '1 HOUR', 'drppsm' ),
-					'2'  => __( '2 HOURS', 'drppsm' ),
-					'3'  => __( '3 HOURS', 'drppsm' ),
-					'4'  => __( '4 HOURS', 'drppsm' ),
-					'5'  => __( '5 HOURS', 'drppsm' ),
-					'6'  => __( '6 HOURS', 'drppsm' ),
-					'7'  => __( '7 HOURS', 'drppsm' ),
-					'8'  => __( '8 HOURS', 'drppsm' ),
-					'9'  => __( '9 HOURS', 'drppsm' ),
-					'10' => __( '10 HOURS', 'drppsm' ),
-					'11' => __( '11 HOURS', 'drppsm' ),
-					'12' => __( '12 HOURS', 'drppsm' ),
-					'13' => __( '13 HOURS', 'drppsm' ),
-					'14' => __( '14 HOURS', 'drppsm' ),
-					'15' => __( '15 HOURS', 'drppsm' ),
-					'16' => __( '16 HOURS', 'drppsm' ),
-					'17' => __( '17 HOURS', 'drppsm' ),
-					'18' => __( '18 HOURS', 'drppsm' ),
-					'19' => __( '19 HOURS', 'drppsm' ),
-					'20' => __( '20 HOURS', 'drppsm' ),
-					'21' => __( '21 HOURS', 'drppsm' ),
-					'22' => __( '22 HOURS', 'drppsm' ),
-					'23' => __( '23 HOURS', 'drppsm' ),
+					'1'  => __( '1 HOUR', 'proclaim-sermon-manager' ),
+					'2'  => __( '2 HOURS', 'proclaim-sermon-manager' ),
+					'3'  => __( '3 HOURS', 'proclaim-sermon-manager' ),
+					'4'  => __( '4 HOURS', 'proclaim-sermon-manager' ),
+					'5'  => __( '5 HOURS', 'proclaim-sermon-manager' ),
+					'6'  => __( '6 HOURS', 'proclaim-sermon-manager' ),
+					'7'  => __( '7 HOURS', 'proclaim-sermon-manager' ),
+					'8'  => __( '8 HOURS', 'proclaim-sermon-manager' ),
+					'9'  => __( '9 HOURS', 'proclaim-sermon-manager' ),
+					'10' => __( '10 HOURS', 'proclaim-sermon-manager' ),
+					'11' => __( '11 HOURS', 'proclaim-sermon-manager' ),
+					'12' => __( '12 HOURS', 'proclaim-sermon-manager' ),
+					'13' => __( '13 HOURS', 'proclaim-sermon-manager' ),
+					'14' => __( '14 HOURS', 'proclaim-sermon-manager' ),
+					'15' => __( '15 HOURS', 'proclaim-sermon-manager' ),
+					'16' => __( '16 HOURS', 'proclaim-sermon-manager' ),
+					'17' => __( '17 HOURS', 'proclaim-sermon-manager' ),
+					'18' => __( '18 HOURS', 'proclaim-sermon-manager' ),
+					'19' => __( '19 HOURS', 'proclaim-sermon-manager' ),
+					'20' => __( '20 HOURS', 'proclaim-sermon-manager' ),
+					'21' => __( '21 HOURS', 'proclaim-sermon-manager' ),
+					'22' => __( '22 HOURS', 'proclaim-sermon-manager' ),
+					'23' => __( '23 HOURS', 'proclaim-sermon-manager' ),
 				),
 				'after_row' => $this->description( $desc ),
 			)

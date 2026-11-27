@@ -11,6 +11,8 @@
 
 namespace DRPPSM;
 
+defined( 'ABSPATH' ) || exit;
+
 use DRPPSM\Data\Sermon;
 
 
@@ -74,7 +76,7 @@ foreach ( $list as $item ) :
 						<div class="passage"><?php echo esc_html( $passage ); ?>&nbsp;</div>
 						<div class="archive-link">
 							<a href="<?php echo esc_url( $sermon_link ); ?>" title="<?php echo esc_attr( $post_item->post_title ); ?>">
-								<?php esc_html_e( 'View Sermon', 'drppsm' ); ?>
+								<?php esc_html_e( 'View Sermon', 'proclaim-sermon-manager' ); ?>
 								&nbsp;
 							</a>
 

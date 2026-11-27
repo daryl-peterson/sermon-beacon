@@ -76,7 +76,6 @@ class Logger implements LoggerInt {
 	 */
 	public static function error( mixed $context ): bool {
 		$obj = self::get_instance();
-		$obj->log( $context, self::LEVEL_DEBUG );
 		return $obj->log( $context, self::LEVEL_ERROR );
 	}
 
@@ -114,50 +113,17 @@ class Logger implements LoggerInt {
 	 */
 	public function log( mixed $context, string $level ): bool {
 
-		try {
-
-			$result = false;
-			// phpcs:disable
-			$record = new LogRecord( $context, $level, debug_backtrace( 1, 8 ) );
-			// phpcs:enable
-
-			if ( ! defined( 'WP_DEBUG' ) ) {
-				// @codeCoverageIgnoreStart
-				$result = true;
-				// @codeCoverageIgnoreEnd
-			} elseif ( isset( $this->writter ) ) {
-				$result = $this->writter->write( $record );
-			}
-
-			// phpcs:disable
-			if ( self::LEVEL_ERROR === $record->level ) {
-				error_log(
-					print_r(
-						$record,
-						true
-					)
-				);
-			}
-			// phpcs:enable
-
-			// @codeCoverageIgnoreStart
-		} catch ( \Throwable $th ) {
-			// phpcs:disable
-			error_log(
-				print_r(
-					array(
-						'MESSAGE' => $th->getMessage(),
-						'TRACE'   => $th->getTrace(),
-					),
-					true
-				)
-			);
-			// phpcs:enable
-			$result = false;
-
-			// @codeCoverageIgnoreEnd
+		if ( ! WP_DEBUG ) {
+			return true;
 		}
-		return $result;
+
+		try {
+			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- Debug mode only, with function arguments excluded.
+			$trace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, 8 );
+			return $this->writter->write( new LogRecord( $context, $level, $trace ) );
+		} catch ( \Throwable $th ) {
+			return false;
+		}
 	}
 
 	/**

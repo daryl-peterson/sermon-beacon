@@ -122,10 +122,19 @@ class QueueScripts implements Registrable, Executable {
 
 		wp_register_script(
 			'drppsm-plyr-loader',
-			DRPPSM_URL . 'assets/js/plyr' . ( ( defined( 'WP_DEBUG' ) && WP_DEBUG === true ) ? '' : '.min' ) . '.js',
+			DRPPSM_URL . 'assets/js/plyr.js',
 			array( 'drppsm-plyr' ),
 			DRPPSM_VER,
 			$in_footer
+		);
+
+		wp_localize_script(
+			'drppsm-plyr-loader',
+			'drppsmPlyrAssets',
+			array(
+				'iconUrl'    => DRPPSM_URL . 'assets/lib/plyr/plyr.svg',
+				'blankVideo' => DRPPSM_URL . 'assets/lib/plyr/blank.mp4',
+			)
 		);
 
 		wp_register_script(

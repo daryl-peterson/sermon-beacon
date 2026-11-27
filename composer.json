@@ -16,7 +16,7 @@
 		"sermons",
 		"sermon manager"
 	],
-	"homepage": "https://github.com/daryl-peterson/drp-proclaim-sermon-manager",
+	"homepage": "https://github.com/daryl-peterson/proclaim-sermon-manager",
 	"autoload": {
 		"psr-4": {
 			"DRPPSM\\": "src/",
@@ -25,34 +25,32 @@
 			"DRPPSM\\Exceptions\\": "src/Core/Exceptions",
 			"DRPPSM\\Interfaces\\": "src/Core/Interfaces",
 			"DRPPSM\\Logging\\": "src/Core/Logging",
-			"DRPPSM\\Traits\\": "src/Core/Traits",
-			"DRPPSM\\Tests\\": "tests/unit/"
+			"DRPPSM\\Traits\\": "src/Core/Traits"
 		},
 		"files": [
 			"src/Core/Functions/core.php",
 			"src/Core/Functions/defines.php",
-			"src/Core/Functions/misc.php",
 			"src/Core/Functions/database.php",
 			"src/Core/Functions/templates.php",
 			"src/Core/Functions/include.php",
 			"src/Core/Functions/misc.php"
 		]
 	},
-	"repositories": [
-		{
-			"type": "vcs",
-			"url": "https://github.com/daryl-peterson/drp-proclaim-sermon-manager.git"
-		}
-	],
 	"classmap-authoritative": true,
 	"require": {
-		"php": ">8.1",
+		"php": ">=8.3",
 		"cmb2/cmb2": "^2.11"
 	},
 	"config": {
 		"vendor-dir": "lib",
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": false
+		}
+	},
+	"description": "A WordPress plugin for publishing and organizing sermon recordings.",
+	"autoload-dev": {
+		"psr-4": {
+			"DRPPSM\\Tests\\": "tests/unit/"
 		}
 	}
 }

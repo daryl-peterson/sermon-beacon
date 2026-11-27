@@ -15,8 +15,6 @@ namespace DRPPSM\Logging;
 defined( 'ABSPATH' ) || exit;
 // @codeCoverageIgnoreEnd
 
-use const DRPPSM\LOG_FILE;
-
 /**
  * Write log to file.
  *
@@ -78,73 +76,8 @@ class LogFile extends LogWritterAbs implements LogWritterInt {
 	 */
 	public function write( LogRecord $record ): bool {
 
-		$data       = $this->format( $record );
-		$this->file = $this->get_log_file( $record->level );
-
-		if ( ! $this->check_file_size() ) {
-			return false;
-		}
-
-		// phpcs:disable
-		if ( 'error' === $record->level ) {
-			error_log( $data );
-		}
-		file_put_contents( $this->file, $data, FILE_APPEND );
-		// phpcs:enable
-		return true;
-	}
-
-	/**
-	 * Check the file size.
-	 *
-	 * @return bool True on success, otherwise false.
-	 * @since 1.0.0
-	 */
-	private function check_file_size(): bool {
-		$result = false;
-		try {
-
-			$fs    = filesize( $this->file );
-			$limit = $this->size * 1000000;
-
-			if ( false === $fs ) {
-				return false;
-			}
-
-			if ( $fs > $limit ) {
-				return $this->truncate();
-			}
-			$result = true;
-
-			// @codeCoverageIgnoreStart
-		} catch ( \Throwable $th ) {
-			// phpcs:disable
-			error_log( print_r( $th, true ) );
-			// phpcs:enable
-			$result = false;
-			// @codeCoverageIgnoreEnd
-		}
-		return $result;
-	}
-
-	/**
-	 * Get the log file.
-	 *
-	 * @param string $level Log level.
-	 * @return string|null String on success, otherwise null.
-	 * @since 1.0.0
-	 */
-	private function get_log_file( string $level ): ?string {
-		// @codeCoverageIgnoreStart
-
-		$log_file = LOG_FILE;
-		$level    = strtolower( $level );
-		if ( defined( 'WP_DEBUG_LOG' ) ) {
-			$log_file = dirname( WP_DEBUG_LOG ) . DIRECTORY_SEPARATOR . LOG_FILE . "-$level.log";
-		}
-
-		// @codeCoverageIgnoreEnd
-		return $log_file;
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Logger calls this only in WordPress debug mode.
+		return error_log( $this->format( $record ) );
 	}
 
 	/**
@@ -154,8 +87,8 @@ class LogFile extends LogWritterAbs implements LogWritterInt {
 	 * @since 1.0.0
 	 */
 	public function truncate(): bool {
-		if ( ! defined( 'DRPPSM_DOING_TRUNCATE' ) ) {
-			define( 'DRPPSM_DOING_TRUNCATE', true );
+		if ( ! isset( $this->file ) ) {
+			return false;
 		}
 
 		// @codeCoverageIgnoreStart

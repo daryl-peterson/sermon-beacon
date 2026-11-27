@@ -172,7 +172,7 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function add_menu_icon( CMB2 $cmb ): void {
-		$desc = __( 'Allows for changing the admin menu icon.', 'drppsm' );
+		$desc = __( 'Allows for changing the admin menu icon.', 'proclaim-sermon-manager' );
 		$cmb->add_field(
 			array(
 				'id'               => Settings::MENU_ICON,
@@ -180,20 +180,20 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 				'type'             => 'select',
 				'show_option_none' => true,
 				'options'          => array(
-					'dashicons-drppsm-bible'       => __( 'Bible', 'drppsm' ),
-					'dashicons-drppsm-bible-alt'   => __( 'Bible Alt', 'drppsm' ),
-					'dashicons-drppsm-church'      => __( 'Church', 'drppsm' ),
-					'dashicons-drppsm-church-alt'  => __( 'Church', 'drppsm' ),
-					'dashicons-drppsm-cross'       => __( 'Cross', 'drppsm' ),
-					'dashicons-drppsm-alt'         => __( 'Cross Alt', 'drppsm' ),
-					'dashicons-drppsm-fish'        => __( 'Fish', 'drppsm' ),
-					'dashicons-drppsm-fish-alt'    => __( 'Fish Alt', 'drppsm' ),
-					'dashicons-drppsm-megaphone'   => __( 'Megaphone', 'drppsm' ),
-					'dashicons-drppsm-pulpit'      => __( 'Pulpit', 'drppsm' ),
-					'dashicons-drppsm-pulpit-alt'  => __( 'Pulpit Alt', 'drppsm' ),
-					'dashicons-drppsm-sermon'      => __( 'Sermon', 'drppsm' ),
-					'dashicons-drppsm-sermon-inv'  => __( 'Sermon Alt', 'drppsm' ),
-					'dashicons-drppsm-holy-spirit' => __( 'Holy Spirit', 'drppsm' ),
+					'dashicons-drppsm-bible'       => __( 'Bible', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-bible-alt'   => __( 'Bible Alt', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-church'      => __( 'Church', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-church-alt'  => __( 'Church', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-cross'       => __( 'Cross', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-alt'         => __( 'Cross Alt', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-fish'        => __( 'Fish', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-fish-alt'    => __( 'Fish Alt', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-megaphone'   => __( 'Megaphone', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-pulpit'      => __( 'Pulpit', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-pulpit-alt'  => __( 'Pulpit Alt', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-sermon'      => __( 'Sermon', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-sermon-inv'  => __( 'Sermon Alt', 'proclaim-sermon-manager' ),
+					'dashicons-drppsm-holy-spirit' => __( 'Holy Spirit', 'proclaim-sermon-manager' ),
 				),
 				'after_row'        => $this->description( $desc ),
 			)
@@ -213,7 +213,7 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'   => Settings::COMMENTS,
-				'name' => __( 'Allow Comments', 'drppsm' ),
+				'name' => __( 'Allow Comments', 'proclaim-sermon-manager' ),
 				'type' => 'checkbox',
 			)
 		);
@@ -227,14 +227,14 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function service_type_singular( CMB2 $cmb ) {
-		$s1 = '<code>' . __( '/service-type/morning', 'drppsm' ) . '</code>';
-		$s2 = '<code>' . __( '/congregation/morning', 'drppsm' ) . '</code>';
+		$s1 = '<code>' . __( '/service-type/morning', 'proclaim-sermon-manager' ) . '</code>';
+		$s2 = '<code>' . __( '/congregation/morning', 'proclaim-sermon-manager' ) . '</code>';
 
 		$desc  = AdminMsg::label_single() . '<br>';
 		$desc .= wp_sprintf(
 			// translators: %1$s Default service type slug/path. Effectively <code>/service-type/morning</code>.
 			// translators: %2$s Example congregation slug/path. Effectively <code>/congreation/morning</code>.
-			__( 'Changing "Service Type" to "Congregation" would result in %1$s becoming %2$s.', 'drppsm' ),
+			__( 'Changing "Service Type" to "Congregation" would result in %1$s becoming %2$s.', 'proclaim-sermon-manager' ),
 			$s1,
 			$s2
 		);
@@ -243,11 +243,11 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'         => Settings::SERVICE_TYPE_SINGULAR,
-				'name'       => __( 'Singular Label', 'drppsm' ),
+				'name'       => __( 'Singular Label', 'proclaim-sermon-manager' ),
 				'type'       => 'text',
 				'after_row'  => $this->description( $desc ),
 				'before_row' => function () {
-					$this->add_section( __( 'Service Type Labels', 'drppsm' ) );
+					$this->add_section( __( 'Service Type Labels', 'proclaim-sermon-manager' ) );
 				},
 			)
 		);
@@ -261,14 +261,14 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function service_type_plural( CMB2 $cmb ) {
-		$s1 = '<code>' . __( '/service-types/', 'drppsm' ) . '</code>';
-		$s2 = '<code>' . __( '/congregations/', 'drppsm' ) . '</code>';
+		$s1 = '<code>' . __( '/service-types/', 'proclaim-sermon-manager' ) . '</code>';
+		$s2 = '<code>' . __( '/congregations/', 'proclaim-sermon-manager' ) . '</code>';
 
 		$desc  = AdminMsg::label_plural() . '<br>';
 		$desc .= wp_sprintf(
 			// translators: %1$s Default service types slug/path. Effectively <code>/service-types/</code>.
 			// translators: %2$s Example congregations slug/path. Effectively <code>/congreations/</code>.
-			__( 'Changing "Service Types" to "Congregations" would result in %1$s becoming %2$s.', 'drppsm' ),
+			__( 'Changing "Service Types" to "Congregations" would result in %1$s becoming %2$s.', 'proclaim-sermon-manager' ),
 			$s1,
 			$s2
 		);
@@ -277,7 +277,7 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'        => Settings::SERVICE_TYPE_PLURAL,
-				'name'      => __( 'Plural Label', 'drppsm' ),
+				'name'      => __( 'Plural Label', 'proclaim-sermon-manager' ),
 				'type'      => 'text',
 				'after_row' => $this->description( $desc ),
 			)
@@ -293,14 +293,14 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function series_single( CMB2 $cmb ) {
-		$s1 = '<code>' . __( '/series/mark', 'drppsm' ) . '</code>';
-		$s2 = '<code>' . __( '/listing/mark', 'drppsm' ) . '</code>';
+		$s1 = '<code>' . __( '/series/mark', 'proclaim-sermon-manager' ) . '</code>';
+		$s2 = '<code>' . __( '/listing/mark', 'proclaim-sermon-manager' ) . '</code>';
 
 		$desc  = AdminMsg::label_single() . '<br>';
 		$desc .= wp_sprintf(
 			// translators: %1$s Default preacher slug/path. Effectively <code>/preacher/mark</code>.
 			// translators: %2$s Example reverend slug/path. Effectively <code>/reverend/mark</code>.
-			__( 'Changing "Series" to "Listing" would result in %1$s becoming %2$s.', 'drppsm' ),
+			__( 'Changing "Series" to "Listing" would result in %1$s becoming %2$s.', 'proclaim-sermon-manager' ),
 			$s1,
 			$s2
 		);
@@ -309,11 +309,11 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'         => Settings::SERIES_SINGULAR,
-				'name'       => __( 'Singular Label', 'drppsm' ),
+				'name'       => __( 'Singular Label', 'proclaim-sermon-manager' ),
 				'type'       => 'text',
 				'after_row'  => $this->description( $desc ),
 				'before_row' => function () {
-					$this->add_section( __( 'Series Labels', 'drppsm' ) );
+					$this->add_section( __( 'Series Labels', 'proclaim-sermon-manager' ) );
 				},
 			)
 		);
@@ -328,14 +328,14 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function series_plural( CMB2 $cmb ) {
-		$s1 = '<code>' . __( '/series/', 'drppsm' ) . '</code>';
-		$s2 = '<code>' . __( '/listings/', 'drppsm' ) . '</code>';
+		$s1 = '<code>' . __( '/series/', 'proclaim-sermon-manager' ) . '</code>';
+		$s2 = '<code>' . __( '/listings/', 'proclaim-sermon-manager' ) . '</code>';
 
 		$desc  = AdminMsg::label_plural() . '<br>';
 		$desc .= wp_sprintf(
 			// translators: %1$s Default series slug/path. Effectively <code>/series/</code>.
 			// translators: %2$s Example listings slug/path. Effectively <code>/listings/</code>.
-			__( 'Changing "Series" to "Listings" would result in %1$s becoming %2$s.', 'drppsm' ),
+			__( 'Changing "Series" to "Listings" would result in %1$s becoming %2$s.', 'proclaim-sermon-manager' ),
 			$s1,
 			$s2
 		);
@@ -344,7 +344,7 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'        => Settings::SERIES_PLURAL,
-				'name'      => __( 'Plural Label', 'drppsm' ),
+				'name'      => __( 'Plural Label', 'proclaim-sermon-manager' ),
 				'type'      => 'text',
 				'after_row' => $this->description( $desc ),
 			)
@@ -360,14 +360,14 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function preacher_single( CMB2 $cmb ): void {
-		$s1 = '<code>' . __( '/preacher/mark', 'drppsm' ) . '</code>';
-		$s2 = '<code>' . __( '/reverend/mark', 'drppsm' ) . '</code>';
+		$s1 = '<code>' . __( '/preacher/mark', 'proclaim-sermon-manager' ) . '</code>';
+		$s2 = '<code>' . __( '/reverend/mark', 'proclaim-sermon-manager' ) . '</code>';
 
 		$desc  = AdminMsg::label_single() . '<br>';
 		$desc .= wp_sprintf(
 			// translators: %1$s Default preacher slug/path. Effectively <code>/preacher/mark</code>.
 			// translators: %2$s Example reverend slug/path. Effectively <code>/reverend/mark</code>.
-			__( 'Changing "Preacher" to "Reverend" would result in %1$s becoming %2$s.', 'drppsm' ),
+			__( 'Changing "Preacher" to "Reverend" would result in %1$s becoming %2$s.', 'proclaim-sermon-manager' ),
 			$s1,
 			$s2
 		);
@@ -376,11 +376,11 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'         => Settings::PREACHER_SINGULAR,
-				'name'       => __( 'Singular Label', 'drppsm' ),
+				'name'       => __( 'Singular Label', 'proclaim-sermon-manager' ),
 				'type'       => 'text',
 				'after_row'  => $this->description( $desc ),
 				'before_row' => function () {
-					$this->add_section( __( 'Preacher Labels', 'drppsm' ) );
+					$this->add_section( __( 'Preacher Labels', 'proclaim-sermon-manager' ) );
 				},
 			)
 		);
@@ -395,14 +395,14 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 	 * @since 1.0.0
 	 */
 	private function preacher_plural( CMB2 $cmb ): void {
-		$s1 = '<code>' . __( '/preachers/', 'drppsm' ) . '</code>';
-		$s2 = '<code>' . __( '/reverends/', 'drppsm' ) . '</code>';
+		$s1 = '<code>' . __( '/preachers/', 'proclaim-sermon-manager' ) . '</code>';
+		$s2 = '<code>' . __( '/reverends/', 'proclaim-sermon-manager' ) . '</code>';
 
 		$desc  = AdminMsg::label_plural() . '<br>';
 		$desc .= wp_sprintf(
 			// translators: %1$s Default preachers slug/path. Effectively <code>/preachers/</code>.
 			// translators: %2$s Example reverends slug/path. Effectively <code>/reverends/</code>.
-			__( 'Changing "Preacher" to "Reverend" would result in %1$s becoming %2$s.', 'drppsm' ),
+			__( 'Changing "Preacher" to "Reverend" would result in %1$s becoming %2$s.', 'proclaim-sermon-manager' ),
 			$s1,
 			$s2
 		);
@@ -410,7 +410,7 @@ class GeneralSettings extends BaseSettings implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'        => Settings::PREACHER_PLURAL,
-				'name'      => __( 'Plural Label', 'drppsm' ),
+				'name'      => __( 'Plural Label', 'proclaim-sermon-manager' ),
 				'type'      => 'text',
 				'after_row' => $this->description( $desc ),
 			)

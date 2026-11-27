@@ -115,7 +115,7 @@ class SermonListTable implements Executable, Registrable {
 		}
 
 		$this->columns['cb']     = '<input type="checkbox" />';
-		$this->columns['title']  = __( 'Sermon Title', 'drppsm' );
+		$this->columns['title']  = __( 'Sermon Title', 'proclaim-sermon-manager' );
 		$this->sortable['title'] = 'title';
 
 		foreach ( $tax as $taxonomy ) {
@@ -125,13 +125,13 @@ class SermonListTable implements Executable, Registrable {
 
 		}
 
-		$this->columns['drppsm_views'] = __( 'Views', 'drppsm' );
-		$this->columns['comments']     = __( 'Comments', 'drppsm' );
-		$this->columns['preached']     = __( 'Preached', 'drppsm' );
-		$this->columns['date']         = __( 'Published' );
+		$this->columns['drppsm_views'] = __( 'Views', 'proclaim-sermon-manager' );
+		$this->columns['comments']     = __( 'Comments', 'proclaim-sermon-manager' );
+		$this->columns['preached']     = __( 'Preached', 'proclaim-sermon-manager' );
+		$this->columns['date']         = __( 'Published', 'proclaim-sermon-manager' );
 
 		$this->sortable['preached']     = SermonMeta::DATE;
-		$this->sortable['drppsm_views'] = __( 'Views', 'drppsm' );
+		$this->sortable['drppsm_views'] = __( 'Views', 'proclaim-sermon-manager' );
 
 		$data = array(
 			'columns'  => $this->columns,
@@ -156,17 +156,15 @@ class SermonListTable implements Executable, Registrable {
 
 		$url = get_admin_url() . 'edit.php?post_type=' . $this->pt;
 
-		$filters = $this->sermon_filters();
-		$html    = <<<EOT
-			<input id="drppsm-custom-filters" name="drppsm-custom-filters" type="button" class="button toggle" value="More" data-item="#drppsm-filter">
-			<input id="drppsm-filter-reset" name="drppsm-filter-reset" type="button" class="button" value="Reset" data-url="$url">
-			<div id="drppsm-filter" class="drppsm-wrap drppsm-dnone">
-				<div id="drppsm-content" class="drppsm-content">
-					$filters
-				</div>
+		?>
+		<input id="drppsm-custom-filters" name="drppsm-custom-filters" type="button" class="button toggle" value="<?php esc_attr_e( 'More', 'proclaim-sermon-manager' ); ?>" data-item="#drppsm-filter">
+		<input id="drppsm-filter-reset" name="drppsm-filter-reset" type="button" class="button" value="<?php esc_attr_e( 'Reset', 'proclaim-sermon-manager' ); ?>" data-url="<?php echo esc_url( $url ); ?>">
+		<div id="drppsm-filter" class="drppsm-wrap drppsm-dnone">
+			<div id="drppsm-content" class="drppsm-content">
+				<?php render_html( $this->sermon_filters() ); ?>
 			</div>
-		EOT;
-		echo $html; // phpcs:ignore
+		</div>
+		<?php
 	}
 
 	/**
@@ -193,7 +191,7 @@ class SermonListTable implements Executable, Registrable {
 
 					if ( time() - $unix_preached < DAY_IN_SECONDS ) {
 						// translators: %s: The time. Such as "12 hours".
-						$date = sprintf( __( '%s ago' ), human_time_diff( $unix_preached ) );
+						$date = sprintf( __( '%s ago', 'proclaim-sermon-manager' ), human_time_diff( $unix_preached ) );
 					} else {
 						$date = gmdate( 'Y/m/d H:i', $unix_preached );
 					}
@@ -207,7 +205,7 @@ class SermonListTable implements Executable, Registrable {
 			}
 
 			if ( $data instanceof \WP_Error ) {
-				$data = __( 'Error' );
+				$data = __( 'Error', 'proclaim-sermon-manager' );
 			}
 		} catch ( \Throwable $th ) {
 			Logger::error(
@@ -216,7 +214,7 @@ class SermonListTable implements Executable, Registrable {
 					'TRACE'   => (array) $th->getTrace(),
 				)
 			);
-			$data = __( 'Error' );
+			$data = __( 'Error', 'proclaim-sermon-manager' );
 		}
 
 		echo $data; // phpcs:ignore
@@ -422,8 +420,8 @@ class SermonListTable implements Executable, Registrable {
 		$field = get_taxonomy_field( $tax, 'singular_name' );
 
 		/* translators: %s: Filter by service type. */
-		$label   = wp_sprintf( __( 'Filter by %s', 'drppsm' ), $field );
-		$options = "<option value=\"\">$label</option>";
+		$label   = wp_sprintf( __( 'Filter by %s', 'proclaim-sermon-manager' ), $field );
+		$options = '<option value="">' . esc_html( $label ) . '</option>';
 
 		foreach ( $terms as $term ) {
 			$value = trim( $term->slug );
@@ -433,16 +431,15 @@ class SermonListTable implements Executable, Registrable {
 				$selected = selected( $term->slug, $wp_query->query[ $tax ], false );
 			}
 
-			$option   = wp_sprintf( '<option value="%s"%s>%s</option>', $value, $selected, ucfirst( $term->name ) );
+			$option   = wp_sprintf( '<option value="%s"%s>%s</option>', esc_attr( $value ), $selected, esc_html( ucfirst( $term->name ) ) );
 			$options .= $option;
 		}
 
-		$output = <<<EOT
-			<select name="$tax" id="dropdown_$tax">
-				$options
-			</select>
-		EOT;
-		return $output;
+		return sprintf(
+			'<select name="%1$s" id="dropdown_%1$s">%2$s</select>',
+			esc_attr( $tax ),
+			$options
+		);
 	}
 
 	/**

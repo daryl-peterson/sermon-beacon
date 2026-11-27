@@ -87,7 +87,7 @@ class PostTypeReg {
 
 		if ( ! $this->exist() || is_wp_error( $result ) ) {
 			// @codeCoverageIgnoreStart
-			$message = __( 'Failed to add post type : ', 'drppsm' ) . $this->pt;
+			$message = __( 'Failed to add post type : ', 'proclaim-sermon-manager' ) . $this->pt;
 			if ( is_wp_error( $result ) ) {
 				$message = $result->get_error_message();
 			}
@@ -121,7 +121,7 @@ class PostTypeReg {
 
 		if ( $this->exist() || is_wp_error( $result ) ) {
 			// @codeCoverageIgnoreStart
-			$message = __( 'Failed to remove post type : ', 'drppsm' ) . $this->pt;
+			$message = __( 'Failed to remove post type : ', 'proclaim-sermon-manager' ) . $this->pt;
 			if ( is_wp_error( $result ) ) {
 				$message = $result->get_error_message();
 			}

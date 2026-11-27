@@ -12,7 +12,7 @@ msgstr ""
 "POT-Creation-Date: 2025-01-08T05:16:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
-"X-Domain: drppsm\n"
+"X-Domain: proclaim-sermon-manager\n"
 
 #. Plugin Name of the plugin
 #: drp-proclaim-sermon-manager.php

@@ -5,7 +5,7 @@ Proclaim Sermon Manager is a WordPress plugin for publishing sermon recordings a
 ## Installation
 
 - WordPress 6.4 or later
-- PHP newer than 8.3.0 for the current Composer build
+- PHP 8.3 or later
 
 In WordPress admin, go to **Plugins → Add New Plugin → Upload Plugin**, select the plugin ZIP, and activate **Proclaim Sermon Manager**. For a manual installation, place the `proclaim-sermon-manager` directory in `wp-content/plugins/` and activate it from the **Plugins** screen. The installable ZIP includes the runtime dependencies.
 
@@ -43,9 +43,15 @@ PSM_TEST_WP_PATH=/path/to/test-wordpress tests/phpunit
 PSM_TEST_WP_PATH=/path/to/test-wordpress tests/phpunit --filter BibleLoaderTest
 ```
 
+For line coverage, enable Xdebug or PCOV in the PHP CLI. With Xdebug enabled, run:
+
+```sh
+XDEBUG_MODE=coverage PSM_TEST_WP_PATH=/path/to/test-wordpress tests/phpunit --coverage-text --coverage-html tests/reports
+```
+
 ## Preparing a WordPress.org release
 
-1. Prepare a directory-format `readme.txt` with the plugin description, setup instructions, changelog, and disclosures for the external services used by the release. Match its stable tag to the version in the main plugin file. [WordPress readme guide](https://developer.wordpress.org/plugins/wordpress-org/how-your-readme-txt-works/)
-2. Build a ZIP with one plugin directory containing the runtime code, Composer autoloader, bundled CMB2 dependency, assets, and applicable license notices. Exclude tests, CI configuration, backups, and unused assets.
+1. Update the version in the main plugin file and the stable tag in the directory-format readme together. [WordPress readme guide](https://developer.wordpress.org/plugins/wordpress-org/how-your-readme-txt-works/)
+2. From the plugin directory, run `bash bin/build-release /absolute/path/to/proclaim-sermon-manager.zip`. The script stages runtime files and bundled dependencies and requires Composer, tar, and zip.
 3. Install that ZIP on a clean WordPress site, run Plugin Check, and verify sermon editing, playback, archives, and shortcodes with a classic theme and a block theme. [Plugin Check](https://wordpress.org/plugins/plugin-check/)
 4. Upload the tested ZIP to the WordPress.org Plugin Directory for review. [Submit a plugin](https://wordpress.org/plugins/developers/add/)

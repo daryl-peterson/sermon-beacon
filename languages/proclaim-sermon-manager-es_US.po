@@ -12,7 +12,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.0.1\n"
-"X-Domain: drppsm\n"
+"X-Domain: proclaim-sermon-manager\n"
 
 #: AdminMenu.php:78
 msgid "All Sermons"

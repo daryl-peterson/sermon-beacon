@@ -160,7 +160,7 @@ class TaxListTable implements Executable, Registrable {
 		$cmb_term = new_cmb2_box(
 			array(
 				'id'           => $prefix . 'edit',
-				'title'        => esc_html__( 'Category Metabox', 'drppsm' ),
+				'title'        => esc_html__( 'Category Metabox', 'proclaim-sermon-manager' ),
 				'object_types' => array( 'term' ),
 				'taxonomies'   => array( $taxonomy ),
 			)
@@ -168,7 +168,7 @@ class TaxListTable implements Executable, Registrable {
 
 		$cmb_term->add_field(
 			array(
-				'name'         => esc_html__( 'Image', 'drppsm' ),
+				'name'         => esc_html__( 'Image', 'proclaim-sermon-manager' ),
 				'id'           => $prefix . 'image',
 				'type'         => 'file',
 				'preview_size' => array( 150, 150 ),
@@ -273,18 +273,14 @@ class TaxListTable implements Executable, Registrable {
 	 */
 	private function get_image( int $term_id, string $edit_link ): string {
 		$url = $this->get_image_url( $term_id );
-		$img = '';
-		if ( $url ) {
-			$img = "<img src=\"$url\" alt=\"Image\">";
-		}
-		$html = <<<EOT
-		<a href="$edit_link" title="Edit">
-			<div class="drppsm-tax-thumb">
-				$img
-			</div>
-		</a>
-		EOT;
-		return $html;
+		$img = $url ? '<img src="' . esc_url( $url ) . '" alt="">' : '';
+
+		return sprintf(
+			'<a href="%s" title="%s"><div class="drppsm-tax-thumb">%s</div></a>',
+			esc_url( $edit_link ),
+			esc_attr__( 'Edit', 'proclaim-sermon-manager' ),
+			$img
+		);
 	}
 
 	/**

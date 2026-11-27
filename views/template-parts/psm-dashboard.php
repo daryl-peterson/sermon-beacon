@@ -11,6 +11,8 @@
 
 namespace DRPPSM;
 
+defined( 'ABSPATH' ) || exit;
+
 use DRPPSM\Data\Sermon;
 
 // These must be defined before including psm-check-args.
@@ -25,7 +27,7 @@ if ( ! $result ) {
 $info      = $args['info'];
 $sermon    = $args['sermon'];
 $src       = null;
-$link_text = __( 'View ', 'drppsm' );
+$link_text = __( 'View ', 'proclaim-sermon-manager' );
 
 /**
  * Sermon Object

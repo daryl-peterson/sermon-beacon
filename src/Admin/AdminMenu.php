@@ -63,7 +63,7 @@ class AdminMenu implements Executable, Registrable {
 
 		foreach ( $submenu[ 'edit.php?post_type=' . DRPPSM_PT_SERMON ] as &$sermon_item ) {
 			if ( 'edit.php?post_type=' . DRPPSM_PT_SERMON === $sermon_item[2] ) {
-				$sermon_item[0] = __( 'All Sermons', 'drppsm' );
+				$sermon_item[0] = __( 'All Sermons', 'proclaim-sermon-manager' );
 				return;
 			}
 		}
@@ -78,8 +78,8 @@ class AdminMenu implements Executable, Registrable {
 	public function about(): void {
 		add_submenu_page(
 			'edit.php?post_type=' . DRPPSM_PT_SERMON,
-			DRPPSM_TITLE . ' ' . __( 'About', 'drppsm' ),
-			__( 'About', 'drppsm' ),
+			DRPPSM_TITLE . ' ' . __( 'About', 'proclaim-sermon-manager' ),
+			__( 'About', 'proclaim-sermon-manager' ),
 			Caps::MANAGE_SETTINGS,
 			'psm-about',
 			array( $this, 'load_about' )
@@ -95,8 +95,8 @@ class AdminMenu implements Executable, Registrable {
 	public function add_import_export(): void {
 		add_submenu_page(
 			'edit.php?post_type=' . DRPPSM_PT_SERMON,
-			DRPPSM_TITLE . ' ' . __( 'Import / Export', 'drppsm' ),
-			__( 'Import/Export', 'drppsm' ),
+			DRPPSM_TITLE . ' ' . __( 'Import / Export', 'proclaim-sermon-manager' ),
+			__( 'Import/Export', 'proclaim-sermon-manager' ),
 			Caps::MANAGE_SETTINGS,
 			'psm-import-export',
 			array( $this, 'load_import_export' )

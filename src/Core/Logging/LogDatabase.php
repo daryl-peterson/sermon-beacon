@@ -112,8 +112,8 @@ class LogDatabase extends LogWritterAbs implements LogWritterInt {
 
 		add_submenu_page(
 			'edit.php?post_type=' . DRPPSM_PT_SERMON,
-			__( 'Proclaim Debug', 'drppsm' ),
-			__( 'Debug', 'drppsm' ),
+			__( 'Proclaim Debug', 'proclaim-sermon-manager' ),
+			__( 'Debug', 'proclaim-sermon-manager' ),
 			Caps::MANAGE_CATAGORIES,
 			self::SLUG,
 			array( $this, 'show' ),
@@ -194,32 +194,22 @@ class LogDatabase extends LogWritterAbs implements LogWritterInt {
 		$this->set_totals();
 		$data = $this->get_data();
 
-		$url   = $this->get_url();
-		$purge = esc_url( add_query_arg( 'purge', true, $url ) );
-		$html  = <<<EOT
+		$purge = wp_nonce_url( add_query_arg( 'drppsm_purge', '1', $this->get_url() ), 'drppsm_purge_log' );
+		?>
 		<div class="wrap">
 			<div id="drppsm">
-				<h3>
-					Debugging
-				</h3>
+				<h3><?php esc_html_e( 'Debugging', 'proclaim-sermon-manager' ); ?></h3>
 				<div class="tablenav top">
 					<div class="alignleft">
-						<a class="button" href="$purge">Purge</a>
+						<a class="button" href="<?php echo esc_url( $purge ); ?>"><?php esc_html_e( 'Purge', 'proclaim-sermon-manager' ); ?></a>
 					</div>
-					$this->links
+					<?php echo wp_kses_post( $this->links ); ?>
 				</div>
-				<section class="bg-debug">
-					$data
-				</section>
-
-				<div class="tablenav bottom">
-					$this->links
-				</div>
+				<section class="bg-debug"><?php echo wp_kses_post( $data ); ?></section>
+				<div class="tablenav bottom"><?php echo wp_kses_post( $this->links ); ?></div>
 			</div>
 		</div>
-		EOT;
-
-		echo $html; // phpcs:ignore
+		<?php
 	}
 
 	/**
@@ -230,9 +220,11 @@ class LogDatabase extends LogWritterAbs implements LogWritterInt {
 	 */
 	private function purge(): void {
 
-		$purge = filter_input( INPUT_GET, 'purge', FILTER_SANITIZE_NUMBER_INT );
+		if ( ! isset( $_GET['drppsm_purge'] ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 
-		if ( isset( $purge ) && 0 !== $purge ) {
+		if ( check_admin_referer( 'drppsm_purge_log' ) ) {
 			$this->truncate();
 		}
 	}
@@ -276,49 +268,21 @@ class LogDatabase extends LogWritterAbs implements LogWritterInt {
 
 		$results = $this->db->get_results( $sql );
 
-		$html = '';
-
-		foreach ( $results as $key => $value ) {
-			$context = "\n" . trim( $value->context );
-			$html   .= <<<EOT
-				<article class="row">
-					<div class="col-12">
-						<span class="label">Date</span>
-						$value->dt
-					</div>
-					<div class="col-12">
-						<span class="label">Level</span>
-						$value->level
-					</div>
-
-					<div class="col-12">
-						<span class="label">Class</span>
-						$value->class
-					</div>
-
-					<div class="col-12">
-						<span class="label">Function</span>
-						$value->function
-					</div>
-
-					<div class="col-12">
-						<span class="label">Line</span>
-						$value->line
-					</div>
-
-					<div class="col-12">
-						<span class="label">context</span>
-					</div>
-					<div class="col-12">
-						<div class="code clearfix">
-							$context
-						</div>
-					</div>
-				</article>
-			EOT;
+		ob_start();
+		foreach ( $results as $value ) {
+			?>
+			<article class="row">
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Date', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->dt ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Level', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->level ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Class', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->class ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Function', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->function ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Line', 'proclaim-sermon-manager' ); ?></span> <?php echo esc_html( $value->line ); ?></div>
+				<div class="col-12"><span class="label"><?php esc_html_e( 'Context', 'proclaim-sermon-manager' ); ?></span></div>
+				<div class="col-12"><div class="code clearfix"><?php echo esc_html( trim( $value->context ) ); ?></div></div>
+			</article>
+			<?php
 		}
-
-		return $html;
+		return ob_get_clean();
 	}
 
 	/**

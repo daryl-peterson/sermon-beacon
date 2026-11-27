@@ -14,4 +14,4 @@ namespace DRPPSM;
 
 defined( 'ABSPATH' ) || exit;
 
-echo esc_html( __( 'Sorry, but there aren\'t any posts matching your query.' ) );
+esc_html_e( 'Sorry, but there aren\'t any posts matching your query.', 'proclaim-sermon-manager' );

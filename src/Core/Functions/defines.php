@@ -11,6 +11,8 @@
 
 namespace DRPPSM;
 
+defined( 'ABSPATH' ) || exit;
+
 if ( defined( 'DRPPSM_DEFINES' ) ) {
 	return;
 }

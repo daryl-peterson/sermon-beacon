@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "672fe16c65cc53aa8b66e730cdfce0de",
+    "content-hash": "e43e770310a3234fa8388dc36d57e605",
     "packages": [
         {
             "name": "cmb2/cmb2",
@@ -73,8 +73,8 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">8.1"
+        "php": ">=8.3"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

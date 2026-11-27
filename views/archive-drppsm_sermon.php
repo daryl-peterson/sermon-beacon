@@ -11,6 +11,8 @@
 
 namespace DRPPSM;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Make sure array exist. Other functions will need it.
  */

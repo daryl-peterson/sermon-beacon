@@ -21,29 +21,20 @@ if ( post_password_required( $sermon ) ) {
 
 $meta        = new SermonMeta( $sermon );
 $archive_url = get_post_type_archive_link( DRPPSM_PT_SERMON );
-$video_url   = esc_url( $meta->video_link ?? '' );
-$audio_url   = esc_url( $meta->get_audio() ?? '' );
+$video_url   = esc_url_raw( $meta->video_link ?? '', array( 'http', 'https' ) );
+$audio_url   = esc_url_raw( $meta->get_audio() ?? '', array( 'http', 'https' ) );
 $poster      = get_sermon_image_url( $args['image_size'] ?? ImageSize::SERMON_WIDE, true, true, $sermon );
 
 $video = '';
 if ( $video_url ) {
 	$video = MediaPlayer::render_video( $video_url, false, $poster );
 } elseif ( $meta->video ) {
-	$video = wp_kses(
-		$meta->video,
-		array(
-			'iframe' => array_fill_keys(
-				array( 'src', 'title', 'width', 'height', 'class', 'allow', 'allowfullscreen', 'loading', 'referrerpolicy' ),
-				true
-			),
-		),
-		array( 'http', 'https' )
-	);
+	$video = MediaPlayer::sanitize_video_embed( $meta->video );
 }
 
 $details = array(
-	array( __( 'Date', 'drppsm' ), $meta->date ? $meta->date() : get_the_date( '', $sermon ) ),
-	array( __( 'Passage', 'drppsm' ), $meta->get_bible_passage() ),
+	array( __( 'Date', 'proclaim-sermon-manager' ), $meta->date ? $meta->date() : get_the_date( '', $sermon ) ),
+	array( __( 'Passage', 'proclaim-sermon-manager' ), $meta->get_bible_passage() ),
 );
 
 foreach ( array( DRPPSM_TAX_PREACHER, DRPPSM_TAX_SERIES, DRPPSM_TAX_SERVICE_TYPE ) as $taxonomy ) {
@@ -58,13 +49,13 @@ foreach ( array( DRPPSM_TAX_PREACHER, DRPPSM_TAX_SERIES, DRPPSM_TAX_SERVICE_TYPE
 
 if ( Settings::get( Settings::POST_VIEW_COUNT, true ) && get_the_ID() === $sermon->ID ) {
 	set_post_view_count();
-	$details[] = array( __( 'Views', 'drppsm' ), number_format_i18n( get_post_view_count( $sermon->ID ) ) );
+	$details[] = array( __( 'Views', 'proclaim-sermon-manager' ), number_format_i18n( get_post_view_count( $sermon->ID ) ) );
 }
 
 ?>
 <article id="sermon-single-id-<?php echo esc_attr( $sermon->ID ); ?>" <?php post_class( 'drppsm-single drppsm-single-article', $sermon ); ?>>
 	<?php if ( $archive_url ) : ?>
-		<p><a href="<?php echo esc_url( $archive_url ); ?>"><?php esc_html_e( 'Back to sermons', 'drppsm' ); ?></a></p>
+		<p><a href="<?php echo esc_url( $archive_url ); ?>"><?php esc_html_e( 'Back to sermons', 'proclaim-sermon-manager' ); ?></a></p>
 	<?php endif; ?>
 
 	<header class="drppsm-single-header">
@@ -80,7 +71,7 @@ if ( Settings::get( Settings::POST_VIEW_COUNT, true ) && get_the_ID() === $sermo
 			<?php endif; ?>
 
 			<?php if ( $video_url ) : ?>
-				<p><a href="<?php echo esc_url( $video_url ); ?>"><?php esc_html_e( 'Open video recording', 'drppsm' ); ?></a></p>
+				<p><a href="<?php echo esc_url( $video_url ); ?>"><?php esc_html_e( 'Open video recording', 'proclaim-sermon-manager' ); ?></a></p>
 			<?php endif; ?>
 
 			<?php if ( $audio_url ) : ?>

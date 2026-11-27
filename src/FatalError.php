@@ -82,11 +82,7 @@ class FatalError {
 			$text = "Back <a href=\"$link\">Home</a>.";
 		}
 
-		$message = <<<EOT
-			<h2>$name</h2>
-			<strong>Fatal Error - $error</strong><br>
-			$text
-		EOT;
+		$message = sprintf( '<h2>%s</h2><strong>%s</strong><br>%s', esc_html( $name ), esc_html( 'Fatal Error - ' . $error ), $text );
 
 		unset( $options[ self::$option_name ] );
 		update_option( self::$option_key, $options );

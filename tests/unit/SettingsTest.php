@@ -136,4 +136,12 @@ class SettingsTest extends BaseTest {
 		$result = Settings::get( 'test', null );
 		$this->assertNull( $result );
 	}
+
+	public function test_unsaved_settings_use_defaults_on_a_fresh_install(): void {
+		$this->assertSame( 'Sermons', Settings::get( Settings::SERMON_PLURAL ) );
+		$this->assertSame( 'plyr', Settings::get( Settings::PLAYER ) );
+		$this->assertTrue( post_type_exists( DRPPSM_PT_SERMON ) );
+		$this->assertTrue( taxonomy_exists( DRPPSM_TAX_SERIES ) );
+	}
+
 }

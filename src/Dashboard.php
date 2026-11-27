@@ -53,7 +53,7 @@ class Dashboard implements Executable, Registrable {
 	public function add_dashboard_widget() {
 		wp_add_dashboard_widget(
 			'drppsm_dashboard_widget',                        // Widget slug.
-			esc_html__( 'Proclaim Sermon Manger', 'drppsm' ), // Title.
+			esc_html__( 'Proclaim Sermon Manger', 'proclaim-sermon-manager' ), // Title.
 			function () {
 				// @codeCoverageIgnoreStart
 				$this->show_dashboard_widget();
@@ -133,7 +133,7 @@ class Dashboard implements Executable, Registrable {
 
 		// Put correct singular or plural text
 		// translators: %s integer count of sermons.
-		$text = wp_sprintf( esc_html( _n( '%s Sermon', '%s Sermons', intval( $num_posts ), 'drppsm' ) ), $num );
+		$text = wp_sprintf( esc_html( _n( '%s Sermon', '%s Sermons', intval( $num_posts ), 'proclaim-sermon-manager' ) ), $num );
 
 		$count = '<li class="drppsm-sermon">';
 		$url   = admin_url( 'edit.php?post_type=drppsm_sermon' );

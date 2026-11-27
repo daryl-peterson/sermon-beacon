@@ -107,7 +107,7 @@ class SermonDetail implements Executable, Registrable {
 		$cmb = \new_cmb2_box(
 			array(
 				'id'           => $this->cmb_id,
-				'title'        => __( 'Sermon Details', 'drppsm' ),
+				'title'        => __( 'Sermon Details', 'proclaim-sermon-manager' ),
 				'object_types' => array( $this->pt_sermon ),
 				'context'      => 'normal',
 				'priority'     => 'high',
@@ -141,7 +141,6 @@ class SermonDetail implements Executable, Registrable {
 		$this->save_date( $post_ID, $cmb->data_to_save );
 		$this->save_books( $post_ID, $cmb->data_to_save );
 		$this->save_series( $post_ID, $cmb->data_to_save );
-		Logger::debug( $cmb->data_to_save );
 		return true;
 	}
 
@@ -311,9 +310,9 @@ class SermonDetail implements Executable, Registrable {
 
 		$cmb->add_field(
 			array(
-				'name'         => esc_html__( 'Date Preached', 'drppsm' ),
+				'name'         => esc_html__( 'Date Preached', 'proclaim-sermon-manager' ),
 				// translators: %1 Date preached.
-				// 'desc'         => '<br>' . wp_sprintf( esc_html__( 'format: %s', 'drppsm' ), $format ), .
+				// 'desc'         => '<br>' . wp_sprintf( esc_html__( 'format: %s', 'proclaim-sermon-manager' ), $format ), .
 				'id'           => SermonMeta::DATE,
 				'type'         => 'text_datetime_timestamp',
 				'autocomplete' => 'off',
@@ -339,7 +338,7 @@ class SermonDetail implements Executable, Registrable {
 					// translators: %1$s The singular label. Default Service Type.
 					// translators: %2$s The plural label. Default Service Types.
 					// translators: %3$s <a href="edit-tags.php?taxonomy=drppsm_stype&post_type=drppsm" target="_blank">here</a>.
-					esc_html__( 'Select the %1$s. Modify the %2$s %3$s.', 'drppsm' ),
+					esc_html__( 'Select the %1$s. Modify the %2$s %3$s.', 'proclaim-sermon-manager' ),
 					strtolower( TaxUtils::get_taxonomy_field( $this->tax_service_type, 'singular_name' ) ),
 					strtolower( TaxUtils::get_taxonomy_field( $this->tax_service_type, 'label' ) ),
 					'<a href="' . admin_url( 'edit-tags.php?taxonomy=drppsm_stype&post_type=drppsm' ) . '" target="_blank">here</a>'
@@ -365,15 +364,15 @@ class SermonDetail implements Executable, Registrable {
 		$desc = wp_sprintf(
 			// translators: %1$s Bible book.
 			// translators: %2$s The plural label. Bible books.
-			esc_html__( 'Enter the Bible passage with the full book names, e.g. %1$s Or multiple books like %2$s', 'drppsm' ),
-			'<code>' . __( 'John 3:16-18', 'drppsm' ) . '</code><br>',
+			esc_html__( 'Enter the Bible passage with the full book names, e.g. %1$s Or multiple books like %2$s', 'proclaim-sermon-manager' ),
+			'<code>' . __( 'John 3:16-18', 'proclaim-sermon-manager' ) . '</code><br>',
 			'<code>' .
-				__( 'John 3:16-18, Luke 2:1-3', 'drppsm' ) .
+				__( 'John 3:16-18, Luke 2:1-3', 'proclaim-sermon-manager' ) .
 			'</code>'
 		);
 		$cmb->add_field(
 			array(
-				'name' => __( 'Main Bible Passage', 'drppsm' ),
+				'name' => __( 'Main Bible Passage', 'proclaim-sermon-manager' ),
 				'desc' => $desc,
 				'id'   => $meta,
 				'type' => 'text',
@@ -397,10 +396,10 @@ class SermonDetail implements Executable, Registrable {
 		$cmb->add_field(
 			array(
 				'id'      => $meta,
-				'name'    => __( 'Description', 'drppsm' ),
+				'name'    => __( 'Description', 'proclaim-sermon-manager' ),
 				'desc'    => __(
 					'Type a brief description about this sermon, an outline, or a full manuscript',
-					'drppsm'
+					'proclaim-sermon-manager'
 				),
 				'type'    => 'wysiwyg',
 				'options' => array(

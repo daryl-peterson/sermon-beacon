@@ -92,19 +92,16 @@ class Notice implements NoticeInt {
 		$html   = null;
 		$option = $options[ $this->option_name ];
 
-		$title        = esc_html( isset( $option['title'] ) ? $option['title'] : '' );
+		$title        = $option['title'] ?? '';
 		$message      = isset( $option['message'] ) ? $option['message'] : false;
 		$notice_level = ! empty( $option['notice-level'] ) ? $option['notice-level'] : 'notice-error';
 		if ( $message ) {
-			$html  = "\n";
-			$html .= <<<HTML
-				<div class="notice $notice_level is-dismissible">
-				<h2>$title</h2>
-				<p>$message</p>
-				</div>
-			HTML;
-
-			echo wp_kses( $html, allowed_html() );
+			?>
+			<div class="notice <?php echo esc_attr( $notice_level ); ?> is-dismissible">
+				<h2><?php echo esc_html( $title ); ?></h2>
+				<p><?php echo wp_kses( $message, allowed_html() ); ?></p>
+			</div>
+			<?php
 
 		}
 		$this->delete();

@@ -497,10 +497,11 @@ class Settings {
 			}
 		}
 
-		if ( ! is_array( self::$options[ $option_key ] ) || ! key_exists( $key, self::$options[ $option_key ] ) ) {
-			return $default_value;
-		}
 		// @codeCoverageIgnoreEnd
+
+		if ( ! is_array( self::$options[ $option_key ] ) || ! key_exists( $key, self::$options[ $option_key ] ) ) {
+			return $default_value ?? self::get_default( $key );
+		}
 
 		return self::$options[ $option_key ][ $key ];
 	}

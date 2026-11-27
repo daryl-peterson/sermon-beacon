@@ -98,7 +98,7 @@ class Requirements implements Executable, Registrable {
 		if ( empty( $version ) ) {
 			$version = DRPPSM_MIN_PHP;
 		}
-		$message = __( 'This Plugin requires PHP : ', 'drppsm' ) . $version;
+		$message = __( 'This Plugin requires PHP : ', 'proclaim-sermon-manager' ) . $version;
 		if ( version_compare( PHP_VERSION, $version ) >= 0 ) {
 			return true;
 		}
@@ -122,7 +122,7 @@ class Requirements implements Executable, Registrable {
 			$version = DRPPSM_MIN_WP;
 		}
 
-		$message = __( 'This Plugin requires WP : ', 'drppsm' ) . $version;
+		$message = __( 'This Plugin requires WP : ', 'proclaim-sermon-manager' ) . $version;
 		if ( version_compare( $wp_version, $version ) >= 0 ) {
 			return true;
 		}

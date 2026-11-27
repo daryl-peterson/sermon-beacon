@@ -97,43 +97,26 @@ class AdminSettings implements Executable, Registrable {
 	 */
 	public function display_with_tabs( CMB2_Options_Hookup $cmb_options ) {
 
-		$title   = __( 'Proclaim Sermon Manager Settings', 'drppsm' );
-		$action  = esc_url( admin_url( 'admin-post.php' ), false );
-		$form_id = $cmb_options->cmb->cmb_id;
-		$enc     = 'multipart/form-data';
-		$attr    = esc_attr( $cmb_options->option_key );
-
-		$nav    = $this->get_nav( $cmb_options );
-		$inputs = $this->get_inputs( $cmb_options );
-		$button = $this->get_button( $cmb_options );
-
-		$html = <<<EOT
-
-			<div id="drppsm" class="wrap">
-
-				<h1 class="wp-heading-inline">
-					$title
-				</h1>
-				<div class="settings-main">
-					<div class="settings-content">
-						<div class="inside">
-							<h2 class="nav-tab-wrapper">
-								$nav
-							</h2>
-							<form class="cmb-form" action="$action" method="POST" id="$form_id" enctype="$enc" encoding="$enc">
-							<input type="hidden" name="action" value="$attr">
-							$inputs
-							$button
-							</form>
-						</div>
-					</div>
-					<div class="settings-side">
-
+		?>
+		<div id="drppsm" class="wrap">
+			<h1 class="wp-heading-inline"><?php esc_html_e( 'Proclaim Sermon Manager Settings', 'proclaim-sermon-manager' ); ?></h1>
+			<div class="settings-main">
+				<div class="settings-content">
+					<div class="inside">
+						<h2 class="nav-tab-wrapper"><?php echo wp_kses_post( $this->get_nav( $cmb_options ) ); ?></h2>
+						<form class="cmb-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" id="<?php echo esc_attr( $cmb_options->cmb->cmb_id ); ?>" enctype="multipart/form-data">
+							<input type="hidden" name="action" value="<?php echo esc_attr( $cmb_options->option_key ); ?>">
+							<?php
+							\DRPPSM\render_html( $this->get_inputs( $cmb_options ) );
+							\DRPPSM\render_html( $this->get_button( $cmb_options ) );
+							?>
+						</form>
 					</div>
 				</div>
+				<div class="settings-side"></div>
 			</div>
-		EOT;
-		echo $html; //phpcs:ignore
+		</div>
+		<?php
 	}
 
 	/**

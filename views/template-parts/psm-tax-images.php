@@ -11,6 +11,8 @@
 
 namespace DRPPSM;
 
+defined( 'ABSPATH' ) || exit;
+
 use DRPPSM\Data\TaxMetaData;
 
 // These must be defined before including psm-check-args.
@@ -26,7 +28,7 @@ $list = $args['list'];
 $cols = max( 1, min( 4, (int) $args['columns'] ?: 3 ) );
 $size = $args['size'];
 
-$no_image_text = __( 'Coming Soon', 'drppsm' );
+$no_image_text = __( 'Coming Soon', 'proclaim-sermon-manager' );
 
 
 ?>

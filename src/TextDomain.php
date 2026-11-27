@@ -84,11 +84,11 @@ class TextDomain implements TextDomainInt {
 			}
 		}
 
-		$locale = apply_filters( 'plugin_locale', determine_locale(), 'drppsm' );
+		$locale = apply_filters( 'plugin_locale', determine_locale(), 'proclaim-sermon-manager' );
 		$path   = dirname( plugin_basename( FILE ) ) . '/languages/';
 
 		// phpcs:disable
-		$mofile = 'drppsm' . '-' . $locale . '.mo';
+		$mofile = 'proclaim-sermon-manager' . '-' . $locale . '.mo';
 		// phpcs:enable
 
 		$result = load_plugin_textdomain( DRPSM_DOMAIN, false, $path );

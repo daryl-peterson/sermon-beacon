@@ -55,59 +55,60 @@ class MediaPlayer {
 	 * @since 1.0.0
 	 */
 	public static function render_video( $url = '', $seek = true, ?string $poster = null ): string {
-		if ( ! is_string( $url ) || trim( $url ) === '' ) {
+		if ( ! is_string( $url ) || '' === esc_url( $url, array( 'http', 'https' ) ) ) {
 			return '';
 		}
 
-		if ( strpos( $url, 'facebook.' ) !== false ) {
+		$provider = self::get_video_provider( $url );
+		if ( 'facebook' === $provider ) {
 			wp_enqueue_script( 'drppsm-fb-video' );
+			wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+			$width      = isset( $query['width'] ) && is_numeric( $query['width'] ) ? max( 1, (int) $query['width'] ) : 600;
+			$fullscreen = ! isset( $query['fullscreen'] ) || 'yes' === $query['fullscreen'];
 
-			parse_str( parse_url( $url, PHP_URL_QUERY ), $query );
-
-			return '<div class="fb-video" data-href="' . $url . '" data-width="' . ( isset( $query['width'] ) ? ( is_numeric( $query['width'] ) ? $query['width'] : '600' ) : '600' ) . '" data-allowfullscreen="' . ( isset( $query['fullscreen'] ) ? ( 'yes' === $query['width'] ? 'true' : 'false' ) : 'true' ) . '"></div>';
+			return sprintf(
+				'<div class="fb-video" data-href="%s" data-width="%d" data-allowfullscreen="%s"></div>',
+				esc_url( $url, array( 'http', 'https' ) ),
+				$width,
+				$fullscreen ? 'true' : 'false'
+			);
 		}
 
 		$player = strtolower( Settings::get( Settings::PLAYER ) );
 
-		if ( strtolower( 'WordPress' ) === $player ) {
-			$attr = array(
-				'src'     => $url,
-				'preload' => 'none',
+		if ( 'wordpress' === $player ) {
+			$output = wp_video_shortcode(
+				array(
+					'src'     => esc_url_raw( $url, array( 'http', 'https' ) ),
+					'preload' => 'none',
+				)
 			);
-
-			$output = wp_video_shortcode( $attr );
 		} else {
-			$is_youtube_long  = strpos( strtolower( $url ), 'youtube.com' );
-			$is_youtube_short = strpos( strtolower( $url ), 'youtu.be' );
-			$is_youtube       = $is_youtube_long || $is_youtube_short;
-			$is_vimeo         = strpos( strtolower( $url ), 'vimeo.com' );
-			$extra_settings   = '';
-			$output           = '';
-
-			if ( is_numeric( $seek ) || true === $seek ) {
-				if ( is_numeric( $seek ) ) {
-					$seconds = $seek;
-				} else {
-					$seconds = self::get_media_url_seconds( $url );
-				}
-
-				// Sanitation just in case.
-				$extra_settings = 'data-plyr_seek=\'' . intval( $seconds ) . '\'';
-			}
-
+			$seconds = is_numeric( $seek ) ? (int) $seek : ( true === $seek ? self::get_media_url_seconds( $url ) : null );
+			$attrs   = null === $seconds ? '' : sprintf( ' data-plyr_seek="%d"', max( 0, $seconds ) );
 			if ( $poster ) {
-				$extra_settings .= ' data-poster="' . $poster . '"';
+				$attrs .= ' data-poster="' . esc_url( $poster, array( 'http', 'https' ) ) . '"';
 			}
 
-			// Remove seek from URL.
-			$url = preg_replace( '/(\?|#|&)t.*$/', '', $url );
+			// Remove only the start-time parameter, preserving other embed options.
+			$source = preg_replace_callback(
+				'/([?&#])t=[^&#]*(&|(?=#|$))/',
+				static fn( array $match ): string => '&' === $match[2] ? $match[1] : '',
+				$url
+			);
+			$source = esc_url( $source, array( 'http', 'https' ) );
 
-			if ( 'plyr' === $player && ( $is_youtube || $is_vimeo ) ) {
-				$output .= '<div data-plyr-provider="' . ( $is_youtube ? 'youtube' : 'vimeo' ) . '" data-plyr-embed-id="' . $url . '" class="plyr__video-embed drppsm-video-player video-' . ( $is_youtube ? 'youtube' : 'vimeo' ) . ( 'mediaelement' === $player ? 'mejs__player' : '' ) . '" ' . $extra_settings . '></div>';
+			if ( 'plyr' === $player && $provider ) {
+				$output = sprintf(
+					'<div data-plyr-provider="%1$s" data-plyr-embed-id="%2$s" class="plyr__video-embed drppsm-video-player video-%1$s"%3$s></div>',
+					esc_attr( $provider ),
+					$source,
+					$attrs
+				);
 			} else {
-				$output .= '<video controls preload="metadata" class="drppsm-video-player ' . ( 'mediaelement' === $player ? 'mejs__player' : '' ) . '" ' . $extra_settings . '>';
-				$output .= '<source src="' . $url . '">';
-				$output .= '</video>';
+				$class  = 'mediaelement' === $player ? ' mejs__player' : '';
+				$output = '<video controls preload="metadata" class="drppsm-video-player' . $class . '"' . $attrs . '>';
+				$output .= '<source src="' . $source . '"></video>';
 			}
 		}
 
@@ -126,7 +127,7 @@ class MediaPlayer {
 	 * @param int|string $source The ID of the sermon, or alternatively, the URL or the attachment ID of the audio file.
 	 * @param int        $seek   Seek to specific second in audio file.
 	 *
-	 * @return string|false Audio player HTML or false if sermon has no audio.
+	 * @return string|null Audio player HTML or null if no valid audio was supplied.
 	 * @since 1.0.0
 	 */
 	public static function render_audio( $source = '', $seek = null ): ?string {
@@ -143,8 +144,8 @@ class MediaPlayer {
 
 			switch ( $object->post_type ) {
 				case DRPPSM_PT_SERMON:
-					$sermon_audio_id     = get_sermon_meta( 'sermon_audio_id' );
-					$sermon_audio_url    = get_sermon_meta( 'sermon_audio' );
+					$sermon_audio_id     = get_sermon_meta( SermonMeta::AUDIO . '_id', $object );
+					$sermon_audio_url    = get_sermon_meta( SermonMeta::AUDIO, $object );
 					$sermon_audio_url_wp = $sermon_audio_id ? wp_get_attachment_url( intval( $sermon_audio_id ) ) : false;
 
 					$source = $sermon_audio_id && $sermon_audio_url_wp ? $sermon_audio_url_wp : $sermon_audio_url;
@@ -152,11 +153,13 @@ class MediaPlayer {
 				case 'attachment':
 					$source = wp_get_attachment_url( $object->ID );
 					break;
+				default:
+					return null;
 			}
 		}
 
 		// Check if set.
-		if ( ! $source ) {
+		if ( ! is_string( $source ) || '' === esc_url( $source, array( 'http', 'https' ) ) ) {
 			return null;
 		}
 
@@ -166,7 +169,7 @@ class MediaPlayer {
 		switch ( strtolower( $player ) ) {
 			case 'wordpress': // phpcs:ignore
 				$attr = array(
-					'src'     => $source,
+					'src'     => esc_url_raw( $source, array( 'http', 'https' ) ),
 					'preload' => 'none',
 				);
 
@@ -183,7 +186,7 @@ class MediaPlayer {
 				$output = '';
 
 				$output .= '<audio controls preload="metadata" class="drppsm-player ' . ( 'mediaelement' === $player ? 'mejs__player' : '' ) . '" ' . $extra_settings . '>';
-				$output .= '<source src="' . $source . '" type="audio/mp3">';
+				$output .= '<source src="' . esc_url( $source, array( 'http', 'https' ) ) . '" type="audio/mpeg">';
 				$output .= '</audio>';
 
 				break;
@@ -201,93 +204,66 @@ class MediaPlayer {
 	}
 
 	/**
-	 * Converts different video URL time formats to seconds. Examples:
-	 * "?t=2m12s" => 132
-	 * "?t=1h2s" => 3602
-	 * "#t=1m" => 60
-	 * "#t=25s" => 25
-	 * "?t=56" => 56
-	 * "?t=10:45" => 645
-	 * "?t=01:00:01" => 3601
-	 *
-	 * @param string $url The URL to the video file.
-	 *
-	 * @return false|int|null Seconds if successful, null if it couldn't decode the format, and false if the parameter is
-	 *                        not set.
-	 *
-	 * @since 1.0.0
+	 * Allow one HTTPS iframe from a supported video provider.
 	 */
-	private static function get_media_url_seconds( $url ) {
-		$seconds = 0;
-
-		if ( strpos( $url, '?t=' ) === false && strpos( $url, '#t=' ) === false && strpos( $url, '&t=' ) === false ) {
-			return false;
+	public static function sanitize_video_embed( string $html ): string {
+		$iframe = new \WP_HTML_Tag_Processor( $html );
+		if ( ! $iframe->next_tag( 'IFRAME' ) ) {
+			return '';
+		}
+		$src = $iframe->get_attribute( 'src' );
+		if ( ! is_string( $src ) || 'https' !== strtolower( (string) wp_parse_url( $src, PHP_URL_SCHEME ) ) || ! self::get_video_provider( $src ) || $iframe->next_tag( 'IFRAME' ) ) {
+			return '';
 		}
 
-		// Try out hms format first (example: 1h2m3s).
-		preg_match( '/t=(\d+h)?(\d+m)?(\d+s)+?/', $url, $hms );
-		if ( ! empty( $hms ) ) {
-			for ( $i = 1; $i <= 3; $i++ ) {
-				if ( '' === $hms[ $i ] ) {
-					continue;
-				}
+		return wp_kses(
+			$html,
+			array(
+				'iframe' => array_fill_keys(
+					array( 'src', 'title', 'width', 'height', 'class', 'allow', 'allowfullscreen', 'loading', 'referrerpolicy' ),
+					true
+				),
+			),
+			array( 'https' )
+		);
+	}
 
-				switch ( $i ) {
-					case 1:
-						$multiplication = HOUR_IN_SECONDS;
-						break;
-					case 2:
-						$multiplication = MINUTE_IN_SECONDS;
-						break;
-					default:
-						$multiplication = 1;
-				}
-
-				$seconds += intval( substr( $hms[ $i ], 0, - 1 ) ) * $multiplication;
+	/**
+	 * Identify a supported video provider from the URL host.
+	 */
+	private static function get_video_provider( string $url ): ?string {
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		foreach ( array( 'facebook.com' => 'facebook', 'youtube.com' => 'youtube', 'youtu.be' => 'youtube', 'youtube-nocookie.com' => 'youtube', 'vimeo.com' => 'vimeo' ) as $domain => $provider ) {
+			if ( $host === $domain || str_ends_with( $host, '.' . $domain ) ) {
+				return $provider;
 			}
-
-			return $seconds;
 		}
+		return null;
+	}
 
-		// Try out colon format (example: 25:12).
-		preg_match( '/t=(\d+:)?(\d+:)?(\d+)+?/', $url, $colons );
-		if ( ! empty( $colons ) ) {
-			// Fix hours and minutes if needed.
-			if ( empty( $colons[2] ) && ! empty( $colons[1] ) ) {
-				$colons[2] = $colons[1];
-				$colons[1] = '';
-			}
-
-			for ( $i = 1; $i <= 3; $i++ ) {
-				if ( '' === $colons[ $i ] ) {
-					continue;
+	/**
+	 * Read a start time in seconds, hours/minutes/seconds, or colon notation.
+	 */
+	private static function get_media_url_seconds( string $url ): ?int {
+		foreach ( array( PHP_URL_QUERY, PHP_URL_FRAGMENT ) as $component ) {
+			wp_parse_str( (string) wp_parse_url( $url, $component ), $params );
+			if ( isset( $params['t'] ) && is_string( $params['t'] ) ) {
+				$time = $params['t'];
+				if ( ctype_digit( $time ) ) {
+					return (int) $time;
 				}
-
-				switch ( $i ) {
-					case 1:
-						$multiplication = HOUR_IN_SECONDS;
-						$colons[ $i ]   = substr( $colons[ $i ], 0, - 1 );
-						break;
-					case 2:
-						$multiplication = MINUTE_IN_SECONDS;
-						$colons[ $i ]   = substr( $colons[ $i ], 0, - 1 );
-						break;
-					default:
-						$multiplication = 1;
+				if ( preg_match( '/^(?:(\d{1,9})h)?(?:(\d{1,9})m)?(?:(\d{1,9})s)?$/D', $time, $parts ) && '' !== $time ) {
+					return (int) ( $parts[1] ?? 0 ) * HOUR_IN_SECONDS + (int) ( $parts[2] ?? 0 ) * MINUTE_IN_SECONDS + (int) ( $parts[3] ?? 0 );
 				}
-
-				$seconds += intval( $colons[ $i ] ) * $multiplication;
+				if ( preg_match( '/^(?:\d{1,9}:){1,2}\d{1,9}$/D', $time ) ) {
+					$seconds = 0;
+					foreach ( explode( ':', $time ) as $part ) {
+						$seconds = $seconds * MINUTE_IN_SECONDS + (int) $part;
+					}
+					return $seconds;
+				}
 			}
-
-			return $seconds;
 		}
-
-		// Try out seconds (example: 12 (or 12s)).
-		preg_match( '/t=(\d+)/', $url, $seconds );
-		if ( ! empty( $seconds ) && ! empty( $seconds[1] ) ) {
-			return intval( $seconds[1] );
-		}
-
 		return null;
 	}
 }

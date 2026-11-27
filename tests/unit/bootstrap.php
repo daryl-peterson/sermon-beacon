@@ -26,7 +26,7 @@ if ( ! defined( 'DRPPSM_FILE' ) || realpath( DRPPSM_FILE ) !== realpath( $plugin
 }
 
 DRPPSM\include_admin_plugin();
-require_once DRPPSM_PATH . 'lib/cmb2/cmb2/includes/helper-functions.php';
+require_once DRPPSM_VENDOR_PATH . 'cmb2/cmb2/includes/helper-functions.php';
 
 register_shutdown_function( array( Cleanup::class, 'run' ) );
 

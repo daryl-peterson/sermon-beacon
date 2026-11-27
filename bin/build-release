@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+output="${1:-$PWD/proclaim-sermon-manager.zip}"
+output="$(realpath -m -- "$output")"
+if [[ "$output" != *.zip || ! -d "$(dirname -- "$output")" || -e "$output" ]]; then
+    printf 'Choose a new .zip file in an existing directory.\n' >&2
+    exit 1
+fi
+if [[ ! -f "$root/lib/autoload.php" || ! -f "$root/lib/cmb2/cmb2/init.php" ]]; then
+    printf 'Install the Composer dependencies before building a release.\n' >&2
+    exit 1
+fi
+
+staging="$(mktemp -d)"
+trap 'rm -rf -- "$staging"' EXIT
+plugin="$staging/proclaim-sermon-manager"
+mkdir -- "$plugin"
+
+tar -C "$root" \
+    --exclude='*.bak' --exclude='assets/glyphter-font.zip' --exclude='assets/js/verse.js' \
+    --exclude='assets/lib/plyr/plyr.js' --exclude='assets/images/*-min.*' \
+    --exclude='lib/cmb2/cmb2/.phpcs.xml.dist' --exclude='lib/cmb2/cmb2/example-functions.php' \
+    --exclude='lib/cmb2/cmb2/package-lock.json' --exclude='lib/cmb2/cmb2/CONTRIBUTING.md' \
+    --exclude='lib/cmb2/cmb2/CODE_OF_CONDUCT.md' \
+    -cf - proclaim-sermon-manager.php index.php readme.txt LICENSE.txt composer.json composer.lock assets config languages lib src views \
+    | tar -C "$plugin" -xf -
+
+cd -- "$plugin"
+mv lib vendor
+composer config vendor-dir vendor
+composer dump-autoload --no-dev --classmap-authoritative --no-plugins --no-scripts
+
+cd -- "$staging"
+zip -q -r "$staging/release.zip" proclaim-sermon-manager
+mv -- "$staging/release.zip" "$output"
+printf '%s\n' "$output"

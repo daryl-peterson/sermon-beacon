@@ -11,6 +11,8 @@
 
 namespace DRPPSM;
 
+defined( 'ABSPATH' ) || exit;
+
 // Make sure args is defined.
 if ( ! isset( $args ) || ! is_array( $args ) ) {
 	$args = array();

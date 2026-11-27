@@ -145,7 +145,7 @@ class Scheduler implements Executable, Registrable {
 
 			$schedules[ $job ] = array(
 				'interval' => $interval * HOUR_IN_SECONDS,
-				'display'  => __( 'Proclaim Job Runner', 'drppsm' ),
+				'display'  => __( 'Proclaim Job Runner', 'proclaim-sermon-manager' ),
 			);
 		}
 
@@ -153,7 +153,7 @@ class Scheduler implements Executable, Registrable {
 		if ( ! isset( $schedules[ $job ] ) ) {
 			$schedules[ $job ] = array(
 				'interval' => DAY_IN_SECONDS * 2,
-				'display'  => __( 'Proclaim Meta Manager', 'drppsm' ),
+				'display'  => __( 'Proclaim Meta Manager', 'proclaim-sermon-manager' ),
 			);
 		}
 

@@ -15,6 +15,13 @@ window.addEventListener(
 			document.querySelectorAll( '.drppsm-player,.drppsm-video-player' ),
 			{
 				debug: psm_data.debug,
+				iconUrl: drppsmPlyrAssets.iconUrl,
+				blankVideo: drppsmPlyrAssets.blankVideo,
+				urls: {
+					youtube: {
+						api: 'https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D{0}&format=json',
+					},
+				},
 				enabled: psm_data.use_native_player_safari ? ( ! /Safari/.test( navigator.userAgent ) || (/Safari/.test( navigator.userAgent ) && /Chrome|OPR/.test( navigator.userAgent ))) : true,
 			}
 		);
@@ -28,7 +35,6 @@ window.addEventListener(
 
 						if (instance.elements.original.dataset.plyr_seek !== undefined) {
 							instance.currentTime = parseInt( instance.elements.original.dataset.plyr_seek );
-							instance.embed.setCurrentTime( parseInt( instance.elements.original.dataset.plyr_seek ) );
 						}
 					}
 				);

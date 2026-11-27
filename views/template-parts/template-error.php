@@ -11,6 +11,8 @@
 
 namespace DRPPSM;
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 <div class="drppsm-error-wrap">
 	<article class="drppsm-template-error">

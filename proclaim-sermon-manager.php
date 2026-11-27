@@ -6,27 +6,25 @@
  * @category
  * @author      Daryl Peterson <@gmail.com>
  * @copyright   Copyright (c) 2024, Daryl Peterson
- * @license     https://www.gnu.org/licenses/gpl-3.0.txt
+ * @license     https://www.gnu.org/licenses/gpl-2.0.html
  * @since       1.0.0
  *
  * ----------------------------------------------------------------------------
  *
  * @wordpress-plugin
  * Plugin Name:         Proclaim Sermon Manager
- * Plugin URI:
- * Description:         Proclaim Sermon Manager for wordpess
+ * Plugin URI:          https://github.com/daryl-peterson/proclaim-sermon-manager
+ * Description:         Publish sermon recordings and notes, and organize them by series, preacher, Bible book, topic, or service type.
  * Version:             1.0.0
  * Author:              Daryl Peterson
- * Author URI:
- * License:             GPL-2.0+
- * License URI:         http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:         drppsm
+ * License:             GPL-2.0-or-later
+ * License URI:         https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:         proclaim-sermon-manager
  * Domain Path:         /languages
- * Requires PHP:        8.1
+ * Requires PHP:        8.3
  * Requires at least:   6.4
  * ----------------------------------------------------------------------------
  *
- * @todo Implement bible-api.com
  */
 
 namespace DRPPSM;
@@ -38,14 +36,14 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 
-if ( file_exists( __DIR__ . '/lib/autoload.php' ) ) {
-	require_once __DIR__ . '/lib/autoload.php';
+define( 'DRPPSM_MIN_PHP', '8.3.0' );
+if ( version_compare( PHP_VERSION, DRPPSM_MIN_PHP, '<' ) ) {
+	return;
 }
 
-/**
- * Include CMB2.
- */
-require_once __DIR__ . '/lib/cmb2/cmb2/init.php';
+define( 'DRPPSM_VENDOR_PATH', is_file( __DIR__ . '/vendor/autoload.php' ) ? __DIR__ . '/vendor/' : __DIR__ . '/lib/' );
+require_once DRPPSM_VENDOR_PATH . 'autoload.php';
+require_once DRPPSM_VENDOR_PATH . 'cmb2/cmb2/init.php';
 
 $ds = DIRECTORY_SEPARATOR;
 define( 'DRPPSM_FILE', __FILE__ );
@@ -60,11 +58,10 @@ define(
 );
 */
 define( 'DRPPSM_TITLE', 'Proclaim Sermon Manager' );
-define( 'DRPPSM_MIN_PHP', '8.1.0' );
 define( 'DRPPSM_MIN_WP', '6.4.0' );
 define( 'DRPPSM_VER', '1.0.0' );
 define( 'DRPSM_KEY_PREFIX', 'drppsm' );
-define( 'DRPSM_DOMAIN', 'drppsm' );
+define( 'DRPSM_DOMAIN', 'proclaim-sermon-manager' );
 define( 'DRPPSM_PLUGIN', 'drppsm_plugin' );
 
 const FILE     = __FILE__;

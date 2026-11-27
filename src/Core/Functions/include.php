@@ -11,6 +11,8 @@
 
 namespace DRPPSM;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Include plugin actions functions from wp-admin/includes/plugin.php.
  *

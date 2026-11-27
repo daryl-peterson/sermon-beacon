@@ -58,7 +58,7 @@ class SermonFiles implements Executable, Registrable {
 		$cmb = \new_cmb2_box(
 			array(
 				'id'           => 'drppsm_files',
-				'title'        => esc_html__( 'Sermon Files', 'drppsm' ),
+				'title'        => esc_html__( 'Sermon Files', 'proclaim-sermon-manager' ),
 				'object_types' => array( $post_type ),
 				'context'      => 'normal',
 				'priority'     => 'high',
@@ -68,8 +68,8 @@ class SermonFiles implements Executable, Registrable {
 
 		$cmb->add_field(
 			array(
-				'name' => esc_html__( 'Video Link', 'drppsm' ),
-				'desc' => esc_html__( 'Paste your link for Vimeo, Youtube, Facebook, or direct video file here', 'drppsm' ),
+				'name' => esc_html__( 'Video Link', 'proclaim-sermon-manager' ),
+				'desc' => esc_html__( 'Paste your link for Vimeo, Youtube, Facebook, or direct video file here', 'proclaim-sermon-manager' ),
 				'id'   => SermonMeta::VIDEO_LINK,
 				'type' => 'text_url',
 			)
@@ -77,17 +77,18 @@ class SermonFiles implements Executable, Registrable {
 
 		$cmb->add_field(
 			array(
-				'name' => esc_html__( 'Video Embed Code', 'drppsm' ),
-				'desc' => esc_html__( 'Paste your embed code for Vimeo, Youtube, Facebook, or direct video file here', 'drppsm' ),
-				'id'   => SermonMeta::VIDEO,
-				'type' => 'textarea_code',
+				'name'            => esc_html__( 'Video Embed Code', 'proclaim-sermon-manager' ),
+				'desc'            => esc_html__( 'Paste one HTTPS iframe from YouTube, Vimeo, or Facebook.', 'proclaim-sermon-manager' ),
+				'id'              => SermonMeta::VIDEO,
+				'type'            => 'textarea_code',
+				'sanitization_cb' => static fn( $value ): string => is_string( $value ) ? MediaPlayer::sanitize_video_embed( wp_unslash( $value ) ) : '',
 			)
 		);
 
 		$cmb->add_field(
 			array(
-				'name' => esc_html__( 'Location of MP3', 'drppsm' ),
-				'desc' => esc_html__( 'Upload an audio file or enter an URL.', 'drppsm' ),
+				'name' => esc_html__( 'Location of MP3', 'proclaim-sermon-manager' ),
+				'desc' => esc_html__( 'Upload an audio file or enter an URL.', 'proclaim-sermon-manager' ),
 				'id'   => SermonMeta::AUDIO,
 				'type' => 'file',
 				'text' => array(
@@ -97,11 +98,11 @@ class SermonFiles implements Executable, Registrable {
 		);
 		$cmb->add_field(
 			array(
-				'name' => esc_html__( 'MP3 Duration', 'drppsm' ),
+				'name' => esc_html__( 'MP3 Duration', 'proclaim-sermon-manager' ),
 				'desc' => wp_sprintf(
 					// translators: %s see msgid "hh:mm:ss", effectively <code>hh:mm:ss</code>.
-					esc_html__( 'Length in %s format (fill out only for remote files, local files will get data calculated by default)', 'drppsm' ),
-					'<code>' . esc_html__( 'hh:mm:ss', 'drppsm' ) . '</code>'
+					esc_html__( 'Length in %s format (fill out only for remote files, local files will get data calculated by default)', 'proclaim-sermon-manager' ),
+					'<code>' . esc_html__( 'hh:mm:ss', 'proclaim-sermon-manager' ) . '</code>'
 				),
 				'id'   => SermonMeta::DURATION,
 				'type' => 'text',
@@ -110,12 +111,12 @@ class SermonFiles implements Executable, Registrable {
 
 		$cmb->add_field(
 			array(
-				'name'       => esc_html__( 'Sermon Notes', 'drppsm' ),
-				'desc'       => esc_html__( 'Upload  pdf files.', 'drppsm' ),
+				'name'       => esc_html__( 'Sermon Notes', 'proclaim-sermon-manager' ),
+				'desc'       => esc_html__( 'Upload  pdf files.', 'proclaim-sermon-manager' ),
 				'id'         => SermonMeta::NOTES,
 				'type'       => 'file_list',
 				'text'       => array(
-					'add_upload_file_text' => esc_html__( 'Add File', 'drppsm' ),
+					'add_upload_file_text' => esc_html__( 'Add File', 'proclaim-sermon-manager' ),
 					// Change upload button text. Default: "Add or Upload File".
 				),
 				'query_args' => array(
@@ -126,12 +127,12 @@ class SermonFiles implements Executable, Registrable {
 		);
 		$cmb->add_field(
 			array(
-				'name' => esc_html__( 'Bulletin', 'drppsm' ),
-				'desc' => esc_html__( 'Upload pdf files.', 'drppsm' ),
+				'name' => esc_html__( 'Bulletin', 'proclaim-sermon-manager' ),
+				'desc' => esc_html__( 'Upload pdf files.', 'proclaim-sermon-manager' ),
 				'id'   => SermonMeta::BULLETIN,
 				'type' => 'file_list',
 				'text' => array(
-					'add_upload_file_text' => esc_html__( 'Add File', 'drppsm' ),
+					'add_upload_file_text' => esc_html__( 'Add File', 'proclaim-sermon-manager' ),
 					// Change upload button text. Default: "Add or Upload File".
 				),
 			)

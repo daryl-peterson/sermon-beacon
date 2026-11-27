@@ -74,8 +74,8 @@ class SPSeries extends SPBase implements Executable, Registrable {
 	 */
 	public function register_metaboxes( callable $display_cb ): void {
 
-		$menu_title = __( 'Settings', 'drppsm' );
-		$title      = 'Proclaim ' . __( 'Sermon Manager Settings', 'drppsm' );
+		$menu_title = __( 'Settings', 'proclaim-sermon-manager' );
+		$title      = 'Proclaim ' . __( 'Sermon Manager Settings', 'proclaim-sermon-manager' );
 
 		/**
 		 * Registers main options page menu item and form.
@@ -88,7 +88,7 @@ class SPSeries extends SPBase implements Executable, Registrable {
 			'option_key'   => $this->option_key,
 			'parent_slug'  => AdminSettings::SLUG,
 			'tab_group'    => AdminSettings::TAB_GROUP,
-			'tab_title'    => __( 'Series', 'drppsm' ),
+			'tab_title'    => __( 'Series', 'proclaim-sermon-manager' ),
 			'display_cb'   => $display_cb,
 		);
 

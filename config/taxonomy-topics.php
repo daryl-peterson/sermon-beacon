@@ -13,8 +13,8 @@ namespace DRPPSM;
 
 defined( 'ABSPATH' ) || exit;
 
-$single = __( 'Topic', 'drppsm' );
-$plural = __( 'Topics', 'drppsm' );
+$single = __( 'Topic', 'proclaim-sermon-manager' );
+$plural = __( 'Topics', 'proclaim-sermon-manager' );
 $slug   = PermaLinks::add( DRPPSM_TAX_TOPIC, $plural );
 
 $result = array(
@@ -27,19 +27,19 @@ $result = array(
 		'parent_item'       => null,
 		'parent_item_colon' => null,
 		/* translators: %s Search Topics */
-		'search_items'      => wp_sprintf( _x( 'Search %s', 'Search %s', 'drppsm' ), $plural ),
+		'search_items'      => wp_sprintf( _x( 'Search %s', 'Search %s', 'proclaim-sermon-manager' ), $plural ),
 		/* translators: %s All Topics */
-		'all_items'         => wp_sprintf( __( 'All %s', 'drppsm' ), $plural ),
+		'all_items'         => wp_sprintf( __( 'All %s', 'proclaim-sermon-manager' ), $plural ),
 		/* translators: %s Edit Topic */
-		'edit_item'         => wp_sprintf( __( 'Edit %s', 'drppsm' ), $single ),
+		'edit_item'         => wp_sprintf( __( 'Edit %s', 'proclaim-sermon-manager' ), $single ),
 		/* translators: %s Update Topic */
-		'update_item'       => wp_sprintf( __( 'Update %s', 'drppsm' ), $single ),
+		'update_item'       => wp_sprintf( __( 'Update %s', 'proclaim-sermon-manager' ), $single ),
 		/* translators: %s Add New Topic */
-		'add_new_item'      => wp_sprintf( __( 'Add New %s', 'drppsm' ), $single ),
+		'add_new_item'      => wp_sprintf( __( 'Add New %s', 'proclaim-sermon-manager' ), $single ),
 		/* translators: %s New Topic Name */
-		'new_item_name'     => wp_sprintf( __( 'New %s name', 'drppsm' ), $single ),
+		'new_item_name'     => wp_sprintf( __( 'New %s name', 'proclaim-sermon-manager' ), $single ),
 		/* translators: %s No Topic Found */
-		'not_found'         => wp_sprintf( __( 'No %s found', 'drppsm' ), $single ),
+		'not_found'         => wp_sprintf( __( 'No %s found', 'proclaim-sermon-manager' ), $single ),
 	),
 	'show_ui'           => true,
 	'query_var'         => true,

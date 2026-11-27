@@ -46,47 +46,47 @@ $result = array(
 
 		/* translators: %s: sermon */
 		'menu_name'             => $plural,
-		'add_new'               => __( 'Add New', 'drppsm' ),
+		'add_new'               => __( 'Add New', 'proclaim-sermon-manager' ),
 
 		/* translators: %s: add new sermon */
-		'add_new_item'          => wp_sprintf( _x( 'Add New %s', 'drppsm' ), $single ),
+		'add_new_item'          => wp_sprintf( __( 'Add New %s', 'proclaim-sermon-manager' ), $single ),
 
 		/* translators: %s: edit sermon */
-		'edit_item'             => wp_sprintf( __( 'Edit %s', 'drppsm' ), $single ),
+		'edit_item'             => wp_sprintf( __( 'Edit %s', 'proclaim-sermon-manager' ), $single ),
 
 		/* translators: %s: new sermon */
-		'new_item'              => wp_sprintf( __( 'New %s', 'drppsm' ), $single ),
+		'new_item'              => wp_sprintf( __( 'New %s', 'proclaim-sermon-manager' ), $single ),
 
 		/* translators: %s: view sermon */
-		'view'                  => wp_sprintf( __( 'View %', 'drppsm' ), $single ),
+		'view'                  => wp_sprintf( __( 'View %', 'proclaim-sermon-manager' ), $single ),
 
 		/* translators: %s: view sermon */
-		'view_item'             => wp_sprintf( __( 'View %', 'drppsm' ), $single ),
+		'view_item'             => wp_sprintf( __( 'View %', 'proclaim-sermon-manager' ), $single ),
 
 		/* translators: %s: search sermons */
-		'search_items'          => wp_sprintf( _x( 'Search %s', 'Search %s', 'drppsm' ), $plural ),
+		'search_items'          => wp_sprintf( _x( 'Search %s', 'Search %s', 'proclaim-sermon-manager' ), $plural ),
 
 		/* translators: %s: sermon not found */
-		'not_found'             => wp_sprintf( _x( 'No %s found', 'No %s found', 'drppsm' ), $plural ),
+		'not_found'             => wp_sprintf( _x( 'No %s found', 'No %s found', 'proclaim-sermon-manager' ), $plural ),
 
 		/* translators: %s: sermon not found in trash*/
-		'not_found_in_trash'    => wp_sprintf( _x( 'No %s found in trash', 'No %s found in trash', 'drppsm' ), $plural ),
+		'not_found_in_trash'    => wp_sprintf( _x( 'No %s found in trash', 'No %s found in trash', 'proclaim-sermon-manager' ), $plural ),
 
 		/* translators: %s: set featured image */
-		'featured_image'        => wp_sprintf( _x( 'Set %s Image', '%s Image', 'drppsm' ), $single ),
+		'featured_image'        => wp_sprintf( _x( 'Set %s Image', '%s Image', 'proclaim-sermon-manager' ), $single ),
 
 		/* translators: %s: featured image */
-		'set_featured_image'    => wp_sprintf( __( '%s Image', 'drppsm' ), $single ),
+		'set_featured_image'    => wp_sprintf( __( '%s Image', 'proclaim-sermon-manager' ), $single ),
 
 		/* translators: %s: remove featured image */
-		'remove_featured_image' => wp_sprintf( __( 'Remove %s Image', 'drppsm' ), $single ),
+		'remove_featured_image' => wp_sprintf( __( 'Remove %s Image', 'proclaim-sermon-manager' ), $single ),
 
-		'use_featured_image'    => __( 'Use as Sermon Image', 'drppsm' ),
-		'insert_into_item'      => __( 'Insert to sermon', 'drppsm' ),
-		'uploaded_to_this_item' => __( 'Uploaded to this sermon', 'drppsm' ),
-		'filter_items_list'     => __( 'Filter Sermons', 'drppsm' ),
-		'items_list_navigation' => __( 'Sermon Navigation', 'drppsm' ),
-		'items_list'            => __( 'Sermon List', 'drppsm' ),
+		'use_featured_image'    => __( 'Use as Sermon Image', 'proclaim-sermon-manager' ),
+		'insert_into_item'      => __( 'Insert to sermon', 'proclaim-sermon-manager' ),
+		'uploaded_to_this_item' => __( 'Uploaded to this sermon', 'proclaim-sermon-manager' ),
+		'filter_items_list'     => __( 'Filter Sermons', 'proclaim-sermon-manager' ),
+		'items_list_navigation' => __( 'Sermon Navigation', 'proclaim-sermon-manager' ),
+		'items_list'            => __( 'Sermon List', 'proclaim-sermon-manager' ),
 	),
 	'public'              => true,
 	'show_ui'             => true,

@@ -186,6 +186,6 @@ abstract class TaxDisplay {
 
 		$output .= $this->use_theme_wrapper ? TemplateFiles::end() : '';
 
-		echo $output;
+		render_html( $output ); // The HTML is assembled from theme wrappers and rendered partials.
 	}
 }
